@@ -10,12 +10,22 @@
 | 使用原始 Thrift 或对接旧代码 | `rpc.NewServiceClient`、`rpc.WrapReader` | 按方法选用相应身份 |
 
 ```bash
-go get github.com/yi-nology/kubuddy-sdk/go@v0.8.0
+go get github.com/yi-nology/kubuddy-sdk/go@v0.9.0
 ```
 
 Go 1.26 起可用。下文省略标准库导入，SDK 的两个包为 `github.com/yi-nology/kubuddy-sdk/go` 和 `github.com/yi-nology/kubuddy-sdk/go/rpc`。完整适配代码见 [examples/integration/service.go](examples/integration/service.go)。
 
 ## 1. 通用只读查询
+
+从 KuBuddy 服务端 `v0.5.1` 起，普通机器凭据还会校验所属账号状态与集群读取权限。账号须已启用且未过期。按实际调用给 `kuboard` 作用域的 `cluster.kuboard.cn/cluster` 资源授予以下动词。
+
+| 调用 | 所需权限 |
+| --- | --- |
+| `ListClusters`、`ListK8sObjects`、对应迭代器和下方四个类型化库存方法 | `list` |
+| `GetCluster` | `get` |
+| `ListChangePlans`、`GetChangePlan` 及计划迭代器 | 只读取本账号的计划，无需上述集群权限 |
+
+`40101` 先核对凭据有效期和账号状态。`40301` 核对角色绑定、动词或计划归属。专用部署观察凭据由独立策略约束，按下一节配置，无需给它增加集群级角色。
 
 ```go
 reader, err := rpc.NewReader(nns, rpc.WithAccessKey(ak, sk))
@@ -38,19 +48,32 @@ for c, err := range reader.IterClusters(ctx, rpc.ClusterQuery{HealthStatus: "rea
 | `ListChangePlans`、`IterChangePlans` | `PlanQuery` | `kubuddy.ChangePlan` |
 | `GetChangePlan` | 计划 ID | `*kubuddy.ChangePlan` |
 
-- `List` 方法返回 `*kubuddy.Page[T]`。默认第一页，集群和对象每页 10 项，计划每页 20 项。`Iter` 方法从指定页开始，提前 `break` 会停止后续请求。迭代器记住已读 ID，遇到重复、总量变化或截断会报错。偏移分页期间仍可能有并发增删，需要强一致时须从源系统获取一致性快照。
+- 上表中的 `List` 方法返回 `*kubuddy.Page[T]`。默认第一页，集群和对象每页 10 项，计划每页 20 项。`Iter` 方法从指定页开始，提前 `break` 会停止后续请求。迭代器记住已读 ID，遇到重复、总量变化或截断会报错。偏移分页期间仍可能有并发增删，需要强一致时须从源系统获取一致性快照。
 - 缓存查询示例为 `rpc.ObjectQuery{ClusterID: id, APIGroup: "apps", Resource: "deployments"}`。核心组传空字符串，资源用复数。`Deleted: true` 查已删除表。此接口没有命名空间授权参数。需要限制范围的发布中心应使用下文的观察凭据。
 - 变更计划仅属于机器凭据对应的用户。`Reader` 校验 Thrift 常用字段与 JSON 载荷是否一致，并移除 `ApprovalToken`。计划参数、对象内容及原始错误仍可能包含敏感信息。只投影界面需要的字段。
 - 密钥轮换时可以用 `rpc.WithAccessKeyProvider(func(context.Context) (string, error))` 代替静态身份。提供函数可以并发调用，每次返回完整的 `AK.SK`。读取失败或格式不符时 SDK 会拒绝本次调用，不复用旧密钥。服务进程应使用 `NewReader` 或 `NewServiceClient`，它们在 NNS 缺失时返回 `ErrMissingNNS`。旧 `NewClient` 在没有 NNS 时仍支持本地直连。
 
+### 按集群 UID 读取库存
+
+保存 `cluster.Metadata.UID` 作为后续请求的 `ClusterID`。展示名 `cluster.Metadata.Name` 可以变化。空列表也可能来自无效 UID，可用 `ListClusters(ctx, rpc.ClusterQuery{UID: id})` 确认该集群仍在当前账号的列表中。列表方法读完所需页面后返回切片，遇到不完整数据时丢弃本次结果。
+
+| 方法 | 用法 |
+| --- | --- |
+| `ListNamespaces(ctx, id)` | 列出活动命名空间 |
+| `ListNodes(ctx, id)` | 节点状态、标签和可分配资源，标签只展示确有需要的字段 |
+| `ListDeploymentSummaries(ctx, q)` | 按命名空间过滤，返回所有常规容器的名称和镜像。`Name` 为包含匹配 |
+| `GetDeployment(ctx, q)` | 必须指定 `ClusterID`、`Namespace`、`Name` 和 `Container`，按完整名称精确匹配，不选取同名的其他命名空间或第一个容器 |
+
+查询结果来自服务端缓存。省略 `PageNum` 时从第一页开始，`GetDeployment` 禁止从中间页开始。`ListDeployments` 仍提供兼容的单容器投影。显示缓存状态时结合 `GetCluster` 的状态与同步时间，执行变更前从目标集群重新核对。
+
 ## 2. 为每个调用方配置观察授权
 
-服务端需支持 `rollout.schema=1`。**所有副本升级到 v0.5.0 后再切换为数组策略**。每个授权包含一个集群、一个命名空间和最多 32 个目标。查看[服务端策略与挂载说明](https://github.com/yi-nology/kubuddy-service/blob/v0.5.3/docs/deployment-observer.md)。
+服务端需支持 `rollout.schema=1`。**所有副本升级到 v0.5.0 后再切换为数组策略**。每个授权包含一个集群、一个命名空间和最多 32 个目标。查看[服务端策略与挂载说明](https://github.com/yi-nology/kubuddy-service/blob/v0.5.5/docs/deployment-observer.md)。
 
 离线工具只读取本机文件，输出至新的私有目录，不连接 Kubernetes。安装后确保 Go 的可执行文件目录位于 `PATH`。
 
 ```bash
-go install github.com/yi-nology/kubuddy-sdk/go/cmd/kubuddy-observer@v0.8.0
+go install github.com/yi-nology/kubuddy-sdk/go/cmd/kubuddy-observer@v0.9.0
 ```
 
 用实际集群信息填写 `scope-a.json`，其中 `targets` 的键为 Deployment 名，值为容器名。
@@ -160,7 +183,28 @@ services, err := observer.ListServices(ctx, rpc.ObserverResourceQuery{})
 
 默认同步上限 90 秒，Pod 采样上限 15 秒，允许 3 秒时钟偏差。时间按整秒计算。镜像必须固定 SHA-256 摘要，且运行时报告的摘要必须匹配。多架构镜像的索引摘要和实际平台清单摘要可能不同，默认保守返回 `drift`。已有可信发布清单时可传 `PlatformDigests: map[string][]string{indexDigest: {amd64Digest, arm64Digest}}`。只有当前模板固定的索引下明确列出的平台摘要会通过。该映射应由调用方从已验证的发布清单提供，不能用正在核对的 Pod 反推。未提供 `AllowImage` 时只检查一致性，不判断仓库是否获批。**核对结果仅用于诊断，不能替代发布审批、签名校验或回滚决策。**
 
-## 4. 处理故障和升级
+### 聚合资源树与诊断
+
+服务端 `v0.5.5` 可用上面的四个单项接口。仅在全部服务端副本支持 `apps/workloadtrees`、目标在授权范围内且同时授予 `replicasets`、`pods`、`services` 后，显式切换到聚合模式。沿用 `ListK8sObjects` 的只读 RPC，调用 `observer.GetWorkloadTree(ctx, "api")` 可同时拿到 `Deployment`、`Cached`、`Health`、`ReplicaSets`、`Pods`、`Services`。只需摘要时使用 `GetWorkloadHealth`。已取得树时直接读取 `tree.Health` 和 `tree.ReplicaSets`，后者只能显示保留的副本集，不能作为发布记录。
+
+采样跨 Kubernetes 资源类型，无法保证同一时刻的全局快照。缓存和实时根 UID 不符、父子归属错误或页不完整时丢弃整棵树。`Health.State` 为 `rpc.Stale` 时展示同步和采样时间，避免将过期数据呈现为健康。事件需要单独的 `events` 授权。所有服务端副本支持 `apps/workloadevents` 后，展开时调用 `observer.GetWorkloadEvents(ctx, "api")`。空列表也包含 `DeploymentUID`，请核验其与树根一致，并检查本次同步与采样时间。使用旧版 `ListEvents` 时可能缺少 UID，应避免把无法核实的事件挂在重建后的同名对象上。
+
+并发读取只共享同一观察客户端、同一凭据和同一目标的进行中请求。最后一个等待者退出会取消上游。可用 `ObserverConfig.DisableCoalescing` 关闭合并。`ObserverConfig.OnRead` 和 `reader.WithReadHook(hook)` 可记录方法、耗时、结果类别及是否复用请求。回调同步调用，应保持短小并支持并发。
+
+## 4. 提交计划并等待外部审批
+
+使用独立的 MCP 凭据，参考 [SubmitPlan](examples/integration/plan.go)。每个任务使用稳定的 `TaskID`，持久化计划 ID，在人工审批后调用 `WaitForApproval` 和 `ApplyAfterApproval`。等待时应提供总体截止时间，每次长轮询等待 25 秒，HTTP 超时要留有余量。只读工具 `GetPlanStatus` 和 `AwaitPlanResult` 可独立查询，不能将任意状态响应转成可执行句柄。
+
+| 情况 | 处理方式 |
+| --- | --- |
+| `ErrPlanPreflight`、`ErrPlanDenied` | 预检不通过、未获完整批准或步骤不符时停止 |
+| `ErrPlanState` | 检查调用顺序和并发执行者。不要复制句柄重新执行 |
+| `ErrPlanUnconfirmed` | 仅按原计划 ID 对账，核对目标当前状态，禁用自动重发 |
+| `ErrPlanCall`、`ErrPlanResponse` | 排查传输或回执，核对已提交的计划后再处理 |
+
+服务端 `v0.5.5` 在 PostgreSQL 保存计划步骤时存在整数列写入问题，MySQL 连续追加相同风险的步骤可能回滚。相应场景需先升级到包含服务端修复的版本。服务端关闭自动续跑时由人工审批流程提供令牌，调用 `ApplyAfterApproval(ctx, token)`。禁止把审批令牌、原始参数、预检内容或回执写到用户日志。
+
+## 5. 处理故障和升级
 
 | 条件 | 对接方式 |
 | --- | --- |

@@ -39,4 +39,4 @@ python3 tools/check-spec.py
 python3 tools/test_sync_spec.py   # sync-spec.py 参数投影单测（login/Helm/OIDC/k8s-proxy 等）
 ```
 
-CI 还会与 v0.5.0 的已注册路由、工具和 Kitex 生成代码逐项比对。
+CI 固定服务端 `v0.5.5` 对应的提交，对照已注册路由、工具和 Kitex 生成代码。新增观察能力由服务端另行提供，见[接入说明](../go/SERVICE_INTEGRATION.md)。

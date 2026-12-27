@@ -14,6 +14,39 @@ import (
 	"time"
 )
 
+func TestDefaultClientVersionMatchesUserAgent(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		var req struct {
+			ID     int64
+			Method string
+			Params struct{ ClientInfo ClientInfo }
+		}
+		if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+			t.Error(err)
+			w.WriteHeader(http.StatusBadRequest)
+			return
+		}
+		if req.Method == "notifications/initialized" {
+			w.WriteHeader(http.StatusAccepted)
+			return
+		}
+		version := req.Params.ClientInfo.Version
+		if req.Method != "initialize" || version == "" || r.UserAgent() != DefaultUserAgent || r.UserAgent() != "kubuddy-sdk-go/"+version {
+			t.Errorf("method=%q, client version=%q, user agent=%q", req.Method, version, r.UserAgent())
+		}
+		w.Header().Set(SessionIDHeader, "version-test")
+		_, _ = fmt.Fprintf(w, `{"jsonrpc":"2.0","id":%d,"result":{"protocolVersion":"%s"}}`, req.ID, ProtocolVersion)
+	}))
+	defer srv.Close()
+	client, err := NewClient(WithBaseURL(srv.URL), WithAccessKey("example", "secret"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := client.Initialize(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+}
+
 func TestHandshakeCancellationAndCopies(t *testing.T) {
 	entered, release := make(chan struct{}), make(chan struct{})
 	var once sync.Once
@@ -162,7 +195,7 @@ func TestMCPRedirectIsolation(t *testing.T) {
 	sink := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { t.Error("unexpected redirect") }))
 	defer sink.Close()
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		if r.UserAgent() != "kubuddy-sdk-go/0.8.0" {
+		if r.UserAgent() != DefaultUserAgent {
 			t.Error("unexpected user agent")
 		}
 		http.Redirect(w, r, sink.URL, http.StatusTemporaryRedirect)

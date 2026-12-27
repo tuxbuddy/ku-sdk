@@ -3,6 +3,7 @@ package rpc
 import (
 	"context"
 	"maps"
+	"sync"
 	"time"
 
 	nnsclient "github.com/oekit/nns/client"
@@ -29,6 +30,11 @@ type ObserverConfig struct {
 	CredentialFile string        // default DefaultObserverCredentialFile
 	RPCTimeout     time.Duration // default 6s, allowing the server's 5s sample
 	MaxInFlight    int           // default 2, excess callers get kubuddy.ErrRateLimited
+	// OnRead is invoked once per caller, including rejected reads. It must be safe for
+	// concurrent calls. No credentials or upstream payloads are passed.
+	OnRead ReadHook
+	// DisableCoalescing forces concurrent aggregate reads to use independent RPCs.
+	DisableCoalescing bool
 }
 
 // DeploymentObserver shares a single NNS/Kitex client across goroutines and
@@ -39,6 +45,11 @@ type DeploymentObserver struct {
 	file         string
 	allowCluster func(string, string) bool
 	slots        chan struct{}
+	timeout      time.Duration
+	onRead       ReadHook
+	separate     bool
+	mu           sync.Mutex
+	inflight     map[aggregateKey]*aggregateRead
 }
 
 // NewDeploymentObserver never dials a fallback address. The caller owns svc.
@@ -68,12 +79,17 @@ func NewDeploymentObserver(svc *nnsclient.ServiceClient, cfg ObserverConfig) (*D
 	cfg.Scope.Targets = maps.Clone(cfg.Scope.Targets)
 	return &DeploymentObserver{
 		reader: cli, scope: cfg.Scope, file: cfg.CredentialFile,
+		timeout: cfg.RPCTimeout, onRead: cfg.OnRead, separate: cfg.DisableCoalescing,
 		allowCluster: cfg.AllowCluster, slots: make(chan struct{}, cfg.MaxInFlight),
 	}, nil
 }
 
 // Snapshot performs one scoped RPC. Missing targets are retained in Missing.
-func (o *DeploymentObserver) Snapshot(ctx context.Context) (*DeploymentSnapshot, error) {
+func (o *DeploymentObserver) Snapshot(ctx context.Context) (out *DeploymentSnapshot, err error) {
+	if o != nil {
+		start := time.Now()
+		defer func() { o.onRead.finish("Snapshot", start, false, err) }()
+	}
 	if err := o.acquire(ctx); err != nil {
 		return nil, err
 	}

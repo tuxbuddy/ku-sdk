@@ -1,5 +1,19 @@
 # Go SDK 更新记录
 
+## go/v0.9.0
+
+通用契约以服务端 `v0.5.5` 为基准。保留 `v0.8.0` 的单项观察接口和现有 Thrift 方法。
+
+- `rpc.Reader` 新增 `ListNamespaces`、`ListNodes`、`ListDeploymentSummaries` 和 `GetDeployment`。支持多容器镜像列表和精确选择容器，核对集群 UID、重复身份与分页完整性。
+- `rpc.DeploymentObserver` 新增 `GetWorkloadTree`、`GetWorkloadHealth` 和 `GetWorkloadEvents`。返回缓存、实时根节点、资源归属和采样时间。副本集列表可复用于历史视图，事件单独按需读取。**仅在已支持 `workloadtrees` 和 `workloadevents` 的服务端启用**，`v0.5.5` 仍使用单项接口。
+- 同一观察客户端、目标和凭据的并发树查询默认共享进行中的读取。每个请求可以独立取消，完成后不缓存结果。新增 `ReadHook`、`ReadOutcome` 和超时分类。
+- `mcp.Client.CreatePlan` 支持逐步预检、提交、等待外部审批和一次性执行。部分批准会阻止执行，回执不确定时返回 `ErrPlanUnconfirmed`。通过原计划 ID 查状态，避免重发。
+- 迁移时为 `ObserverConfig` 等公开结构使用具名字段。新增事件归属 UID 在旧服务端上可能为空。服务端 `v0.5.5` 的 PostgreSQL 步骤写入及 MySQL 相同风险的连续步骤需要服务端修复。
+
+- 新增 `mcp.ParseToolManifest` 和 `ToolManifest.Lookup`，为当前账号可见的工具匹配部署版本的风险等级、审批与预演提示。旧清单误标计划写操作时解析报错，工具输入结构变化时返回未知。
+- 对齐服务端 `v0.5.5` 的工具清单，修正五个计划工具的写操作标记及两个执行工具的审批标记。补充机器账号读取权限说明。
+- REST、MCP 的默认 User-Agent 和 MCP 初始化版本更新为 `0.9.0`。标签校验检查 Go 客户端版本。已发布的 `go/v0.5.1` 仍上报 `0.5.0`。
+
 ## go/v0.8.0
 
 适用于 KuBuddy Server v0.5.3。

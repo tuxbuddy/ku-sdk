@@ -5,11 +5,13 @@
 
 **服务间接入**请从 [Go 接入指南](go/SERVICE_INTEGRATION.md) 开始。普通服务使用 `rpc.NewReader` 查询集群、缓存对象和变更计划。发布中心使用 `rpc.NewDeploymentObserver` 在授权范围内核对 Deployment 和 Pod。两者复用调用方的 NNS 客户端。
 
+Go SDK `0.9.0` 的通用接口与服务端 `v0.5.5` 对齐。按集群 UID 读取库存、按授权范围查看工作负载、将变更提交给审批人的用法见[可编译示例](go/examples/integration/)。聚合资源树需服务端另外支持 `workloadtrees` 和 `workloadevents`，升级 SDK 不会改变授权或替调用方切换查询方式。
+
 ## 语言矩阵
 
 | 语言 | 目录 | 模块 / 包 | 当前版本 | 状态 |
 | --- | --- | --- | --- | --- |
-| Go | [`go/`](go/README.md) | `github.com/yi-nology/kubuddy-sdk/go` | `go/v0.8.0` | ✅ 可用：REST + MCP + RPC + 19095 运维面，支持受限的 Deployment 和 Pod 核对 |
+| Go | [`go/`](go/README.md) | `github.com/yi-nology/kubuddy-sdk/go` | `go/v0.9.0` | ✅ 可用：REST + MCP + RPC + 19095 运维面，支持受限的 Deployment 和 Pod 核对 |
 | Python | [`python/`](python/README.md) | `kubuddy-sdk`（规划） | — | 📋 规划中（目录与选型已定） |
 | Java | [`java/`](java/README.md) | `cn.kubuddy:kubuddy-sdk`（规划） | — | 📋 规划中 |
 | Rust | [`rust/`](rust/README.md) | `kubuddy-sdk`（规划） | — | 📋 规划中 |
@@ -51,7 +53,7 @@ kubuddy-sdk/
 ## Go SDK 快速开始
 
 ```bash
-go get github.com/yi-nology/kubuddy-sdk/go@v0.8.0
+go get github.com/yi-nology/kubuddy-sdk/go@v0.9.0
 ```
 
 复用服务进程已有的 `*nnsclient.ServiceClient`，传入独立机器凭据。以下片段使用 `github.com/yi-nology/kubuddy-sdk/go/rpc`。

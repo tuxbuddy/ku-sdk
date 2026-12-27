@@ -75,12 +75,12 @@ jobs:
       - name: Validate spec artifacts
         run: python3 tools/check-spec.py
       - name: Test spec tooling
-        run: python3 tools/test_sync_spec.py
+        run: python3 -m unittest discover -s tools -p 'test_*.py'
       - name: Check out the matching service contracts
         uses: actions/checkout@v7
         with:
           repository: yi-nology/kubuddy-service
-          ref: 928da4f8a07078159ea67dd8e2677575333f7069 # v0.5.0
+          ref: d2a8f178331be0d94b3f63ad3aacb6561c71c1b4 # v0.5.5
           path: .upstream
           persist-credentials: false
           sparse-checkout: |

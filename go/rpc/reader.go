@@ -20,7 +20,10 @@ var ErrInvalidResponse = errors.New("rpc: invalid or inconsistent response")
 // Reader is the typed read-only facade for a machine account. It reuses the
 // REST models without making HTTP requests. Use DeploymentObserver for a
 // restricted observation credential.
-type Reader struct{ client Client }
+type Reader struct {
+	client Client
+	onRead ReadHook
+}
 
 // NewReader creates a reusable, discovery-only reader. Supply WithAccessKey,
 // WithAccessKeyToken or WithAccessKeyProvider. No static address is required.
