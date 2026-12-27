@@ -94,7 +94,7 @@ func (h ToolHints) valid(name, kind string) bool {
 	if (h.PlanOnly && !h.RequiresApproval) || (h.ReadOnlyHint && h.RequiresApproval) {
 		return false
 	}
-	// 旧版清单将这些改动计划状态的工具也标成了只读。
+	// 改变计划状态的工具不能标记为只读。
 	switch name {
 	case "create_plan", "append_step_to_plan", "finalize_plan":
 		return !h.ReadOnlyHint

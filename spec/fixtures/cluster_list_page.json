@@ -27,7 +27,7 @@
         "staleThresholdMinutes": 10
       },
       "kind": "Cluster",
-      "apiVersion": "cluster.kuboard.cn/v4"
+      "apiVersion": "cluster.kubuddy.cn/v4"
     }
   ],
   "pageNum": 1,

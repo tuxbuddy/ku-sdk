@@ -22,13 +22,13 @@ API_MAP = {
     "routes": [
         {
             "method": "POST",
-            "path": "/api/login.kuboard.cn/v4/login",
+            "path": "/api/login.kubuddy.cn/v4/login",
             "java_method": "login",
-            "params": [param("loginRequest", "loginRequest", "RequestBody", "KuboardLoginRequest")],
+            "params": [param("loginRequest", "loginRequest", "RequestBody", "KubuddyLoginRequest")],
         },
         {
             "method": "GET",
-            "path": "/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases",
+            "path": "/api/helm.kubuddy.cn/v4/{clusterId}/namespaces/{ns}/releases",
             "java_method": "listReleases",
             "params": [
                 param("clusterId", "clusterId", "PathVariable"),
@@ -37,7 +37,7 @@ API_MAP = {
         },
         {
             "method": "GET",
-            "path": "/api/anonymous.kuboard.cn/v4/oidc/login-start",
+            "path": "/api/anonymous.kubuddy.cn/v4/oidc/login-start",
             "java_method": "loginStart",
             "params": [
                 param("originParam", "origin", "RequestParam", required=False),
@@ -48,19 +48,19 @@ API_MAP = {
         },
         {
             "method": "POST",
-            "path": "/api/anonymous.kuboard.cn/v4/oidc/backchannel-logout",
+            "path": "/api/anonymous.kubuddy.cn/v4/oidc/backchannel-logout",
             "java_method": "backchannelLogout",
             "params": [param("logoutToken", "logout_token", "RequestParam")],
         },
         {
             "method": "GET",
-            "path": "/api/helm.kuboard.cn/v4/chart-repos",
+            "path": "/api/helm.kubuddy.cn/v4/chart-repos",
             "java_method": "listChartRepos",
             "params": [param("userRole", "X-User-Role", "RequestHeader", required=False)],
         },
         {
             "method": "POST",
-            "path": "/api/auth.kuboard.cn/v4/users/{uid}/reset-mfa",
+            "path": "/api/auth.kubuddy.cn/v4/users/{uid}/reset-mfa",
             "java_method": "resetMfa",
             "params": [
                 param("uid", "uid", "PathVariable"),
@@ -96,12 +96,12 @@ API_MAP = {
 }
 
 REGISTERED = {
-    "POST /api/login.kuboard.cn/v4/login",
-    "GET /api/helm.kuboard.cn/v4/:clusterId/namespaces/:ns/releases",
-    "GET /api/anonymous.kuboard.cn/v4/oidc/login-start",
-    "POST /api/anonymous.kuboard.cn/v4/oidc/backchannel-logout",
-    "GET /api/helm.kuboard.cn/v4/chart-repos",
-    "POST /api/auth.kuboard.cn/v4/users/:uid/reset-mfa",
+    "POST /api/login.kubuddy.cn/v4/login",
+    "GET /api/helm.kubuddy.cn/v4/:clusterId/namespaces/:ns/releases",
+    "GET /api/anonymous.kubuddy.cn/v4/oidc/login-start",
+    "POST /api/anonymous.kubuddy.cn/v4/oidc/backchannel-logout",
+    "GET /api/helm.kubuddy.cn/v4/chart-repos",
+    "POST /api/auth.kubuddy.cn/v4/users/:uid/reset-mfa",
     "POST /k8s-api/:clusterId/*path",
     "GET /k8s-proxy/:clusterIdOrName/api/v1/namespaces/:namespace/:resource/:protocol_name_port/proxy/*path",
 }
@@ -120,7 +120,7 @@ class ProjectRoutesTest(unittest.TestCase):
 
     def test_helm_path_namespace_alias(self):
         route = self.by_id["listReleases"]
-        self.assertEqual(route["registeredPath"], "/api/helm.kuboard.cn/v4/:clusterId/namespaces/:ns/releases")
+        self.assertEqual(route["registeredPath"], "/api/helm.kubuddy.cn/v4/:clusterId/namespaces/:ns/releases")
         self.assertEqual(self.params("listReleases"), [("clusterId", "path"), ("ns", "path")])
 
     def test_oidc_wire_names_and_pseudo_params(self):

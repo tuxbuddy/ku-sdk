@@ -4,15 +4,16 @@ import (
 	"context"
 	"errors"
 	"path/filepath"
+	"strings"
 	"testing"
 
-	kubuddy "github.com/yi-nology/kubuddy-sdk/go"
+	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
 )
 
 const (
 	observerReplicaSetJSON = `{"kind":"ReplicaSet","clusterId":"cluster-1","clusterName":"example","name":"api-1","uid":"rs1","deploymentName":"api","deploymentUID":"dep1","replicas":2,"readyReplicas":1,"availableReplicas":1,"createdAt":"2026-12-24T01:00:00Z","deleting":false}`
-	observerPodJSON        = `{"kind":"Pod","clusterId":"cluster-1","clusterName":"example","name":"api-1-abc","uid":"p1","deploymentName":"api","replicaSetName":"api-1","phase":"Running","nodeName":"node-a","image":"demo:v1","ready":true,"restarts":2,"deleting":false,"createdAt":"2026-12-24T02:00:00Z"}`
-	observerEventJSON      = `{"kind":"Event","clusterId":"cluster-1","clusterName":"example","name":"api-1-abc.backoff","uid":"e1","type":"Warning","reason":"BackOff","message":"restarting","count":3,"lastTimestamp":"2026-12-24T03:00:00Z","involvedKind":"Pod","involvedName":"api-1-abc","deploymentName":"api"}`
+	observerPodJSON        = `{"kind":"Pod","clusterId":"cluster-1","clusterName":"example","name":"api-1-abc","uid":"p1","deploymentName":"api","replicaSetName":"api-1","replicaSetUID":"rs1","deploymentUID":"dep1","phase":"Running","nodeName":"node-a","image":"demo:v1","ready":true,"restarts":2,"deleting":false,"createdAt":"2026-12-24T02:00:00Z"}`
+	observerEventJSON      = `{"kind":"Event","clusterId":"cluster-1","clusterName":"example","name":"api-1-abc.backoff","uid":"e1","type":"Warning","reason":"BackOff","message":"restarting","count":3,"lastTimestamp":"2026-12-24T03:00:00Z","involvedKind":"Pod","involvedName":"api-1-abc","involvedUID":"p1","deploymentUID":"dep1","deploymentName":"api"}`
 	observerServiceJSON    = `{"kind":"Service","clusterId":"cluster-1","clusterName":"example","name":"api","uid":"svc1","deploymentNames":["api"],"type":"ClusterIP","ports":[{"name":"http","port":80,"protocol":"TCP"}],"createdAt":"2026-12-24T00:00:00Z","deleting":false}`
 )
 
@@ -128,7 +129,7 @@ func TestObserverResourceTreeRejectsInconsistentRows(t *testing.T) {
 		{"cluster name mismatch", observerPodJSON, &K8sCacheItem{Id: "p1", ClusterId: "cluster-1", ClusterName: "other", PayloadJson: observerPodJSON}, 1, 1, DefaultObserverResourcePageSize},
 		{"uid mismatch", observerPodJSON, observerItem("other", observerPodJSON), 1, 1, DefaultObserverResourcePageSize},
 		{"wrong kind", `{"kind":"Service","clusterId":"cluster-1","clusterName":"example","name":"api","uid":"rs1","deploymentName":"api","deploymentUID":"dep1"}`, observerItem("rs1", ""), 1, 1, DefaultObserverResourcePageSize},
-		{"foreign deployment", `{"kind":"Pod","clusterId":"cluster-1","clusterName":"example","name":"other-1","uid":"p2","deploymentName":"other","replicaSetName":"other-1"}`, observerItem("p2", ""), 1, 1, DefaultObserverResourcePageSize},
+		{"foreign deployment", `{"kind":"Pod","clusterId":"cluster-1","clusterName":"example","name":"other-1","uid":"p2","deploymentName":"other","replicaSetName":"other-1","deploymentUID":"dep2","replicaSetUID":"rs2"}`, observerItem("p2", ""), 1, 1, DefaultObserverResourcePageSize},
 		{"truncated total", observerPodJSON, observerItem("p1", observerPodJSON), 2, 1, DefaultObserverResourcePageSize},
 		{"oversized total", observerPodJSON, observerItem("p1", observerPodJSON), MaxObserverResourceItems + 1, 1, DefaultObserverResourcePageSize},
 		{"wrong page size", observerPodJSON, observerItem("p1", observerPodJSON), 1, 1, DefaultObserverResourcePageSize + 1},
@@ -205,5 +206,24 @@ func TestObserverResourceTreePropagatesRPCError(t *testing.T) {
 	})
 	if _, err := o.ListServices(t.Context(), ObserverResourceQuery{}); !errors.Is(err, rpcErr) {
 		t.Fatalf("RPC error was not classified: %v", err)
+	}
+}
+
+func TestObserverResourceIdentityRequired(t *testing.T) {
+	for _, field := range []string{`"deploymentUID":"dep1",`, `"replicaSetUID":"rs1",`} {
+		pod := strings.Replace(observerPodJSON, field, "", 1)
+		if _, _, err := decodeObserverPod(observerItem("p1", pod), exampleScope(), ""); !errors.Is(err, ErrInvalidResponse) {
+			t.Errorf("accepted pod without %s", field)
+		}
+	}
+	for _, field := range []string{`"deploymentUID":"dep1",`, `"involvedUID":"p1",`} {
+		event := strings.Replace(observerEventJSON, field, "", 1)
+		if _, _, err := decodeObserverEvent(observerItem("e1", event), exampleScope(), ""); !errors.Is(err, ErrInvalidResponse) {
+			t.Errorf("accepted event without %s", field)
+		}
+	}
+	event := strings.Replace(observerEventJSON, `"involvedKind":"Pod"`, `"involvedKind":"Deployment"`, 1)
+	if _, _, err := decodeObserverEvent(observerItem("e1", event), exampleScope(), ""); !errors.Is(err, ErrInvalidResponse) {
+		t.Fatal("mismatching deployment event accepted")
 	}
 }

@@ -2,8 +2,6 @@ package rpc
 
 import (
 	"testing"
-
-	kubuddy "github.com/yi-nology/kubuddy-sdk/go"
 )
 
 func deploymentRow(id, cluster, namespace, name, container, image string) *K8sCacheItem {
@@ -11,7 +9,7 @@ func deploymentRow(id, cluster, namespace, name, container, image string) *K8sCa
 	return &K8sCacheItem{Id: id, ClusterId: cluster, ClusterName: "c", HealthValue: 1, PayloadJson: payload}
 }
 
-func TestListDeploymentsFiltersNamespace(t *testing.T) {
+func TestListDeploymentSummariesFiltersNamespace(t *testing.T) {
 	ctx := t.Context()
 	rows := []*K8sCacheItem{
 		deploymentRow("obj-a", "c1", "fuxi", "alpha", "app", "harbor/alpha:v1"),
@@ -28,15 +26,15 @@ func TestListDeploymentsFiltersNamespace(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	states, err := r.ListDeployments(ctx, DeploymentQuery{ClusterID: "c1", Namespace: "fuxi"})
+	states, err := r.ListDeploymentSummaries(ctx, DeploymentQuery{ClusterID: "c1", Namespace: "fuxi"})
 	if err != nil {
-		t.Fatalf("ListDeployments: %v", err)
+		t.Fatalf("ListDeploymentSummaries: %v", err)
 	}
 	if len(states) != 1 {
 		t.Fatalf("expected one namespace match, got %d", len(states))
 	}
 	got := states[0]
-	if got.Name != "alpha" || got.Container != "app" || got.Image != "harbor/alpha:v1" {
+	if len(got.Containers) != 1 || got.Containers[0].Image != got.Image || got.Name != "alpha" || got.Container != "app" || got.Image != "harbor/alpha:v1" {
 		t.Fatalf("unexpected state: %+v", got)
 	}
 	if got.Desired == nil || *got.Desired != 2 || got.Ready != 2 {
@@ -44,14 +42,13 @@ func TestListDeploymentsFiltersNamespace(t *testing.T) {
 	}
 }
 
-func TestListDeploymentsRequiresCluster(t *testing.T) {
+func TestListDeploymentSummariesRequiresCluster(t *testing.T) {
 	ctx := t.Context()
 	r, err := WrapReader(&scriptedClient{})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := r.ListDeployments(ctx, DeploymentQuery{}); err == nil {
+	if _, err := r.ListDeploymentSummaries(ctx, DeploymentQuery{}); err == nil {
 		t.Fatal("expected bad request without cluster id")
 	}
-	_ = kubuddy.Page[DeploymentState]{}
 }

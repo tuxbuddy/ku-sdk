@@ -7,7 +7,7 @@ import (
 	"errors"
 	client "github.com/cloudwego/kitex/client"
 	kitex "github.com/cloudwego/kitex/pkg/serviceinfo"
-	kubuddyrpc "github.com/yi-nology/kubuddy-sdk/go/rpc/internal/kubuddyrpc"
+	kubuddyrpc "github.com/tuxbuddy/kubuddy-sdk/go/rpc/internal/kubuddyrpc"
 )
 
 var errInvalidMessageType = errors.New("invalid message type for service method handler")

@@ -12,7 +12,7 @@
 | `rpc/kubuddy.thrift` | Kitex RPC 契约（5 个只读方法） | 复制自 `kubuddy-service/idl/rpc/kubuddy.thrift` |
 | `fixtures/` | 跨语言一致性测试向量（信封 / 错误 / 变更计划 / 审计 / 健康 / MCP SSE 帧） | 人工维护（与 `go/` 测试联动） |
 
-## 同步上游契约
+## 同步服务端契约
 
 ```bash
 # 需要先有 kubuddy-service 检出（默认取本仓同级的 ../kubuddy-service）
@@ -39,4 +39,4 @@ python3 tools/check-spec.py
 python3 tools/test_sync_spec.py   # sync-spec.py 参数投影单测（login/Helm/OIDC/k8s-proxy 等）
 ```
 
-CI 固定服务端 `v0.5.5` 对应的提交，对照已注册路由、工具和 Kitex 生成代码。新增观察能力由服务端另行提供，见[接入说明](../go/SERVICE_INTEGRATION.md)。
+CI 固定服务端 `v0.6.0` 对应的提交，对照已注册路由、工具和 Kitex 生成代码。工作负载查询需要独立授权，见[接入说明](../go/SERVICE_INTEGRATION.md)。

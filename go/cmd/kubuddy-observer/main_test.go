@@ -12,10 +12,10 @@ import (
 	"testing"
 	"time"
 
-	cfg "github.com/yi-nology/kubuddy-sdk/go/internal/observerconfig"
+	cfg "github.com/tuxbuddy/kubuddy-sdk/go/internal/observerconfig"
 )
 
-const sampleScope = `{"clusterId":"cluster-1","clusterName":"example","apiServer":"https://example.org:6443","namespace":"web","targets":{"api":"app"}}`
+const sampleScope = `{"clusterId":"cluster-1","clusterName":"example","apiServer":"https://example.org:6443","namespace":"web","targets":{"api":"app"},"resources":["deployments"]}`
 
 func inputFile(t *testing.T, path, content string) string {
 	t.Helper()
@@ -44,12 +44,12 @@ func TestOfflineRotationPreservesOtherCallers(t *testing.T) {
 	if err != nil || len(first) != 1 {
 		t.Fatal("missing grant")
 	}
-	// Supply the legacy single-grant shape as input for the second service.
-	one, err := json.Marshal(first[0])
+	// Only the array format may be extended with a second grant.
+	one, err := json.Marshal(first)
 	if err != nil {
 		t.Fatal(err)
 	}
-	original := inputFile(t, path("legacy.json"), string(one))
+	original := inputFile(t, path("original.json"), string(one))
 	exec(true, "issue", "-policy", original, "-scope", scopeB, "-ttl", "2h", "-out", path("both"))
 	exec(true, "issue", "-policy", path("both", "policy.json"), "-scope", scopeA, "-ttl", "3h", "-out", path("overlap"))
 	exec(false, "issue", "-policy", path("both", "policy.json"), "-scope", scopeA, "-ttl", "3h", "-out", path("overlap"))
@@ -99,8 +99,8 @@ func TestOfflineRotationPreservesOtherCallers(t *testing.T) {
 func TestScopeResourcesRoundTrip(t *testing.T) {
 	root := t.TempDir()
 	path := func(parts ...string) string { return filepath.Join(root, filepath.Join(parts...)) }
-	withResources := strings.Replace(sampleScope, `"targets":{"api":"app"}`,
-		`"targets":{"api":"app"},"resources":["replicasets","pods","events","services"]`, 1)
+	withResources := strings.Replace(sampleScope, `["deployments"]`,
+		`["deployments","replicasets","pods","events","services"]`, 1)
 	scopePath := inputFile(t, path("scope.json"), withResources)
 	now := time.Unix(1800000000, 0)
 	var logs bytes.Buffer
@@ -111,22 +111,22 @@ func TestScopeResourcesRoundTrip(t *testing.T) {
 	if err != nil || len(grants) != 1 {
 		t.Fatal("missing grant", err)
 	}
-	if !slices.Equal(grants[0].Scope.Resources, []string{"replicasets", "pods", "events", "services"}) {
+	if !slices.Equal(grants[0].Scope.Resources, []string{"deployments", "replicasets", "pods", "events", "services"}) {
 		t.Fatalf("resources lost: %+v", grants[0].Scope.Resources)
 	}
 	clientPath := path("out", "client.json")
 	if err = run([]string{"verify", "-client", clientPath, "-policy", path("out", "policy.json"), "-scope", scopePath}, &logs, now); err != nil {
 		t.Fatal(err)
 	}
-	legacy := inputFile(t, path("legacy.json"), sampleScope)
-	if err = run([]string{"verify", "-client", clientPath, "-policy", path("out", "policy.json"), "-scope", legacy}, &logs, now); err == nil {
+	minimal := inputFile(t, path("minimal.json"), sampleScope)
+	if err = run([]string{"verify", "-client", clientPath, "-policy", path("out", "policy.json"), "-scope", minimal}, &logs, now); err == nil {
 		t.Fatal("scope without resources verified against a resource grant")
 	}
 
 	for name, raw := range map[string]string{
 		"unknown":   strings.Replace(withResources, `"events"`, `"secrets"`, 1),
 		"duplicate": strings.Replace(withResources, `"events"`, `"pods"`, 1),
-		"wrongtype": strings.Replace(withResources, `["replicasets","pods","events","services"]`, `"pods"`, 1),
+		"wrongtype": strings.Replace(withResources, `["deployments","replicasets","pods","events","services"]`, `"pods"`, 1),
 		"extra":     strings.Replace(withResources, `"resources"`, `"resource":["pods"],"resources"`, 1),
 	} {
 		bad := inputFile(t, path(name+".json"), raw)
@@ -135,19 +135,21 @@ func TestScopeResourcesRoundTrip(t *testing.T) {
 		}
 	}
 
-	// 旧版策略（无 resources）仍可读取，并拒绝带上 resources 的字段。
-	if err = run([]string{"issue", "-init", "-scope", legacy, "-ttl", "1h", "-out", path("plain")}, &logs, now); err != nil {
+	// A deployment-only grant must not gain access to any child resources.
+	if err = run([]string{"issue", "-init", "-scope", minimal, "-ttl", "1h", "-out", path("plain")}, &logs, now); err != nil {
 		t.Fatal(err)
 	}
 	plain, err := readPolicy(path("plain", "policy.json"))
-	if err != nil || len(plain[0].Scope.Resources) != 0 {
-		t.Fatal("legacy scope gained resources", err)
+	if err != nil || !slices.Equal(plain[0].Scope.Resources, []string{"deployments"}) {
+		t.Fatal("deployment-only scope gained resources", err)
 	}
 }
 
 func TestPolicyRejectsAmbiguousInput(t *testing.T) {
 	scopeFile := filepath.Join(t.TempDir(), "scope.json")
 	for _, invalid := range []string{
+		strings.Replace(sampleScope, `,"resources":["deployments"]`, "", 1),
+		strings.Replace(sampleScope, `["deployments"]`, `["pods"]`, 1),
 		`{}`, `null`, sampleScope + "{}", strings.Replace(sampleScope, "https://", "http://", 1),
 		strings.Replace(sampleScope, "example.org", "account@example.org", 1),
 		strings.Replace(sampleScope, "6443", "6443/path", 1), strings.Replace(sampleScope, "targets", "Targets", 1),
@@ -167,10 +169,11 @@ func TestPolicyRejectsAmbiguousInput(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	valid := string(raw)
+	entry := string(raw)
+	valid := "[" + entry + "]"
 	for _, bad := range []string{
-		"[]", "[null]", "[{}]", "null", valid + "{}", strings.Repeat(" ", maxSingleBytes) + valid,
-		"[" + valid + "," + valid + "]", strings.Replace(valid, g.Fingerprint, "bad", 1),
+		"[]", "[null]", "[{}]", "null", valid + "{}", entry, strings.Repeat(" ", maxPolicyBytes) + valid,
+		"[" + entry + "," + entry + "]", strings.Replace(valid, g.Fingerprint, "bad", 1),
 		strings.Replace(valid, "expires", "Expires", 1),
 		strings.Replace(valid, `"scope":{`, `"scope":{"extra":"value",`, 1),
 		strings.Replace(valid, `"api":"app"`, `"api":"app","api":"other"`, 1),

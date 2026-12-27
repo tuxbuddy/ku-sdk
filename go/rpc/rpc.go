@@ -39,8 +39,8 @@ import (
 	kitexotel "github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel"
 	nnsclient "github.com/oekit/nns/client"
 
-	gen "github.com/yi-nology/kubuddy-sdk/go/rpc/internal/kubuddyrpc"
-	kubuddyrpcservice "github.com/yi-nology/kubuddy-sdk/go/rpc/internal/kubuddyrpc/kubuddyrpcservice"
+	gen "github.com/tuxbuddy/kubuddy-sdk/go/rpc/internal/kubuddyrpc"
+	kubuddyrpcservice "github.com/tuxbuddy/kubuddy-sdk/go/rpc/internal/kubuddyrpc/kubuddyrpcservice"
 )
 
 const (

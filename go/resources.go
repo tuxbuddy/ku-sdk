@@ -21,9 +21,9 @@ type ClusterCacheItem struct {
 	HealthValue int32           `json:"healthValue"`
 }
 
-// ClusterCacheQuery 是 GET /api/cluster.kuboard.cn/v4/cluster-cache 的查询参数。
+// ClusterCacheQuery 是 GET /api/cluster.kubuddy.cn/v4/cluster-cache 的查询参数。
 // APIGroup / Resource / Namespaced 为服务端必填项（core 组 APIGroup 传空串）。
-// LabelSelector / TaintSelector / NodeStatus 按契约编码为 query 参数发送，但服务端 v0.5.0
+// LabelSelector / TaintSelector / NodeStatus 按契约编码为 query 参数发送，但服务端
 // 的 listK8sObjectInCache 尚未接入这些过滤（跟踪 issue #5，服务端修复前会被忽略）。
 type ClusterCacheQuery struct {
 	PageNum               int64
@@ -89,7 +89,7 @@ func (q ClusterCacheQuery) values() url.Values {
 	return v
 }
 
-// ListCachedObjects 分页查询集群缓存里的 K8s 对象（GET /api/cluster.kuboard.cn/v4/cluster-cache）。
+// ListCachedObjects 分页查询集群缓存里的 K8s 对象（GET /api/cluster.kubuddy.cn/v4/cluster-cache）。
 func (c *Client) ListCachedObjects(ctx context.Context, q ClusterCacheQuery) (*Page[ClusterCacheItem], error) {
 	var page Page[ClusterCacheItem]
 	if err := c.doEnvelope(ctx, http.MethodGet, PathClusterCache, q.values(), nil, &page); err != nil {

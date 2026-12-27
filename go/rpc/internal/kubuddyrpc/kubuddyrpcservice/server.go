@@ -3,7 +3,7 @@ package kubuddyrpcservice
 
 import (
 	server "github.com/cloudwego/kitex/server"
-	kubuddyrpc "github.com/yi-nology/kubuddy-sdk/go/rpc/internal/kubuddyrpc"
+	kubuddyrpc "github.com/tuxbuddy/kubuddy-sdk/go/rpc/internal/kubuddyrpc"
 )
 
 // NewServer creates a server.Server with the given handler and options.

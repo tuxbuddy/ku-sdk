@@ -39,7 +39,7 @@ import (
 	"github.com/oekit/pkg/httpjson"
 	"github.com/oekit/pkg/stringx"
 
-	"github.com/yi-nology/kubuddy-sdk/go/internal/sdkhttp"
+	"github.com/tuxbuddy/kubuddy-sdk/go/internal/sdkhttp"
 )
 
 const (

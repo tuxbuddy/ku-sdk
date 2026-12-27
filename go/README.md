@@ -1,6 +1,6 @@
 # KuBuddy Go SDK
 
-模块路径：`github.com/yi-nology/kubuddy-sdk/go`（tag 前缀 `go/vX.Y.Z`）。
+模块路径：`github.com/tuxbuddy/kubuddy-sdk/go`（tag 前缀 `go/vX.Y.Z`）。
 本包是 [kubuddy-sdk](../README.md) 多语言仓的 Go 实现；共享契约在 [`../spec/`](../spec/README.md)。
 
 **服务间接入**请先看 [Go 服务接入 KuBuddy](SERVICE_INTEGRATION.md)，包含按服务分配和轮换观察凭据、直接使用 NNS、类型化读取、状态判定和 [版本与迁移说明](CHANGELOG.md)。
@@ -8,7 +8,7 @@
 ## 安装
 
 ```bash
-go get github.com/yi-nology/kubuddy-sdk/go@v0.9.0
+go get github.com/tuxbuddy/kubuddy-sdk/go@v0.10.0
 ```
 
 要求 Go ≥ `go.mod` 的 go 指令（当前 1.26.0）。根包 `kubuddy` 与 `mcp` 包只依赖标准库与
@@ -18,9 +18,9 @@ go get github.com/yi-nology/kubuddy-sdk/go@v0.9.0
 
 | 包 | 导入路径 | 对接面 | 鉴权 |
 | --- | --- | --- | --- |
-| `kubuddy` | `github.com/yi-nology/kubuddy-sdk/go` | REST 主端口（9090）`/api/**`、`/k8s-api/**` | `<AK>.<SK>` 只读（需服务端 `AUTH_ACCEPT_ACCESS_KEY=1`）或人类 JWT |
-| `mcp` | `github.com/yi-nology/kubuddy-sdk/go/mcp` | MCP `POST /mcp`（同 9090） | 只认 `<AK>.<SK>`（JWT 一律 401） |
-| `rpc` | `github.com/yi-nology/kubuddy-sdk/go/rpc` | Kitex 只读 RPC（9091，NNS 发现名 `kubuddy-rpc`） | metadata `x-kubuddy-access-key` = `<AK>.<SK>` |
+| `kubuddy` | `github.com/tuxbuddy/kubuddy-sdk/go` | REST 主端口（9090）`/api/**`、`/k8s-api/**` | `<AK>.<SK>` 只读（需服务端 `AUTH_ACCEPT_ACCESS_KEY=1`）或人类 JWT |
+| `mcp` | `github.com/tuxbuddy/kubuddy-sdk/go/mcp` | MCP `POST /mcp`（同 9090） | 只认 `<AK>.<SK>`（JWT 一律 401） |
+| `rpc` | `github.com/tuxbuddy/kubuddy-sdk/go/rpc` | Kitex 只读 RPC（9091，NNS 发现名 `kubuddy-rpc`） | metadata `x-kubuddy-access-key` = `<AK>.<SK>` |
 | `kubuddy`（Ops） | 同上（`WithOpsBaseURL`） | 19095 `/audit/events` `/healthz` `/readyz` `/metrics` | 审计同 Bearer；探针 / 指标匿名 |
 
 已封装的类型化能力：
@@ -33,19 +33,18 @@ go get github.com/yi-nology/kubuddy-sdk/go@v0.9.0
 - 运维：`ListAuditEvents` / `IterAuditEvents` / `Health` / `Ready` / `Metrics`
 - MCP：`Initialize` / `ListTools` / `CallTool` / `CallToolJSON` / `Ping`
 - RPC 提供五个类型化只读方法、分页迭代、按范围核对部署及底层 Kitex 别名。
-- RPC 另有 `ListDeployments`：按集群解码缓存中的 Deployment（命名空间在客户端过滤，
-  服务端契约没有该字段），返回不含 Pod 原样的 `DeploymentState`。
+- `ListDeploymentSummaries` 按集群 UID 读取有效的 Deployment，可在本地按命名空间过滤。每项保留全部容器的名称和镜像。单目标使用 `GetDeployment` 指定命名空间、名称与容器。
 - 完整目录收录 184 条路由。其他 HTTP 接口可用 `Do`、`DoOps` 或 `DoEnvelope` 调用。
 
 ## REST 快速开始
 
 ```go
-import "github.com/yi-nology/kubuddy-sdk/go"
+import "github.com/tuxbuddy/kubuddy-sdk/go"
 
 cli, err := kubuddy.NewClient(
-    kubuddy.WithBaseURL("http://kubuddy.kuboard.svc:9090"),
+    kubuddy.WithBaseURL("http://kubuddy.kubuddy.svc:9090"),
     kubuddy.WithAccessKey(os.Getenv("KUBUDDY_AK"), os.Getenv("KUBUDDY_SK")),
-    kubuddy.WithOpsBaseURL("http://kubuddy.kuboard.svc:19095"),
+    kubuddy.WithOpsBaseURL("http://kubuddy.kubuddy.svc:19095"),
 )
 if err != nil {
     return err
@@ -67,7 +66,7 @@ objects, err := cli.ListCachedObjects(ctx, kubuddy.ClusterCacheQuery{
 | `WithAccessKey(ak, sk)` | 机器凭据 `<AK>.<SK>`；与 `WithToken` 互斥 |
 | `WithToken(jwt)` | 人类会话 JWT |
 | `WithHTTPClient` / `WithTimeout` | 自定义 `*http.Client` / 单请求超时（默认 30s） |
-| `WithUserAgent` | 可覆盖默认的 `kubuddy-sdk-go/<版本>`。已发布的 `go/v0.5.1` 仍上报 `0.5.0`，依赖版本以 Go 模块信息为准 |
+| `WithUserAgent` | 可覆盖默认的 `kubuddy-sdk-go/<版本>`。使用 `go version -m` 检查二进制中的模块版本 |
 | `WithHeader(k, v)` / `WithHeaderInjector(fn)` | 静态附加头（同名按 Add 追加；`Content-Type` 例外，按覆盖语义最后设置生效）/ 每请求动态头（traceparent、动态凭据；本 SDK 不引入 OTel 依赖） |
 | `WithRetry(max, base)` / `WithRetryJitter(0~1)` | 只读请求重试次数与退避（默认 2 次 / 200ms / 20% 单边向上抖动 / 上限 5s） |
 | `WithMaxResponseBytes(n)` | 响应体上限（默认 64 MiB；超限返回 `ErrResponseTooLarge`） |
@@ -105,7 +104,7 @@ case errors.Is(err, kubuddy.ErrResponseTooLarge):
 }
 ```
 
-兼容错误体：KuboardResponse 信封、RFC 7807 ProblemDetail、变更计划 `{error,reason}` /
+按端点解析错误体：KubuddyResponse 信封、RFC 7807 ProblemDetail、变更计划 `{error,reason}` /
 `{success:false,message}`、JSON-RPC `error.message`、纯文本（按 rune 截断 512 字符）。
 `APIError.BizError()` 可转换为 `oekit/pkg/errors.BizError`（`BizCode`=`Code`、`HTTPCode`=`StatusCode`）。
 `APIError.RawBody` 保留原始响应体（排障用，可能含敏感信息，勿直接落日志）；
@@ -114,7 +113,7 @@ case errors.Is(err, kubuddy.ErrResponseTooLarge):
 ### 登录契约（`Login`）
 
 - 成功 `data` 含 `accessToken` / `tokenId` / `mfaRecoveryCodesRemaining` 及可选
-  `mfaBindRequired` / `mfaVerified`；`LoginResult.MFARequired` 仅历史兼容，服务端从不设置。
+  `mfaBindRequired` / `mfaVerified`；MFA 挑战通过 HTTP 400 返回。
 - 用户名或密码错误、账号锁定/过期/禁用：HTTP 401（`ErrUnauthorized`）；开启详细失败提示时
   `APIError.Data` 含 `accessState`（`locked`/`expired`/`disabled`/`passwordExpired`）。
 - 参数缺失、密码非 Base64、`userSource` 非法、MFA 校验码无效：HTTP 400（`ErrBadRequest`）。
@@ -122,6 +121,32 @@ case errors.Is(err, kubuddy.ErrResponseTooLarge):
   （`errors.Is(err, ErrMFARequired)` 与 `errors.Is(err, ErrBadRequest)` 均成立，
   `errors.As(err, &apiErr)` 仍可取 `*APIError`）；调用方据此提示输入 TOTP 后重试。
 - 服务端内部错误（请求体非法 JSON、查询用户失败、签发令牌失败）：HTTP 500（`ErrServer`）。
+
+### 登录后的会话操作
+
+`Login` 会检查 `accessToken` 和 `tokenId`。缺少任一项时返回 `ErrOperationFailed`。登录结果由调用方保管，客户端不会自动将机器凭据切换为用户会话。
+
+```go
+result, err := client.Login(ctx, kubuddy.LoginRequest{
+    Username: username,
+    Password: password,
+})
+if err != nil {
+    return err
+}
+session, err := kubuddy.NewClient(kubuddy.WithBaseURL(baseURL), kubuddy.WithToken(result.AccessToken))
+if err != nil {
+    return err
+}
+// 完成当前会话的业务操作后撤销令牌。
+return session.Logout(ctx)
+```
+
+- `session.UpdatePassword(ctx, newPassword)` 修改本地账号自己的密码。
+- `session.ResetUserPassword(ctx, userUID, newPassword)` 供获得对应授权的管理员按账号 UID 设置新密码。
+- `session.Logout(ctx)` 只撤销当前会话。退出后清理本地令牌，丢弃对应的客户端。收到网络错误时不要假定远端已经撤销。
+
+三个方法均要求使用 `WithToken` 创建的用户会话，传入机器身份会在本地返回 `ErrUnauthorized`。新密码由 SDK 编码后放入 JSON 请求体，长度上限为 72 字节，还必须符合服务端策略。请使用 HTTPS，避免记录请求体和令牌。上述写操作不做自动重试。
 
 ### 重试与传输（oekit 集成）
 
@@ -146,7 +171,7 @@ _, err = cli.RollbackChangePlan(ctx, planID)
 _, err = cli.DeleteChangePlan(ctx, planID)
 ```
 
-变更计划端点**不走 KuboardResponse 信封**（列表 `{list,...}`、详情/审批 `{success:true,plan}`、
+变更计划端点**不走 KubuddyResponse 信封**（列表 `{list,...}`、详情/审批 `{success:true,plan}`、
 失败 `{success:false,message}`、未认证 401 `{error,reason}`）；SDK 已按端点正确解码。
 审批 / 拒绝 / 回滚 / 删除在 REST 面需要人类 JWT（`WithToken`）；机器身份请走 MCP 变更计划工具流
 （`create_plan → append_step_to_plan → finalize_plan → 用户审批 → apply_plan`）。
@@ -155,7 +180,7 @@ _, err = cli.DeleteChangePlan(ctx, planID)
 `ChangePlanQuery` 的 `TaskID` / `ClusterID` / `Namespace` / `DangerLevel` / `Keyword` /
 `ExpiresWithinMinutes` / `SortBy` / `SortOrder` 均编码到 query；`ClusterCacheQuery` 的
 `LabelSelector` / `TaintSelector` / `NodeStatus` 与 `ClusterListQuery` 的 `StartTime` /
-`EndTime` 同理。服务端 v0.5.0 暂未把这些条件下传查询核（SDK 已按契约发送，修复跟踪 issue #5），
+`EndTime` 同理。服务端 暂未把这些条件下传查询核（SDK 已按契约发送，修复跟踪 issue #5），
 在服务端补齐前不要依赖这些过滤条件生效。
 
 ## 审计事件与探针（19095）
@@ -177,10 +202,10 @@ m, err := cli.Metrics(ctx)
 ## MCP 客户端（`mcp` 包）
 
 ```go
-import "github.com/yi-nology/kubuddy-sdk/go/mcp"
+import "github.com/tuxbuddy/kubuddy-sdk/go/mcp"
 
 mcpCli, err := mcp.NewClient(
-    mcp.WithBaseURL("http://kubuddy.kuboard.svc:9090"),
+    mcp.WithBaseURL("http://kubuddy.kubuddy.svc:9090"),
     mcp.WithAccessKey(ak, sk),
     mcp.WithClientInfo("my-service", "1.2.3"), // 写入变更计划 client_name 与审计
     mcp.WithTimeout(2*time.Minute),            // 阻塞型工具（等待审批等）放大超时
@@ -212,7 +237,7 @@ err = mcpCli.CallToolJSON(ctx, "list_clusters", map[string]any{}, &out)
 
 ### 给可见工具显示风险和审批提示
 
-服务端 `v0.5.5` 的 `tools/list` 返回当前账号可见的名称、说明和参数结构。需要展示风险等级、审批和预演能力时，在服务启动时加载[部署版本对应的工具清单](https://github.com/yi-nology/kubuddy-service/blob/v0.5.5/docs/mcp-tools.json)，并复用解析结果。以下方法从 `go/v0.9.0` 开始提供。
+服务端 `v0.6.0` 的 `tools/list` 返回当前账号可见的名称、说明和参数结构。需要展示风险等级、审批和预演能力时，在服务启动时加载[部署版本对应的工具清单](https://github.com/tuxbuddy/kubuddy-service/blob/v0.6.0/docs/mcp-tools.json)，并复用解析结果。以下方法从 `go/v0.10.0` 开始提供。
 
 ```go
 manifest, err := mcp.ParseToolManifest(manifestJSON)
@@ -260,12 +285,12 @@ for _, item := range page.List {
 
 使用受范围限制的观察凭据读取资源树时，使用 `rpc.DeploymentObserver` 的类型化方法：`ListReplicaSets`、`ListPods`、`ListEvents`、`ListServices`。它们按页返回脱敏视图并核对集群身份、UID、目标归属与分页，不经过 `Reader.ListK8sObjects` 的 `ClusterCacheItem` 校验。
 
-`Reader` 提供按集群 UID 查询的 `ListNamespaces`、`ListNodes`、`ListDeploymentSummaries` 与 `GetDeployment`。服务端新增 `workloadtrees` 能力后可显式启用 `GetWorkloadTree` 和 `GetWorkloadHealth`。事件扩展 `workloadevents` 对应 `GetWorkloadEvents`，空列表也会返回 Deployment UID。已发布的服务端 `v0.5.5` 使用上述四个单项资源读取方法。见[接入指南](SERVICE_INTEGRATION.md)的权限表与示例。
+`Reader` 提供按集群 UID 查询的 `ListNamespaces`、`ListNodes`、`ListDeploymentSummaries` 与 `GetDeployment`。发布系统使用 `DeploymentObserver` 读取限定范围的工作负载树和事件。
 
 ## 任意路由
 
 ```go
-resp, err := cli.Do(ctx, http.MethodGet, "/api/k8s.kuboard.cn/v4/list-nodes", query, nil)
+resp, err := cli.Do(ctx, http.MethodGet, "/api/k8s.kubuddy.cn/v4/list-nodes", query, nil)
 var out kubuddy.Page[kubuddy.Cluster]
 err = cli.DoEnvelope(ctx, http.MethodGet, kubuddy.PathClusters, query, nil, &out) // 解信封 data
 ```
@@ -293,7 +318,7 @@ golangci-lint run
 
 新服务可使用 `rpc.NewDeploymentObserver` 自动读取轮换凭据，并通过 `Check` 一次完成采样与核对。参考[完整示例](examples/integration/service.go)和[服务接入指南](SERVICE_INTEGRATION.md)。以下保留 v0.3.0 的底层接法。
 
-Go SDK `v0.3.0` 新增此功能。服务端需支持 `rollout.schema=1` 并启用观察策略。集群与工作负载范围由运维端固定。
+服务端需支持 `rollout.schema=1` 并启用观察策略。集群与工作负载范围由运维端固定。
 本地 `Targets` 只校验响应，无法通过请求扩大读取范围。服务端未启用时不会降级为通用查询。
 
 ```go
@@ -319,5 +344,4 @@ view := views["api"]
 排序放在 `Missing`。缺失项必须标为未知。分页截断、目标越界、重复 UID、混合时刻或响应损坏
 都会拒绝整次采样。两种调用均只读一页，不传递自定义筛选条件。
 
-从 v0.3.0 迁移时请核对[行为变化](CHANGELOG.md)。此版使用 `github.com/oekit/pkg v0.85.0`，避免强制引入
-`v0.86.0` 的 SSE 接口变更。应用可用 `go list -m github.com/oekit/pkg` 检查最终选中版本。
+使用 `go list -m github.com/tuxbuddy/kubuddy-sdk/go` 核对当前模块版本。

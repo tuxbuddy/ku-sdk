@@ -16,7 +16,7 @@ import (
 	"github.com/oekit/pkg/mathx"
 	"github.com/oekit/pkg/timex"
 
-	"github.com/yi-nology/kubuddy-sdk/go/internal/sdkhttp"
+	"github.com/tuxbuddy/kubuddy-sdk/go/internal/sdkhttp"
 )
 
 const (
@@ -314,7 +314,7 @@ type Response struct {
 
 // Do 向主端口发起任意 REST 请求。
 //
-// path 形如 /api/cluster.kuboard.cn/v4/cluster（已转义的路径段原样保留）；
+// path 形如 /api/cluster.kubuddy.cn/v4/cluster（已转义的路径段原样保留）；
 // query 可为 nil；body 为 nil、[]byte、string、io.Reader 或可 JSON 序列化的值。
 // 只有可 JSON 序列化的 body 才自动带 Content-Type: application/json；[]byte / string /
 // io.Reader 原始 body 不自动设置 Content-Type（由调用方通过 WithHeader("Content-Type", ...)
@@ -331,7 +331,7 @@ func (c *Client) DoOps(ctx context.Context, method, path string, query url.Value
 	return c.do(ctx, c.opsBaseURL, method, path, query, body)
 }
 
-// DoEnvelope 向主端口发起请求并按 KuboardResponse 信封解码 data 到 out（out 可为 nil）。
+// DoEnvelope 向主端口发起请求并按 KubuddyResponse 信封解码 data 到 out（out 可为 nil）。
 // 用于访问未提供类型化方法的路由；非 2xx 或信封 code != 200 返回 *APIError。
 func (c *Client) DoEnvelope(ctx context.Context, method, path string, query url.Values, body, out any) error {
 	resp, err := c.Do(ctx, method, path, query, body)

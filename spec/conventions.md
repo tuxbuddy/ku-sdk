@@ -21,10 +21,10 @@
   - RPC：RPC metadata persistent value `x-kubuddy-access-key: <AK>.<SK>`。
   - 19095 审计查询：`Bearer JWT` 或 `Bearer <AK>.<SK>`（同一开关）+ 审计读权限。
 - **人类 JWT**：`Authorization: Bearer <JWT>`；REST 写操作（含变更计划审批/拒绝/回滚/删除）必须人类 JWT。
-- **登录端点** `POST /api/login.kuboard.cn/v4/login`（匿名）：
+- **登录端点** `POST /api/login.kubuddy.cn/v4/login`（匿名）：
   - body `{"username","password","userSource","totpCode"?}`，其中 `password` 必须 **Base64(明文口令)**；
   - `userSource` 缺省 `"dao"`；成功 `data` 含 `accessToken` / `tokenId` / `mfaRecoveryCodesRemaining`
-    及可选的 `mfaBindRequired` / `mfaVerified`（`mfaRequired` 仅历史兼容字段，服务端成功响应从不设置）；
+    及可选的 `mfaBindRequired` / `mfaVerified`；
   - 参数缺失 / 密码非 Base64 / `userSource` 非法 / MFA 校验码无效：**HTTP 400** 错误信封；
     MFA 校验码必填：**HTTP 400** 错误信封且 `data.mfaRequired=true`；
   - 用户名或密码错误 / 账号锁定、过期、禁用：**HTTP 401** 错误信封（开启详细失败提示时
@@ -35,7 +35,7 @@
 
 ## 3. 响应形态
 
-### 3.1 KuboardResponse 信封（大多数 REST 路由）
+### 3.1 KubuddyResponse 信封（大多数 REST 路由）
 
 ```json
 {"code": 200, "data": T, "timestamp": "2026-12-20T10:00:00.000+08:00"}
@@ -50,7 +50,7 @@
 
 ### 3.2 无信封端点（例外，必须按端点特殊处理）
 
-- **变更计划** `/api/mcp.kuboard.cn/v4/change-plans**`：
+- **变更计划** `/api/mcp.kubuddy.cn/v4/change-plans**`：
   - 列表：`{"list":[...],"pageNum":1,"pageSize":20,"total":N}`（即 Page 壳，无 `code/data`）；
   - 详情 `GET /{planId}`：成功 `{"success":true,"plan":{...}}`；失败 HTTP 200 `{"success":false,"message":"plan not found: ..."}`；
   - 审批 `POST /{planId}/approve` body `{"stepIds":[...]}`（缺省/空 = 全量审批）→
@@ -105,10 +105,10 @@
 - 需要严格增量的消费方按服务端 README `10 的「水位 `(create_time, id)` 遇到水位行即停」协议自行实现。
 - 自动翻页工具（如 Go `CollectPages`）以 `total` 与短页判定终止；必须处理服务端 clamp `pageSize` 的情况。
 - **列表过滤参数（契约声明，SDK 必须编码到 query 发送）**：
-  - `GET /api/mcp.kuboard.cn/v4/change-plans`：`status/planId/clientName/taskId/clusterId/namespace/dangerLevel/keyword/expiresWithinMinutes/sortBy/sortOrder`；
-  - `GET /api/cluster.kuboard.cn/v4/cluster-cache`：`labelSelector/taintSelector/nodeStatus`；
-  - `GET /api/cluster.kuboard.cn/v4/cluster`：`startTime/endTime`。
-  v0.5.0 服务端尚未把这些条件下传查询核（有效过滤仅部分字段），修复跟踪见 issue #5；
+  - `GET /api/mcp.kubuddy.cn/v4/change-plans`：`status/planId/clientName/taskId/clusterId/namespace/dangerLevel/keyword/expiresWithinMinutes/sortBy/sortOrder`；
+  - `GET /api/cluster.kubuddy.cn/v4/cluster-cache`：`labelSelector/taintSelector/nodeStatus`；
+  - `GET /api/cluster.kubuddy.cn/v4/cluster`：`startTime/endTime`。
+  服务端尚未把这些条件下传查询核（有效过滤仅部分字段），修复跟踪见 issue #5；
   在服务端补齐前调用方不得假定过滤已生效。
 
 ## 7. 审计事件游标（19095 `/audit/events`）
@@ -127,7 +127,7 @@
 - `initialize` 响应为 `application/json` 且响应头带 `Mcp-Session-Id`；随后发送无 `id` 的
   `notifications/initialized`（202）。其余请求响应为单帧 SSE：`id:<session>\nevent:message\ndata:<json>\n\n`。
 - `tools/list` 是逐用户裁剪后的可见子集（白名单 → RBAC → capability → 审批门）；全量清单见 `mcp/tools.json`。
-- 服务端 `v0.5.5` 的 `tools/list` 不返回清单里的 `annotations` 和 `kubuddy` 扩展。按线上返回的名称和输入结构匹配对应版本的清单，仅给可见工具显示提示。未匹配到的工具保留未知状态，显示提示不参与授权。
+- 服务端 `v0.6.0` 的 `tools/list` 不返回清单里的 `annotations` 和 `kubuddy` 扩展。按线上返回的名称和输入结构匹配对应版本的清单，仅给可见工具显示提示。未匹配到的工具保留未知状态，显示提示不参与授权。
 - `tools/call` 结果：`{"content":[{"type":"text","text":"..."}],"isError":false}`。
   **工具级失败**有两种线上形态（都不是协议错误）：
   1. `isError=true`（如变更计划工具错误）；
@@ -146,12 +146,12 @@
 - 视图对象带 `payloadJson`（REST 原文），可按字段消费或解全量。
 - 类型化业务错误码：40101 未认证、40301 越权、40401 不存在、40001 参数非法、50001 内部错误。
 
-服务端 `v0.5.1` 起，通用机器凭据会检查所属账号状态。`ListClusters` 和通用 `ListK8sObjects` 要求 `kuboard` 作用域的 `cluster.kuboard.cn/cluster` 资源具备 `list` 权限，`GetCluster` 要求 `get` 权限。变更计划仍按所属用户隔离。详见[机器账号权限表](../go/SERVICE_INTEGRATION.md)。
+通用机器凭据会检查所属账号状态。`ListClusters` 和通用 `ListK8sObjects` 要求 `kubuddy` 作用域的 `cluster.kubuddy.cn/cluster` 资源具备 `list` 权限，`GetCluster` 要求 `get` 权限。变更计划仍按所属用户隔离。详见[机器账号权限表](../go/SERVICE_INTEGRATION.md)。
 
 ### 9.1 限定范围的部署核对
 
-- 聚合树是可选的观察端扩展。使用 `ListK8sObjects`，`apiGroup=apps`、`resource=workloadtrees`（树）或 `resource=workloadevents`（事件）、`name` 精确匹配、页码和页大小均为 1。服务端 `v0.5.5` 尚未提供此扩展。禁止在拒绝访问或响应不完整时切换到权限更大的凭据。
-- 观察身份使用独立的 `obs-` 令牌。服务端策略决定集群、命名空间和目标，客户端在请求和响应两端复核。文件格式和轮换顺序见[服务端说明](https://github.com/yi-nology/kubuddy-service/blob/v0.5.5/docs/deployment-observer.md)。
+- 使用 `ListK8sObjects`、`apiGroup=apps`、`resource=workloadtrees`（树）或 `resource=workloadevents`（事件）、`name` 精确匹配、页码和页大小均为 1。授权策略是数组，每个 scope.resources 必须包含 `deployments`。
+- 观察身份使用独立的 `obs-` 令牌。服务端策略决定集群、命名空间和目标，客户端在请求和响应两端复核。文件格式和轮换顺序见[服务端说明](https://github.com/tuxbuddy/kubuddy-service/blob/v0.6.0/docs/deployment-observer.md)。
 - `ListK8sObjects` 只传 `clusterId`、`apiGroup=apps`、`resource=deployments`、`pageNum=1`、`pageSize=32`。不得通过更宽泛的查询或其他凭据重试。响应形态见[测试向量](fixtures/deployment-observation.json)。
 - 验证页头、总数、身份、UID、对象唯一性、`rollout.schema=1` 及同批次时间。缺失目标记录为 `unknown`，非法页或越界数据导致整批失败。
 - 独立读取发生在采样之后。同步年龄默认最多 90 秒，采样年龄最多 15 秒，时钟偏差最多 3 秒。状态和原因见[对接指南](../go/SERVICE_INTEGRATION.md)。不得仅凭采样结果批准写操作。
@@ -167,5 +167,17 @@
 ## 11. 版本与发版
 
 - 各语言独立 semver，使用路径前缀 tag：`go/vX.Y.Z`、`python/vX.Y.Z`、`java/vX.Y.Z`、`rust/vX.Y.Z`；
-  包管理器发布名建议：Go 模块 `github.com/yi-nology/kubuddy-sdk/go`、Python `kubuddy-sdk`、Rust crate `kubuddy-sdk`。
+  包管理器发布名建议：Go 模块 `github.com/tuxbuddy/kubuddy-sdk/go`、Python `kubuddy-sdk`、Rust crate `kubuddy-sdk`。
 - `spec/` 随仓库主干演进；破坏性契约变更需在各语言 CHANGELOG 标注并给出迁移说明。
+
+## 用户会话
+
+通过 `POST /api/login.kubuddy.cn/v4/login` 登录后，核对 `data.accessToken` 与 `data.tokenId` 均非空。后续用户请求携带对应的 Bearer 令牌。三个变更端点均不自动重试。
+
+| 操作 | POST 路径 | 请求及成功响应 |
+| --- | --- | --- |
+| 修改本地账号密码 | `/api/login.kubuddy.cn/v4/login-update-password` | JSON 对象的 `password` 为新密码 UTF-8 字节的标准 Base64，成功时 `data` 为 `"success"` |
+| 管理员重置密码 | `/api/auth.kubuddy.cn/v4/users/{uid}/reset-password` | 按目标用户 UID 定位，同样要求 JSON 的 `password` 字段及相应的管理权限 |
+| 退出 | `/api/login.kubuddy.cn/v4/logout` | 无需请求体，成功时返回 HTTP 200 空响应，仅撤销当前会话 |
+
+禁止把密码或令牌放进 URL。Base64 只用于传输编码，必须保护传输和日志。

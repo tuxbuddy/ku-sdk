@@ -54,8 +54,7 @@ func Targets(namespace string, targets map[string]string) bool {
 	return true
 }
 
-// Resources accepts the optional read scope extension. 空列表 = 只允许
-// deployments；不允许重复值和未知资源。
+// Resources requires explicit access to deployments and rejects duplicate or unknown entries.
 func Resources(resources []string) bool {
 	if len(resources) > MaxResources+1 {
 		return false
@@ -72,7 +71,7 @@ func Resources(resources []string) bool {
 			return false
 		}
 	}
-	return true
+	return seen["deployments"]
 }
 
 // Read accepts symlinks to regular files (as used by projected Secrets).

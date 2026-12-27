@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	kubuddy "github.com/yi-nology/kubuddy-sdk/go"
+	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
 )
 
 func TestWorkloadEventIdentity(t *testing.T) {

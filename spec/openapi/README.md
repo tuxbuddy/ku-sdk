@@ -8,7 +8,7 @@
 - 变更计划端点的「无信封」响应（`{list,...}` / `{success,true|false,...}`）与无信封错误
   （401/403 `{error, reason?, planId?}`，`ChangePlanError`）已在 schema 中如实表达。
 - 错误响应覆盖范围：
-  - `/api/**` 常规端点：401/403 使用全局 `Unauthorized`/`Forbidden`（KuboardResponse 信封）；
+  - `/api/**` 常规端点：401/403 使用全局 `Unauthorized`/`Forbidden`（KubuddyResponse 信封）；
     集群详情 404 使用 `NotFoundEnvelope`（服务端返回 404 信封，不是 ProblemDetail）。
   - 变更计划端点：401/403 使用 `ChangePlanUnauthorized`/`ChangePlanForbidden`（无信封）。
   - 登录：200、400（参数错误 / MFA 校验码必填 `data.mfaRequired` / MFA 校验码无效）、

@@ -102,7 +102,7 @@ func TestListClusters(t *testing.T) {
 				t.Errorf("query %s = %q, want %q", k, q.Get(k), v)
 			}
 		}
-		respond(t, w, 200, "{\"code\":200,\"data\":{\"list\":[{\"metadata\":{\"name\":\"prod\",\"uid\":\"c1\",\"resourceVersion\":42,\"createTime\":\"2026-12-20T10:00:00.000+08:00\"},\"spec\":{\"importType\":\"kubeconfig\",\"apiServerUrl\":\"https://10.0.0.1:6443\",\"apiServerSkipVerifyHostname\":true},\"status\":{\"status\":\"ready\",\"importStatus\":\"success\",\"k8sVersion\":{\"major\":\"1\",\"minor\":\"30\",\"gitVersion\":\"v1.30.2\"},\"cachedRowsTotal\":12},\"kind\":\"Cluster\",\"apiVersion\":\"cluster.kuboard.cn/v4\"}],\"pageNum\":2,\"pageSize\":10,\"total\":11},\"timestamp\":\"2026-12-20T10:00:00.000+08:00\"}")
+		respond(t, w, 200, "{\"code\":200,\"data\":{\"list\":[{\"metadata\":{\"name\":\"prod\",\"uid\":\"c1\",\"resourceVersion\":42,\"createTime\":\"2026-12-20T10:00:00.000+08:00\"},\"spec\":{\"importType\":\"kubeconfig\",\"apiServerUrl\":\"https://10.0.0.1:6443\",\"apiServerSkipVerifyHostname\":true},\"status\":{\"status\":\"ready\",\"importStatus\":\"success\",\"k8sVersion\":{\"major\":\"1\",\"minor\":\"30\",\"gitVersion\":\"v1.30.2\"},\"cachedRowsTotal\":12},\"kind\":\"Cluster\",\"apiVersion\":\"cluster.kubuddy.cn/v4\"}],\"pageNum\":2,\"pageSize\":10,\"total\":11},\"timestamp\":\"2026-12-20T10:00:00.000+08:00\"}")
 	})
 	cli := newTestClient(t, srv, nil)
 	page, err := cli.ListClusters(context.Background(), ClusterListQuery{
@@ -124,7 +124,7 @@ func TestListClusters(t *testing.T) {
 	if cl.Status.Status != "ready" || cl.Status.ImportStatus != "success" || cl.Status.K8sVersion == nil || cl.Status.K8sVersion.GitVersion != "v1.30.2" || cl.Status.CachedRowsTotal != 12 {
 		t.Errorf("status = %+v", cl.Status)
 	}
-	if cl.Kind != "Cluster" || cl.APIVersion != "cluster.kuboard.cn/v4" {
+	if cl.Kind != "Cluster" || cl.APIVersion != "cluster.kubuddy.cn/v4" {
 		t.Errorf("kind/apiVersion = %q/%q", cl.Kind, cl.APIVersion)
 	}
 	if got.Get("Authorization") != "Bearer ak_test.sk_test" {
@@ -642,7 +642,7 @@ func TestAnonymousRequestHasNoAuthHeader(t *testing.T) {
 	if err != nil {
 		t.Fatalf("NewClient: %v", err)
 	}
-	resp, err := cli.Do(context.Background(), http.MethodGet, "/api/anonymous.kuboard.cn/v4/branding", nil, nil)
+	resp, err := cli.Do(context.Background(), http.MethodGet, "/api/anonymous.kubuddy.cn/v4/branding", nil, nil)
 	if err != nil {
 		t.Fatalf("Do: %v", err)
 	}

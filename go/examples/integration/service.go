@@ -10,8 +10,8 @@ import (
 
 	nnsclient "github.com/oekit/nns/client"
 
-	kubuddy "github.com/yi-nology/kubuddy-sdk/go"
-	"github.com/yi-nology/kubuddy-sdk/go/rpc"
+	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
+	"github.com/tuxbuddy/kubuddy-sdk/go/rpc"
 )
 
 // ReadyClusters uses a reusable Reader. Consume one typed row at a time, and

@@ -11,7 +11,7 @@ import (
 	"strconv"
 )
 
-// Envelope 是 KuboardResponse<T> 的统一响应信封：
+// Envelope 是 KubuddyResponse<T> 的统一响应信封：
 //
 //	{code, message?, exception?, data?, timestamp, warnings?}
 //
@@ -25,7 +25,7 @@ type Envelope struct {
 	Warnings  []string        `json:"warnings,omitempty"`
 }
 
-// Page 是 KuboardPage<T>：列表接口的通用分页壳 {list,pageNum,pageSize,total}。
+// Page 是 KubuddyPage<T>：列表接口的通用分页壳 {list,pageNum,pageSize,total}。
 type Page[T any] struct {
 	List     []T   `json:"list"`
 	PageNum  int64 `json:"pageNum"`

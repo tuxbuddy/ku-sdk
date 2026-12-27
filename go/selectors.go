@@ -10,9 +10,9 @@ import (
 
 // 集群 / 命名空间选择器路由。
 const (
-	// PathSelectCluster 是集群选择器：GET /api/cluster.kuboard.cn/v4/cluster-cache/select-cluster。
+	// PathSelectCluster 是集群选择器：GET /api/cluster.kubuddy.cn/v4/cluster-cache/select-cluster。
 	PathSelectCluster = PathClusterCache + "/select-cluster"
-	// PathSelectNamespace 是命名空间选择器：GET /api/cluster.kuboard.cn/v4/cluster-cache/select-namespace。
+	// PathSelectNamespace 是命名空间选择器：GET /api/cluster.kubuddy.cn/v4/cluster-cache/select-namespace。
 	PathSelectNamespace = PathClusterCache + "/select-namespace"
 )
 
@@ -29,7 +29,7 @@ type SelectClusterItem struct {
 }
 
 // SelectClusterQuery 是集群选择器查询参数（空字段不发送）。
-// AuthScopeType: kuboard / cluster / namespace；AuthVerb: get / list / create / update / delete。
+// AuthScopeType: kubuddy / cluster / namespace；AuthVerb: get / list / create / update / delete。
 type SelectClusterQuery struct {
 	AuthScopeType          string
 	AuthAPIGroup           string

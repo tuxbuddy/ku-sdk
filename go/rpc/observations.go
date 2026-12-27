@@ -8,8 +8,8 @@ import (
 
 	"github.com/cloudwego/kitex/client/callopt"
 
-	kubuddy "github.com/yi-nology/kubuddy-sdk/go"
-	"github.com/yi-nology/kubuddy-sdk/go/internal/observerconfig"
+	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
+	"github.com/tuxbuddy/kubuddy-sdk/go/internal/observerconfig"
 )
 
 // DeploymentScope specifies the exact response expected by the caller. Only

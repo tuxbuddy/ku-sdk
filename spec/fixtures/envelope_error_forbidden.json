@@ -5,7 +5,7 @@
   "data": {
     "required": {
       "scopeType": "kubuddy",
-      "apiGroup": "cluster.kuboard.cn",
+      "apiGroup": "cluster.kubuddy.cn",
       "resource": "cluster",
       "verb": "get"
     }

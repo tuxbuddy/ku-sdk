@@ -4,7 +4,7 @@ import (
 	"context"
 	"time"
 
-	"github.com/yi-nology/kubuddy-sdk/go/rpc"
+	"github.com/tuxbuddy/kubuddy-sdk/go/rpc"
 )
 
 // InspectWorkload needs a server with the workloadtrees extension. Use

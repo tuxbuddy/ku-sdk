@@ -6,7 +6,7 @@ import (
 	"math"
 	"time"
 
-	kubuddy "github.com/yi-nology/kubuddy-sdk/go"
+	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
 )
 
 const (
@@ -45,8 +45,8 @@ type ReplicaSetObservation struct {
 // PodObservation is a redacted Pod owned through a target Deployment's
 // ReplicaSet. Image contains only the configured target container image.
 type PodObservation struct {
-	ReplicaSetUID  string     `json:"replicaSetUID,omitempty"`
-	DeploymentUID  string     `json:"deploymentUID,omitempty"`
+	ReplicaSetUID  string     `json:"replicaSetUID"`
+	DeploymentUID  string     `json:"deploymentUID"`
 	Kind           string     `json:"kind"`
 	ClusterID      string     `json:"clusterId"`
 	ClusterName    string     `json:"clusterName"`
@@ -66,8 +66,8 @@ type PodObservation struct {
 // EventObservation is a redacted Event whose involvedObject belongs to the
 // target Deployment tree. Message is truncated by the server to 4 KiB.
 type EventObservation struct {
-	InvolvedUID    string     `json:"involvedUID,omitempty"`
-	DeploymentUID  string     `json:"deploymentUID,omitempty"`
+	InvolvedUID    string     `json:"involvedUID"`
+	DeploymentUID  string     `json:"deploymentUID"`
 	Kind           string     `json:"kind"`
 	ClusterID      string     `json:"clusterId"`
 	ClusterName    string     `json:"clusterName"`
@@ -146,7 +146,7 @@ func decodeObserverPod(v *K8sCacheItem, scope DeploymentScope, name string) (Pod
 	var row PodObservation
 	if json.Unmarshal([]byte(v.PayloadJson), &row) != nil || !observerItemMatches(v, scope, row.ClusterID, row.ClusterName, row.UID) ||
 		row.Kind != "Pod" || row.Name == "" || !scope.target(row.DeploymentName) || row.ReplicaSetName == "" ||
-		row.Restarts < 0 || (name != "" && row.Name != name) {
+		row.DeploymentUID == "" || row.ReplicaSetUID == "" || row.Restarts < 0 || (name != "" && row.Name != name) {
 		return PodObservation{}, "", ErrInvalidResponse
 	}
 	return row, row.UID, nil
@@ -156,6 +156,8 @@ func decodeObserverEvent(v *K8sCacheItem, scope DeploymentScope, name string) (E
 	var row EventObservation
 	if json.Unmarshal([]byte(v.PayloadJson), &row) != nil || !observerItemMatches(v, scope, row.ClusterID, row.ClusterName, row.UID) ||
 		row.Kind != "Event" || row.Name == "" || row.InvolvedName == "" || !scope.target(row.DeploymentName) ||
+		row.DeploymentUID == "" || row.InvolvedUID == "" ||
+		(row.InvolvedKind == "Deployment" && (row.InvolvedName != row.DeploymentName || row.InvolvedUID != row.DeploymentUID)) ||
 		(row.InvolvedKind != "Deployment" && row.InvolvedKind != "ReplicaSet" && row.InvolvedKind != "Pod") ||
 		(name != "" && row.InvolvedName != name) {
 		return EventObservation{}, "", ErrInvalidResponse
