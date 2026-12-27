@@ -6,8 +6,8 @@ import (
 	"slices"
 	"time"
 
-	kubuddy "github.com/yi-nology/kubuddy-sdk/go"
-	"github.com/yi-nology/kubuddy-sdk/go/internal/observerconfig"
+	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
+	"github.com/tuxbuddy/kubuddy-sdk/go/internal/observerconfig"
 )
 
 // WorkloadHealth is diagnostic, never a deployment or rollback authorization.

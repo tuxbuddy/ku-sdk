@@ -313,7 +313,7 @@ func TestSpecErrorFixtures(t *testing.T) {
 		t.Errorf("login_bad_credentials_error -> %+v", bad)
 	}
 	nf := newAPIError(http.StatusNotFound, "", read("cluster_not_found_envelope.json"))
-	if nf.Code != http.StatusNotFound || nf.Message != "cluster.kuboard.cn/v4/Cluster/cluster-fixture is not found." || !errors.Is(nf, ErrNotFound) {
+	if nf.Code != http.StatusNotFound || nf.Message != "cluster.kubuddy.cn/v4/Cluster/cluster-fixture is not found." || !errors.Is(nf, ErrNotFound) {
 		t.Errorf("cluster_not_found_envelope -> %+v", nf)
 	}
 }

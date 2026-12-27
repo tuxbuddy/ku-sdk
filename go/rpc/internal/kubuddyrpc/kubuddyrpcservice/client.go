@@ -6,7 +6,7 @@ import (
 	"context"
 	client "github.com/cloudwego/kitex/client"
 	callopt "github.com/cloudwego/kitex/client/callopt"
-	kubuddyrpc "github.com/yi-nology/kubuddy-sdk/go/rpc/internal/kubuddyrpc"
+	kubuddyrpc "github.com/tuxbuddy/kubuddy-sdk/go/rpc/internal/kubuddyrpc"
 )
 
 // Client is designed to provide IDL-compatible methods with call-option parameter for kitex framework.

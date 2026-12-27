@@ -136,27 +136,27 @@ def check_representative_routes(routes: list[dict]) -> None:
     idx = route_index(routes)
 
     # #2: API mapping (ann/wire) representative routes.
-    if route_param(idx, "POST", "/api/login.kuboard.cn/v4/login", "body", "loginRequest") is None:
+    if route_param(idx, "POST", "/api/login.kubuddy.cn/v4/login", "body", "loginRequest") is None:
         fail("login route must project loginRequest as in=body")
-    if route_param(idx, "POST", "/api/login.kuboard.cn/v4/login", "query", "loginRequest") is not None:
+    if route_param(idx, "POST", "/api/login.kubuddy.cn/v4/login", "query", "loginRequest") is not None:
         fail("login route must not project loginRequest as query")
-    if route_param(idx, "POST", "/api/auth.kuboard.cn/v4/users/{uid}/reset-mfa", "body", "body") is None:
+    if route_param(idx, "POST", "/api/auth.kubuddy.cn/v4/users/{uid}/reset-mfa", "body", "body") is None:
         fail("reset-mfa route must project body as in=body")
-    helm = ("GET", "/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases")
+    helm = ("GET", "/api/helm.kubuddy.cn/v4/{clusterId}/namespaces/{ns}/releases")
     if route_param(idx, *helm, "path", "ns") is None:
         fail("helm release route must expose path param ns")
     if route_param(idx, *helm, "query", "namespace") is not None:
         fail("helm release route must not expose namespace as query")
-    oidc = ("GET", "/api/anonymous.kuboard.cn/v4/oidc/login-start")
+    oidc = ("GET", "/api/anonymous.kubuddy.cn/v4/oidc/login-start")
     if route_param(idx, *oidc, "query", "origin") is None:
         fail("oidc login-start must use wire name origin")
     if route_param(idx, *oidc, "query", "originParam") is not None:
         fail("oidc login-start must not use Java formal name originParam")
     if route_param(idx, *oidc, "query", "request") is not None or route_param(idx, *oidc, "query", "response") is not None:
         fail("oidc login-start must not expose servlet request/response params")
-    if route_param(idx, "POST", "/api/anonymous.kuboard.cn/v4/oidc/backchannel-logout", "query", "logout_token") is None:
+    if route_param(idx, "POST", "/api/anonymous.kubuddy.cn/v4/oidc/backchannel-logout", "query", "logout_token") is None:
         fail("backchannel-logout must use wire name logout_token")
-    if route_param(idx, "GET", "/api/helm.kuboard.cn/v4/chart-repos", "header", "X-User-Role") is None:
+    if route_param(idx, "GET", "/api/helm.kubuddy.cn/v4/chart-repos", "header", "X-User-Role") is None:
         fail("chart-repos must expose X-User-Role as header")
     if route_param(idx, "POST", "/k8s-api/{clusterId}/**", "header", "Content-Type") is None:
         fail("k8s-api must expose Content-Type as header")
@@ -170,14 +170,14 @@ def check_representative_routes(routes: list[dict]) -> None:
 
     # #5: filter contract must stay advertised in routes.json until the server honors it.
     filter_contract = {
-        ("GET", "/api/mcp.kuboard.cn/v4/change-plans"): [
+        ("GET", "/api/mcp.kubuddy.cn/v4/change-plans"): [
             "taskId", "clusterId", "namespace", "dangerLevel", "keyword",
             "expiresWithinMinutes", "sortBy", "sortOrder",
         ],
-        ("GET", "/api/cluster.kuboard.cn/v4/cluster-cache"): [
+        ("GET", "/api/cluster.kubuddy.cn/v4/cluster-cache"): [
             "labelSelector", "taintSelector", "nodeStatus",
         ],
-        ("GET", "/api/cluster.kuboard.cn/v4/cluster"): ["startTime", "endTime"],
+        ("GET", "/api/cluster.kubuddy.cn/v4/cluster"): ["startTime", "endTime"],
     }
     for key, names in filter_contract.items():
         route = idx.get(key)
@@ -295,7 +295,7 @@ def check_openapi() -> None:
     if not openapi.is_file():
         fail("missing spec/openapi/kubuddy-sdk.openapi.yaml")
     text = openapi.read_text(encoding="utf-8")
-    if "openapi: 3.0" not in text or "/api/cluster.kuboard.cn/v4/cluster" not in text:
+    if "openapi: 3.0" not in text or "/api/cluster.kubuddy.cn/v4/cluster" not in text:
         fail("openapi file looks incomplete")
     lines = text.splitlines()
     comps = parse_components(lines)
@@ -347,7 +347,7 @@ def check_openapi() -> None:
         if field not in cp_schema:
             fail(f"openapi ChangePlanError schema missing {field.rstrip(':')}")
 
-    # #7: cluster detail 404 is a KuboardResponse envelope (not ProblemDetail).
+    # #7: cluster detail 404 is a KubuddyResponse envelope (not ProblemDetail).
     _, cluster_get = op_for("getCluster")
     if "#/components/responses/NotFoundEnvelope" not in cluster_get["responses"].get("404", ""):
         fail("openapi getCluster 404 must reference NotFoundEnvelope")
@@ -391,7 +391,7 @@ def check_fixtures() -> None:
         fail("login_bad_credentials_error.json must be a 401 envelope with message")
     nf = load_json(FIXTURES / "cluster_not_found_envelope.json")
     if nf.get("code") != 404 or not nf.get("message") or "error" in nf:
-        fail("cluster_not_found_envelope.json must be a 404 KuboardResponse envelope")
+        fail("cluster_not_found_envelope.json must be a 404 KubuddyResponse envelope")
 
 
 def check_mcp_effects(tools: list[dict]) -> None:
@@ -443,9 +443,9 @@ def main() -> int:
     keys = {(r["method"], r["path"]) for r in routes}
     if len(keys) != len(routes) or len(routes) < 184:
         fail("routes.json has duplicate entries or an incomplete inventory")
-    if ("POST", "/api/auth.kuboard.cn/v4/oidc/logout") not in keys:
+    if ("POST", "/api/auth.kubuddy.cn/v4/oidc/logout") not in keys:
         fail("authenticated OIDC logout is missing")
-    if ("POST", "/api/anonymous.kuboard.cn/v4/oidc/logout") in keys:
+    if ("POST", "/api/anonymous.kubuddy.cn/v4/oidc/logout") in keys:
         fail("retired anonymous OIDC logout must not be advertised")
     if any(method == "ANY" for method, _ in keys):
         fail("use the methods registered by the server")

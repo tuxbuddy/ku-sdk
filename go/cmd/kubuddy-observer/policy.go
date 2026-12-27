@@ -1,7 +1,6 @@
 package main
 
 import (
-	"bytes"
 	"crypto/rand"
 	"crypto/sha256"
 	"encoding/hex"
@@ -12,18 +11,17 @@ import (
 	"slices"
 	"strings"
 
-	cfg "github.com/yi-nology/kubuddy-sdk/go/internal/observerconfig"
+	cfg "github.com/tuxbuddy/kubuddy-sdk/go/internal/observerconfig"
 )
 
 const (
 	maxGrants      = 32
 	maxPolicyBytes = 128 << 10
-	maxSingleBytes = 8 << 10
 )
 
 var (
 	errPolicy   = errors.New("invalid policy or duplicate credential fingerprint")
-	errScope    = errors.New("invalid scope, expected clusterId, clusterName, apiServer, namespace and targets")
+	errScope    = errors.New("invalid scope, expected clusterId, clusterName, apiServer, namespace, targets and resources")
 	errMismatch = errors.New("credential does not match the policy and scope")
 )
 
@@ -32,7 +30,7 @@ type scope struct {
 	APIServer string            `json:"apiServer"`
 	Namespace string            `json:"namespace"`
 	Targets   map[string]string `json:"targets"`
-	Resources []string          `json:"resources,omitempty"`
+	Resources []string          `json:"resources"`
 }
 
 type grant struct {
@@ -89,17 +87,9 @@ func parsePolicy(raw []byte) ([]grant, error) {
 	if len(raw) > maxPolicyBytes {
 		return nil, errPolicy
 	}
-	data := bytes.TrimSpace(raw)
 	var entries []json.RawMessage
-	if len(data) > 0 && data[0] == '[' {
-		if json.Unmarshal(data, &entries) != nil || len(entries) == 0 || len(entries) > maxGrants {
-			return nil, errPolicy
-		}
-	} else {
-		if len(raw) > maxSingleBytes {
-			return nil, errPolicy
-		}
-		entries = []json.RawMessage{data}
+	if json.Unmarshal(raw, &entries) != nil || len(entries) == 0 || len(entries) > maxGrants {
+		return nil, errPolicy
 	}
 	grants := make([]grant, len(entries))
 	seen := make(map[string]bool, len(entries))

@@ -2,7 +2,7 @@ openapi: 3.0.3
 
 info:
   title: KuBuddy SDK API (typed surface)
-  version: 0.5.1
+  version: 0.10.0
   description: |
     Typed REST + ops endpoints exposed by the KuBuddy SDKs.
     Full 184-route catalog lives in spec/rest/routes.json.
@@ -27,7 +27,7 @@ tags:
   - name: ops
 
 paths:
-  /api/cluster.kuboard.cn/v4/cluster:
+  /api/cluster.kubuddy.cn/v4/cluster:
     get:
       tags: [clusters]
       operationId: listClusters
@@ -58,7 +58,7 @@ paths:
         '401': {$ref: '#/components/responses/Unauthorized'}
         '403': {$ref: '#/components/responses/Forbidden'}
 
-  /api/cluster.kuboard.cn/v4/cluster/{uid}:
+  /api/cluster.kubuddy.cn/v4/cluster/{uid}:
     get:
       tags: [clusters]
       operationId: getCluster
@@ -80,7 +80,7 @@ paths:
         '403': {$ref: '#/components/responses/Forbidden'}
         '404': {$ref: '#/components/responses/NotFoundEnvelope'}
 
-  /api/cluster.kuboard.cn/v4/cluster-cache:
+  /api/cluster.kubuddy.cn/v4/cluster-cache:
     get:
       tags: [cluster-cache]
       operationId: listCachedObjects
@@ -126,7 +126,7 @@ paths:
         '401': {$ref: '#/components/responses/Unauthorized'}
         '403': {$ref: '#/components/responses/Forbidden'}
 
-  /api/cluster.kuboard.cn/v4/cluster-cache/cache-resources:
+  /api/cluster.kubuddy.cn/v4/cluster-cache/cache-resources:
     get:
       tags: [cluster-cache]
       operationId: listCachedResources
@@ -146,7 +146,7 @@ paths:
                         items: {$ref: '#/components/schemas/CachedResourceConfig'}
         '401': {$ref: '#/components/responses/Unauthorized'}
 
-  /api/cluster.kuboard.cn/v4/cluster-cache/cache-status:
+  /api/cluster.kubuddy.cn/v4/cluster-cache/cache-status:
     get:
       tags: [cluster-cache]
       operationId: clusterCacheStatus
@@ -167,7 +167,7 @@ paths:
                       data: {$ref: '#/components/schemas/CacheStatus'}
         '401': {$ref: '#/components/responses/Unauthorized'}
 
-  /api/cluster.kuboard.cn/v4/cluster-cache/node-summary:
+  /api/cluster.kubuddy.cn/v4/cluster-cache/node-summary:
     get:
       tags: [cluster-cache]
       operationId: nodeSummary
@@ -189,7 +189,7 @@ paths:
         '401': {$ref: '#/components/responses/Unauthorized'}
         '403': {$ref: '#/components/responses/Forbidden'}
 
-  /api/cluster.kuboard.cn/v4/cluster-cache/cache-data-count:
+  /api/cluster.kubuddy.cn/v4/cluster-cache/cache-data-count:
     get:
       tags: [cluster-cache]
       operationId: cacheDataCount
@@ -212,7 +212,7 @@ paths:
                         items: {$ref: '#/components/schemas/CacheDataCount'}
         '401': {$ref: '#/components/responses/Unauthorized'}
 
-  /api/cluster.kuboard.cn/v4/cluster-cache/search:
+  /api/cluster.kubuddy.cn/v4/cluster-cache/search:
     get:
       tags: [cluster-cache]
       operationId: search
@@ -238,13 +238,13 @@ paths:
                       data: {$ref: '#/components/schemas/SearchResult'}
         '401': {$ref: '#/components/responses/Unauthorized'}
 
-  /api/cluster.kuboard.cn/v4/cluster-cache/select-cluster:
+  /api/cluster.kubuddy.cn/v4/cluster-cache/select-cluster:
     get:
       tags: [cluster-cache]
       operationId: selectClusters
       summary: 集群选择器（按权限 / 就绪态过滤）
       parameters:
-        - {name: authScopeType, in: query, schema: {type: string, enum: [kuboard, cluster, namespace]}}
+        - {name: authScopeType, in: query, schema: {type: string, enum: [kubuddy, cluster, namespace]}}
         - {name: authApiGroup, in: query, schema: {type: string}}
         - {name: authResource, in: query, schema: {type: string}}
         - {name: authVerb, in: query, schema: {type: string, enum: [get, list, create, update, delete]}}
@@ -265,7 +265,7 @@ paths:
                         items: {$ref: '#/components/schemas/SelectClusterItem'}
         '401': {$ref: '#/components/responses/Unauthorized'}
 
-  /api/cluster.kuboard.cn/v4/cluster-cache/select-namespace:
+  /api/cluster.kubuddy.cn/v4/cluster-cache/select-namespace:
     get:
       tags: [cluster-cache]
       operationId: selectNamespaces
@@ -290,7 +290,7 @@ paths:
                         items: {$ref: '#/components/schemas/SelectNamespaceItem'}
         '401': {$ref: '#/components/responses/Unauthorized'}
 
-  /api/mcp.kuboard.cn/v4/change-plans:
+  /api/mcp.kubuddy.cn/v4/change-plans:
     get:
       tags: [change-plans]
       operationId: listChangePlans
@@ -317,7 +317,7 @@ paths:
               schema: {$ref: '#/components/schemas/ChangePlanPage'}
         '401': {$ref: '#/components/responses/ChangePlanUnauthorized'}
 
-  /api/mcp.kuboard.cn/v4/change-plans/{planId}:
+  /api/mcp.kubuddy.cn/v4/change-plans/{planId}:
     get:
       tags: [change-plans]
       operationId: getChangePlan
@@ -347,7 +347,7 @@ paths:
         '401': {$ref: '#/components/responses/ChangePlanUnauthorized'}
         '403': {$ref: '#/components/responses/ChangePlanForbidden'}
 
-  /api/mcp.kuboard.cn/v4/change-plans/{planId}/approve:
+  /api/mcp.kubuddy.cn/v4/change-plans/{planId}/approve:
     post:
       tags: [change-plans]
       operationId: approveChangePlan
@@ -374,7 +374,7 @@ paths:
         '401': {$ref: '#/components/responses/ChangePlanUnauthorized'}
         '403': {$ref: '#/components/responses/ChangePlanForbidden'}
 
-  /api/mcp.kuboard.cn/v4/change-plans/{planId}/reject:
+  /api/mcp.kubuddy.cn/v4/change-plans/{planId}/reject:
     post:
       tags: [change-plans]
       operationId: rejectChangePlan
@@ -399,7 +399,7 @@ paths:
         '401': {$ref: '#/components/responses/ChangePlanUnauthorized'}
         '403': {$ref: '#/components/responses/ChangePlanForbidden'}
 
-  /api/mcp.kuboard.cn/v4/change-plans/{planId}/rollback:
+  /api/mcp.kubuddy.cn/v4/change-plans/{planId}/rollback:
     post:
       tags: [change-plans]
       operationId: rollbackChangePlan
@@ -415,7 +415,7 @@ paths:
         '401': {$ref: '#/components/responses/ChangePlanUnauthorized'}
         '403': {$ref: '#/components/responses/ChangePlanForbidden'}
 
-  /api/login.kuboard.cn/v4/login:
+  /api/login.kubuddy.cn/v4/login:
     post:
       tags: [login]
       operationId: login
@@ -594,12 +594,12 @@ components:
         application/json:
           schema: {$ref: '#/components/schemas/ProblemDetail'}
     NotFoundEnvelope:
-      description: 处理器返回的不存在（KuboardResponse 错误信封，如集群详情 404）
+      description: 处理器返回的不存在（KubuddyResponse 错误信封，如集群详情 404）
       content:
         application/json:
           schema: {$ref: '#/components/schemas/Envelope'}
     ChangePlanUnauthorized:
-      description: 变更计划未认证（无信封形态，不使用 KuboardResponse）
+      description: 变更计划未认证（无信封形态，不使用 KubuddyResponse）
       content:
         application/json:
           schema: {$ref: '#/components/schemas/ChangePlanError'}
@@ -952,10 +952,6 @@ components:
       properties:
         accessToken: {type: string}
         tokenId: {type: string}
-        mfaRequired:
-          type: boolean
-          deprecated: true
-          description: 历史兼容字段；服务端成功响应从不设置。MFA 挑战见 400 响应的 data.mfaRequired。
         mfaBindRequired: {type: boolean}
         mfaRecoveryCodesRemaining: {type: integer}
         mfaVerified: {type: boolean}

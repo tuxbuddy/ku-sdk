@@ -8,7 +8,7 @@ import (
 	"net/http"
 	"time"
 
-	kubuddy "github.com/yi-nology/kubuddy-sdk/go"
+	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
 )
 
 func ExampleNewClient() {
@@ -78,7 +78,7 @@ func ExampleClient_Do() {
 		fmt.Println(err)
 		return
 	}
-	resp, err := cli.Do(context.Background(), http.MethodGet, "/api/k8s.kuboard.cn/v4/list-nodes", nil, nil)
+	resp, err := cli.Do(context.Background(), http.MethodGet, "/api/k8s.kubuddy.cn/v4/list-nodes", nil, nil)
 	if err != nil {
 		fmt.Println(err)
 		return

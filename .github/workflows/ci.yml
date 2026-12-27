@@ -40,7 +40,7 @@ jobs:
         run: |
           set -euo pipefail
           VERSION="v2.14.0"
-          curl -sSfL "https://raw.githubusercontent.com/golangci/golangci-lint/${VERSION}/install.sh" \
+          curl --retry 4 --retry-delay 3 --retry-all-errors -sSfL "https://raw.githubusercontent.com/golangci/golangci-lint/${VERSION}/install.sh" \
             | sh -s -- -b "$(go env GOPATH)/bin" "${VERSION}"
           echo "$(go env GOPATH)/bin" >> "$GITHUB_PATH"
 
@@ -79,8 +79,8 @@ jobs:
       - name: Check out the matching service contracts
         uses: actions/checkout@v7
         with:
-          repository: yi-nology/kubuddy-service
-          ref: d2a8f178331be0d94b3f63ad3aacb6561c71c1b4 # v0.5.5
+          repository: tuxbuddy/kubuddy-service
+          ref: 6459fe177c45d09d40652d82c8c74e4177e5ba1b # v0.6.0
           path: .upstream
           persist-credentials: false
           sparse-checkout: |

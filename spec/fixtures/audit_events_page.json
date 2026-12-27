@@ -11,7 +11,7 @@
       "method": "GET",
       "verb": "list",
       "scopeType": "kubuddy",
-      "apiGroup": "cluster.kuboard.cn",
+      "apiGroup": "cluster.kubuddy.cn",
       "resource": "cluster",
       "clusterId": "cluster-fixture",
       "userId": "user-fixture",

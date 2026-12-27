@@ -11,15 +11,15 @@ import (
 
 // 主端口上 SDK 封装的路由前缀（其余任意路由可用 Do 访问）。
 const (
-	// PathClusters 是集群列表 / 详情路由前缀：GET /api/cluster.kuboard.cn/v4/cluster[/{uid}]。
-	PathClusters = "/api/cluster.kuboard.cn/v4/cluster"
-	// PathClusterCache 是集群缓存资源列表 / 资源配置：GET /api/cluster.kuboard.cn/v4/cluster-cache[/cache-resources]。
-	PathClusterCache = "/api/cluster.kuboard.cn/v4/cluster-cache"
+	// PathClusters 是集群列表 / 详情路由前缀：GET /api/cluster.kubuddy.cn/v4/cluster[/{uid}]。
+	PathClusters = "/api/cluster.kubuddy.cn/v4/cluster"
+	// PathClusterCache 是集群缓存资源列表 / 资源配置：GET /api/cluster.kubuddy.cn/v4/cluster-cache[/cache-resources]。
+	PathClusterCache = "/api/cluster.kubuddy.cn/v4/cluster-cache"
 	// PathChangePlans 是变更计划列表 / 详情 / 审批路由前缀（无信封响应）。
-	PathChangePlans = "/api/mcp.kuboard.cn/v4/change-plans"
+	PathChangePlans = "/api/mcp.kubuddy.cn/v4/change-plans"
 )
 
-// Cluster 是 KuboardCluster 的常用字段视图（metadata → spec → status → kind → apiVersion）。
+// Cluster 是 KubuddyCluster 的常用字段视图（metadata → spec → status → kind → apiVersion）。
 // 完整原文可用 Do 取回后自行解析。
 type Cluster struct {
 	Metadata   ClusterMetadata `json:"metadata"`
@@ -77,8 +77,8 @@ type ClusterStatus struct {
 	ImportFailureInfo         json.RawMessage   `json:"importFailureInfo,omitempty"`
 }
 
-// ClusterListQuery 是 GET /api/cluster.kuboard.cn/v4/cluster 的查询参数（空字段不发送）。
-// StartTime / EndTime 按契约编码为 query 参数发送，但服务端 v0.5.0 的 listClusters
+// ClusterListQuery 是 GET /api/cluster.kubuddy.cn/v4/cluster 的查询参数（空字段不发送）。
+// StartTime / EndTime 按契约编码为 query 参数发送，但服务端 的 listClusters
 // 尚未下传时间范围（跟踪 issue #5，服务端修复前会被忽略）。
 type ClusterListQuery struct {
 	PageNum      int64
@@ -110,7 +110,7 @@ func (q ClusterListQuery) values() url.Values {
 	return v
 }
 
-// ListClusters 分页查询集群列表（GET /api/cluster.kuboard.cn/v4/cluster）。
+// ListClusters 分页查询集群列表（GET /api/cluster.kubuddy.cn/v4/cluster）。
 func (c *Client) ListClusters(ctx context.Context, q ClusterListQuery) (*Page[Cluster], error) {
 	var page Page[Cluster]
 	if err := c.doEnvelope(ctx, http.MethodGet, PathClusters, q.values(), nil, &page); err != nil {
@@ -119,7 +119,7 @@ func (c *Client) ListClusters(ctx context.Context, q ClusterListQuery) (*Page[Cl
 	return &page, nil
 }
 
-// GetCluster 按 uid 查询单个集群（GET /api/cluster.kuboard.cn/v4/cluster/{uid}）。
+// GetCluster 按 uid 查询单个集群（GET /api/cluster.kubuddy.cn/v4/cluster/{uid}）。
 func (c *Client) GetCluster(ctx context.Context, uid string) (*Cluster, error) {
 	uid = strings.TrimSpace(uid)
 	if uid == "" {

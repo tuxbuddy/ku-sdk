@@ -60,7 +60,7 @@ type SearchGroup struct {
 	Hits       []SearchHit `json:"hits"`
 }
 
-// SearchResult 是全局搜索结果（KuboardSearchResult）。
+// SearchResult 是全局搜索结果（KubuddySearchResult）。
 type SearchResult struct {
 	Groups        []SearchGroup `json:"groups"`
 	SearchedTypes int           `json:"searchedTypes"`

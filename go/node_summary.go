@@ -11,7 +11,7 @@ import (
 // PathNodeSummary 是节点聚合摘要路由：GET .../cluster-cache/node-summary。
 const PathNodeSummary = PathClusterCache + "/node-summary"
 
-// NodeSummary 是节点聚合摘要（KuboardNodeSummary）。
+// NodeSummary 是节点聚合摘要（KubuddyNodeSummary）。
 // Nodes 为 nil 表示请求未带 includeNodes（字段缺席）；非 nil 且为空切片表示无节点。
 type NodeSummary struct {
 	Cached            bool               `json:"cached"`
@@ -31,7 +31,7 @@ type NodeSummaryTotals struct {
 	AllocatablePods       int64 `json:"allocatablePods"`
 }
 
-// NodeSummaryNode 是节点摘要里的单节点视图（KuboardNodeSlim）。
+// NodeSummaryNode 是节点摘要里的单节点视图（KubuddyNodeSlim）。
 type NodeSummaryNode struct {
 	Name                  string            `json:"name"`
 	RoleLabels            map[string]string `json:"roleLabels"`

@@ -8,7 +8,7 @@ import (
 	"github.com/cloudwego/kitex/pkg/kerrors"
 	pkgerrors "github.com/oekit/pkg/errors"
 
-	kubuddy "github.com/yi-nology/kubuddy-sdk/go"
+	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
 )
 
 // KuBuddy's TTHeader business codes. Other eKit codes are not reclassified.

@@ -21,8 +21,8 @@ const (
 	ChangePlanStatusPartialApplied = "PARTIAL_APPLIED"
 )
 
-// ChangePlanQuery 是变更计划列表（GET /api/mcp.kuboard.cn/v4/change-plans）的查询参数。
-// 所有非零字段都按契约编码为 query 参数发送。注意：服务端 v0.5.0 只落实了
+// ChangePlanQuery 是变更计划列表（GET /api/mcp.kubuddy.cn/v4/change-plans）的查询参数。
+// 所有非零字段都按契约编码为 query 参数发送。注意：服务端 只落实了
 // status/planId/clientName/pageNum/pageSize，taskId/clusterId/namespace/dangerLevel/keyword/
 // expiresWithinMinutes/sortBy/sortOrder 目前会被忽略（跟踪 issue #5）；在服务端修复前
 // 不能依赖这些过滤条件收窄结果集。
@@ -124,7 +124,7 @@ type planResponse struct {
 	Plan          *ChangePlan `json:"plan"`
 }
 
-// decodePlanResponse 解析变更计划端点响应（无 KuboardResponse 信封，HTTP 200 + success 字段）。
+// decodePlanResponse 解析变更计划端点响应（无 KubuddyResponse 信封，HTTP 200 + success 字段）。
 func decodePlanResponse(resp *Response) (*planResponse, error) {
 	var p planResponse
 	if err := json.Unmarshal(resp.Body, &p); err != nil {
@@ -141,7 +141,7 @@ func decodePlanResponse(resp *Response) (*planResponse, error) {
 }
 
 // ListChangePlans 分页查询当前凭据归属用户的变更计划。
-// 注意：该端点响应无 KuboardResponse 信封；写操作（审批/拒绝/回滚/删除）在 REST 面
+// 注意：该端点响应无 KubuddyResponse 信封；写操作（审批/拒绝/回滚/删除）在 REST 面
 // 需要人类 JWT（WithToken），机器 AK.SK 只被允许 GET/HEAD。
 func (c *Client) ListChangePlans(ctx context.Context, q ChangePlanQuery) (*Page[ChangePlan], error) {
 	resp, err := c.Do(ctx, http.MethodGet, PathChangePlans, q.values(), nil)

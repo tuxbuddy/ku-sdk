@@ -109,8 +109,8 @@ func (e *OperationError) Unwrap() error { return ErrOperationFailed }
 
 // newAPIError 从非 2xx 响应体提取可读错误信息。
 //
-// 兼容三种响应形态：
-//   - KuboardResponse 信封 {message?, exception?, code, data?, timestamp}；
+// 按端点识别三种错误响应：
+//   - KubuddyResponse 信封 {message?, exception?, code, data?, timestamp}；
 //   - RFC 7807 ProblemDetail {type, title, status, detail}；
 //   - 变更计划 / MCP 的无信封形态 {error, reason?, message?} 或 JSON-RPC error 对象。
 func newAPIError(status int, requestID string, body []byte) *APIError {

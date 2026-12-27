@@ -22,8 +22,8 @@ import re
 import sys
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
-OLD_RPC_IMPORT = "github.com/yi-nology/kubuddy-service/kitex_gen/kubuddyrpc"
-NEW_RPC_IMPORT = "github.com/yi-nology/kubuddy-sdk/go/rpc/internal/kubuddyrpc"
+OLD_RPC_IMPORT = "github.com/tuxbuddy/kubuddy-service/kitex_gen/kubuddyrpc"
+NEW_RPC_IMPORT = "github.com/tuxbuddy/kubuddy-sdk/go/rpc/internal/kubuddyrpc"
 
 # analysis/api-map.json 的 ann（Spring 参数绑定注解）到 routes.json 的 in 映射。
 ANN_TO_IN = {

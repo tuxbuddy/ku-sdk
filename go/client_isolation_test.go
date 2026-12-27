@@ -31,7 +31,7 @@ func TestAnonymousHeadersAndAuditIdentity(t *testing.T) {
 			t.Error("authenticated an anonymous request")
 		}
 		if r.URL.Path == PathLogin {
-			_, _ = io.WriteString(w, `{"code":200,"data":{"accessToken":"test"}}`)
+			_, _ = io.WriteString(w, `{"code":200,"data":{"accessToken":"test","tokenId":"test-id"}}`)
 			return
 		}
 		_, _ = io.WriteString(w, `{"status":"ok"}`)

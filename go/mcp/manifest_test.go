@@ -111,7 +111,7 @@ func TestToolManifestMatchesServiceCatalog(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, tool := range doc.Tools {
-		tool.Annotations = nil // The v0.5.2 tools/list response omits annotations.
+		tool.Annotations = nil // The server tools/list response omits annotations.
 		if _, ok := m.Lookup(tool); !ok {
 			t.Errorf("missing match for %q", tool.Name)
 		}

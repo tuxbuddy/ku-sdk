@@ -7,38 +7,38 @@
   "routes": [
     {
       "method": "GET",
-      "path": "/api/anonymous.kuboard.cn/v4/branding",
-      "registeredPath": "/api/anonymous.kuboard.cn/v4/branding",
+      "path": "/api/anonymous.kubuddy.cn/v4/branding",
+      "registeredPath": "/api/anonymous.kubuddy.cn/v4/branding",
       "operationId": "getConfigBranding",
       "controller": "AnonymousController",
       "tag": "Anonymous",
       "summary": "",
       "description": "获取系统的界面配置参数",
-      "returnType": "KuboardResponse<ConfigBranding>",
+      "returnType": "KubuddyResponse<ConfigBranding>",
       "params": []
     },
     {
       "method": "GET",
-      "path": "/api/anonymous.kuboard.cn/v4/login-config",
-      "registeredPath": "/api/anonymous.kuboard.cn/v4/login-config",
+      "path": "/api/anonymous.kubuddy.cn/v4/login-config",
+      "registeredPath": "/api/anonymous.kubuddy.cn/v4/login-config",
       "operationId": "getLoginConfig",
       "controller": "AnonymousController",
       "tag": "Anonymous",
       "summary": "",
       "description": "获取登录配置参数（预登录）",
-      "returnType": "KuboardResponse<Map<String, Object>>",
+      "returnType": "KubuddyResponse<Map<String, Object>>",
       "params": []
     },
     {
       "method": "GET",
-      "path": "/api/audit.kuboard.cn/v4/audit-event",
-      "registeredPath": "/api/audit.kuboard.cn/v4/audit-event",
+      "path": "/api/audit.kubuddy.cn/v4/audit-event",
+      "registeredPath": "/api/audit.kubuddy.cn/v4/audit-event",
       "operationId": "listAuditEvent",
       "controller": "AuditEventController",
       "tag": "AuditEvent",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<AuditResponse>",
+      "returnType": "KubuddyResponse<AuditResponse>",
       "params": [
         {
           "name": "pageNum",
@@ -61,7 +61,7 @@
         {
           "name": "scopeType",
           "in": "query",
-          "type": "KuboardAuthScopeTypeEnum",
+          "type": "KubuddyAuthScopeTypeEnum",
           "required": false
         },
         {
@@ -133,13 +133,13 @@
         {
           "name": "verb",
           "in": "query",
-          "type": "KuboardRoleSpecRuleVerbEnum",
+          "type": "KubuddyRoleSpecRuleVerbEnum",
           "required": false
         },
         {
           "name": "verbs",
           "in": "query",
-          "type": "List<KuboardRoleSpecRuleVerbEnum>",
+          "type": "List<KubuddyRoleSpecRuleVerbEnum>",
           "required": false
         },
         {
@@ -176,14 +176,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/audit.kuboard.cn/v4/revision-history",
-      "registeredPath": "/api/audit.kuboard.cn/v4/revision-history",
+      "path": "/api/audit.kubuddy.cn/v4/revision-history",
+      "registeredPath": "/api/audit.kubuddy.cn/v4/revision-history",
       "operationId": "listRevisionHistory",
       "controller": "AuditEventController",
       "tag": "AuditEvent",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<AuditResponse>",
+      "returnType": "KubuddyResponse<AuditResponse>",
       "params": [
         {
           "name": "pageNum",
@@ -200,7 +200,7 @@
         {
           "name": "scopeType",
           "in": "query",
-          "type": "KuboardAuthScopeTypeEnum",
+          "type": "KubuddyAuthScopeTypeEnum",
           "required": false
         },
         {
@@ -236,7 +236,7 @@
         {
           "name": "verbs",
           "in": "query",
-          "type": "List<KuboardRoleSpecRuleVerbEnum>",
+          "type": "List<KubuddyRoleSpecRuleVerbEnum>",
           "required": false
         },
         {
@@ -261,14 +261,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/audit.kuboard.cn/v4/audit-event/{uid}",
-      "registeredPath": "/api/audit.kuboard.cn/v4/audit-event/:uid",
+      "path": "/api/audit.kubuddy.cn/v4/audit-event/{uid}",
+      "registeredPath": "/api/audit.kubuddy.cn/v4/audit-event/:uid",
       "operationId": "getAuditEvent",
       "controller": "AuditEventController",
       "tag": "AuditEvent",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<AuditEvent>",
+      "returnType": "KubuddyResponse<AuditEvent>",
       "params": [
         {
           "name": "uid",
@@ -286,14 +286,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/audit.kuboard.cn/v4/audit-event/session-summary",
-      "registeredPath": "/api/audit.kuboard.cn/v4/audit-event/session-summary",
+      "path": "/api/audit.kubuddy.cn/v4/audit-event/session-summary",
+      "registeredPath": "/api/audit.kubuddy.cn/v4/audit-event/session-summary",
       "operationId": "listAuditSessionSummary",
       "controller": "AuditEventController",
       "tag": "AuditEvent",
       "summary": "MCP 操作按会话聚合",
       "description": "对 clientKind=mcp 且 sessionId 非空的审计事件按会话分组，一行一个会话（起止时间 / 操作数 / 成功失败 / plan 数等）。过滤参数与 audit-event 一致，会话聚合语义固定为 mcp。",
-      "returnType": "KuboardResponse<KuboardPage<AuditSessionSummary>>",
+      "returnType": "KubuddyResponse<KubuddyPage<AuditSessionSummary>>",
       "params": [
         {
           "name": "pageNum",
@@ -316,7 +316,7 @@
         {
           "name": "scopeType",
           "in": "query",
-          "type": "KuboardAuthScopeTypeEnum",
+          "type": "KubuddyAuthScopeTypeEnum",
           "required": false
         },
         {
@@ -388,13 +388,13 @@
         {
           "name": "verb",
           "in": "query",
-          "type": "KuboardRoleSpecRuleVerbEnum",
+          "type": "KubuddyRoleSpecRuleVerbEnum",
           "required": false
         },
         {
           "name": "verbs",
           "in": "query",
-          "type": "List<KuboardRoleSpecRuleVerbEnum>",
+          "type": "List<KubuddyRoleSpecRuleVerbEnum>",
           "required": false
         },
         {
@@ -419,19 +419,19 @@
     },
     {
       "method": "GET",
-      "path": "/api/auth.kuboard.cn/v4/authority-option",
-      "registeredPath": "/api/auth.kuboard.cn/v4/authority-option",
+      "path": "/api/auth.kubuddy.cn/v4/authority-option",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/authority-option",
       "operationId": "getAuthorityOptions",
       "controller": "AuthorityOptionController",
       "tag": "AuthorityOption",
       "summary": "查询可选操作",
       "description": "指定作用域类型，查询该作用域所有的可选操作。模板集群全部不可达时返回空列表 + warnings（不返回 5xx，避免角色页整页报错）",
-      "returnType": "KuboardResponse<List<KuboardAuthorityOption>>",
+      "returnType": "KubuddyResponse<List<KubuddyAuthorityOption>>",
       "params": [
         {
           "name": "type",
           "in": "query",
-          "type": "KuboardAuthScopeTypeEnum",
+          "type": "KubuddyAuthScopeTypeEnum",
           "required": true
         },
         {
@@ -450,19 +450,19 @@
     },
     {
       "method": "GET",
-      "path": "/api/auth.kuboard.cn/v4/authority-option/catalog",
-      "registeredPath": "/api/auth.kuboard.cn/v4/authority-option/catalog",
+      "path": "/api/auth.kubuddy.cn/v4/authority-option/catalog",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/authority-option/catalog",
       "operationId": "getAuthorityCatalog",
       "controller": "AuthorityOptionController",
       "tag": "AuthorityOption",
       "summary": "查询业务视图授权目录",
       "description": "查询「按菜单授权」业务目录：把菜单树（层级+标题）与可授权 verbs join 成业务目录树，前端据此渲染业务视图授权树",
-      "returnType": "KuboardResponse<List<KuboardAuthorityCatalogNode>>",
+      "returnType": "KubuddyResponse<List<KubuddyAuthorityCatalogNode>>",
       "params": [
         {
           "name": "type",
           "in": "query",
-          "type": "KuboardAuthScopeTypeEnum",
+          "type": "KubuddyAuthScopeTypeEnum",
           "required": true
         },
         {
@@ -481,33 +481,33 @@
     },
     {
       "method": "POST",
-      "path": "/api/auth.kuboard.cn/v4/group",
-      "registeredPath": "/api/auth.kuboard.cn/v4/group",
+      "path": "/api/auth.kubuddy.cn/v4/group",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/group",
       "operationId": "createGroup",
       "controller": "GroupController",
       "tag": "Group",
       "summary": "创建用户分组",
       "description": "创建 RBAC 授权模型中用户分组的接口",
-      "returnType": "KuboardResponse<String>",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
           "name": "group",
           "in": "body",
-          "type": "KuboardGroup",
+          "type": "KubuddyGroup",
           "required": true
         }
       ]
     },
     {
       "method": "GET",
-      "path": "/api/auth.kuboard.cn/v4/group",
-      "registeredPath": "/api/auth.kuboard.cn/v4/group",
+      "path": "/api/auth.kubuddy.cn/v4/group",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/group",
       "operationId": "listGroup",
       "controller": "GroupController",
       "tag": "Group",
       "summary": "查询用户分组",
       "description": "按条件查询 RBAC 授权模型中用户分组列表的接口",
-      "returnType": "KuboardResponse<KuboardPage<KuboardGroup>>",
+      "returnType": "KubuddyResponse<KubuddyPage<KubuddyGroup>>",
       "params": [
         {
           "name": "pageNum",
@@ -536,7 +536,7 @@
         {
           "name": "status",
           "in": "query",
-          "type": "KuboardGroupStatusEnum",
+          "type": "KubuddyGroupStatusEnum",
           "required": false
         },
         {
@@ -579,14 +579,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/auth.kuboard.cn/v4/group/{uid}",
-      "registeredPath": "/api/auth.kuboard.cn/v4/group/:uid",
+      "path": "/api/auth.kubuddy.cn/v4/group/{uid}",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/group/:uid",
       "operationId": "getGroupByUid",
       "controller": "GroupController",
       "tag": "Group",
       "summary": "查看用户分组",
       "description": "根据唯一编号查看 RBAC 授权模型中用户分组的接口",
-      "returnType": "KuboardResponse<KuboardGroup>",
+      "returnType": "KubuddyResponse<KubuddyGroup>",
       "params": [
         {
           "name": "uid",
@@ -598,14 +598,14 @@
     },
     {
       "method": "PUT",
-      "path": "/api/auth.kuboard.cn/v4/group/{uid}",
-      "registeredPath": "/api/auth.kuboard.cn/v4/group/:uid",
+      "path": "/api/auth.kubuddy.cn/v4/group/{uid}",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/group/:uid",
       "operationId": "updateGroup",
       "controller": "GroupController",
       "tag": "Group",
       "summary": "更新用户分组",
       "description": "根据唯一编号更新 RBAC 授权模型中用户分组的接口",
-      "returnType": "KuboardResponse<String>",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
           "name": "uid",
@@ -616,21 +616,21 @@
         {
           "name": "group",
           "in": "body",
-          "type": "KuboardGroup",
+          "type": "KubuddyGroup",
           "required": true
         }
       ]
     },
     {
       "method": "GET",
-      "path": "/api/auth.kuboard.cn/v4/group/{uid}/review-access-rule",
-      "registeredPath": "/api/auth.kuboard.cn/v4/group/:uid/review-access-rule",
+      "path": "/api/auth.kubuddy.cn/v4/group/{uid}/review-access-rule",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/group/:uid/review-access-rule",
       "operationId": "reviewGroupAccessRule",
       "controller": "GroupController",
       "tag": "Group",
       "summary": "查看用户分组的授权规则",
       "description": "根据唯一编号查看用户分组的授权规则的接口，可以了解该用户组拥有哪些权限。用户组必须与角色绑定后，才可获得对应权限。",
-      "returnType": "KuboardResponse<List<KuboardAuthAccessRules>>",
+      "returnType": "KubuddyResponse<List<KubuddyAuthAccessRules>>",
       "params": [
         {
           "name": "uid",
@@ -642,14 +642,14 @@
     },
     {
       "method": "DELETE",
-      "path": "/api/auth.kuboard.cn/v4/group",
-      "registeredPath": "/api/auth.kuboard.cn/v4/group",
+      "path": "/api/auth.kubuddy.cn/v4/group",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/group",
       "operationId": "deleteGroupByUid",
       "controller": "GroupController",
       "tag": "Group",
       "summary": "删除用户分组",
       "description": "根据唯一编号删除用户分组的接口，删除用户组的同时级联删除与其关联的用户用户组绑定、用户组角色绑定。",
-      "returnType": "KuboardResponse<Integer>",
+      "returnType": "KubuddyResponse<Integer>",
       "params": [
         {
           "name": "uid",
@@ -661,33 +661,33 @@
     },
     {
       "method": "POST",
-      "path": "/api/auth.kuboard.cn/v4/group-role",
-      "registeredPath": "/api/auth.kuboard.cn/v4/group-role",
+      "path": "/api/auth.kubuddy.cn/v4/group-role",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/group-role",
       "operationId": "createGroupRole",
       "controller": "GroupRoleController",
       "tag": "GroupRole",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<Integer>",
+      "returnType": "KubuddyResponse<Integer>",
       "params": [
         {
           "name": "groupRole",
           "in": "body",
-          "type": "List<KuboardGroupRoleCreate>",
+          "type": "List<KubuddyGroupRoleCreate>",
           "required": true
         }
       ]
     },
     {
       "method": "GET",
-      "path": "/api/auth.kuboard.cn/v4/group-role",
-      "registeredPath": "/api/auth.kuboard.cn/v4/group-role",
+      "path": "/api/auth.kubuddy.cn/v4/group-role",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/group-role",
       "operationId": "listGroupRole",
       "controller": "GroupRoleController",
       "tag": "GroupRole",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<KuboardPage<KuboardGroupRole>>",
+      "returnType": "KubuddyResponse<KubuddyPage<KubuddyGroupRole>>",
       "params": [
         {
           "name": "pageNum",
@@ -716,7 +716,7 @@
         {
           "name": "groupStatus",
           "in": "query",
-          "type": "KuboardGroupStatusEnum",
+          "type": "KubuddyGroupStatusEnum",
           "required": false
         },
         {
@@ -735,14 +735,14 @@
     },
     {
       "method": "DELETE",
-      "path": "/api/auth.kuboard.cn/v4/group-role",
-      "registeredPath": "/api/auth.kuboard.cn/v4/group-role",
+      "path": "/api/auth.kubuddy.cn/v4/group-role",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/group-role",
       "operationId": "deleteGroupRoleByUid",
       "controller": "GroupRoleController",
       "tag": "GroupRole",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<Integer>",
+      "returnType": "KubuddyResponse<Integer>",
       "params": [
         {
           "name": "uid",
@@ -754,33 +754,33 @@
     },
     {
       "method": "POST",
-      "path": "/api/auth.kuboard.cn/v4/role",
-      "registeredPath": "/api/auth.kuboard.cn/v4/role",
+      "path": "/api/auth.kubuddy.cn/v4/role",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/role",
       "operationId": "createRole",
       "controller": "RoleController",
       "tag": "Role",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<String>",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
           "name": "group",
           "in": "body",
-          "type": "KuboardRole",
+          "type": "KubuddyRole",
           "required": true
         }
       ]
     },
     {
       "method": "GET",
-      "path": "/api/auth.kuboard.cn/v4/role",
-      "registeredPath": "/api/auth.kuboard.cn/v4/role",
+      "path": "/api/auth.kubuddy.cn/v4/role",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/role",
       "operationId": "listRole",
       "controller": "RoleController",
       "tag": "Role",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<KuboardPage<KuboardRole>>",
+      "returnType": "KubuddyResponse<KubuddyPage<KubuddyRole>>",
       "params": [
         {
           "name": "pageNum",
@@ -815,7 +815,7 @@
         {
           "name": "scopeType",
           "in": "query",
-          "type": "KuboardAuthScopeTypeEnum",
+          "type": "KubuddyAuthScopeTypeEnum",
           "required": false
         },
         {
@@ -846,14 +846,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/auth.kuboard.cn/v4/role/{uid}",
-      "registeredPath": "/api/auth.kuboard.cn/v4/role/:uid",
+      "path": "/api/auth.kubuddy.cn/v4/role/{uid}",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/role/:uid",
       "operationId": "getRoleByUid",
       "controller": "RoleController",
       "tag": "Role",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<KuboardRole>",
+      "returnType": "KubuddyResponse<KubuddyRole>",
       "params": [
         {
           "name": "uid",
@@ -865,14 +865,14 @@
     },
     {
       "method": "DELETE",
-      "path": "/api/auth.kuboard.cn/v4/role",
-      "registeredPath": "/api/auth.kuboard.cn/v4/role",
+      "path": "/api/auth.kubuddy.cn/v4/role",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/role",
       "operationId": "deleteRoleByUid",
       "controller": "RoleController",
       "tag": "Role",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<Integer>",
+      "returnType": "KubuddyResponse<Integer>",
       "params": [
         {
           "name": "uid",
@@ -884,14 +884,14 @@
     },
     {
       "method": "PUT",
-      "path": "/api/auth.kuboard.cn/v4/role/{uid}",
-      "registeredPath": "/api/auth.kuboard.cn/v4/role/:uid",
+      "path": "/api/auth.kubuddy.cn/v4/role/{uid}",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/role/:uid",
       "operationId": "updateRole",
       "controller": "RoleController",
       "tag": "Role",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<String>",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
           "name": "uid",
@@ -902,21 +902,21 @@
         {
           "name": "role",
           "in": "body",
-          "type": "KuboardRole",
+          "type": "KubuddyRole",
           "required": true
         }
       ]
     },
     {
       "method": "POST",
-      "path": "/api/auth.kuboard.cn/v4/users/{uid}/reset-mfa",
-      "registeredPath": "/api/auth.kuboard.cn/v4/users/:uid/reset-mfa",
+      "path": "/api/auth.kubuddy.cn/v4/users/{uid}/reset-mfa",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/users/:uid/reset-mfa",
       "operationId": "resetMfa",
       "controller": "UserController",
       "tag": "User",
       "summary": "",
       "description": "管理员重置用户 MFA（解绑后写审计事件）",
-      "returnType": "KuboardResponse<AdminResetMfaResult>",
+      "returnType": "KubuddyResponse<AdminResetMfaResult>",
       "params": [
         {
           "name": "uid",
@@ -934,52 +934,52 @@
     },
     {
       "method": "POST",
-      "path": "/api/auth.kuboard.cn/v4/users",
-      "registeredPath": "/api/auth.kuboard.cn/v4/users",
+      "path": "/api/auth.kubuddy.cn/v4/users",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/users",
       "operationId": "createUser",
       "controller": "UserController",
       "tag": "User",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<String>",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
           "name": "user",
           "in": "body",
-          "type": "KuboardUser",
+          "type": "KubuddyUser",
           "required": true
         }
       ]
     },
     {
       "method": "POST",
-      "path": "/api/auth.kuboard.cn/v4/users/prebind-oidc",
-      "registeredPath": "/api/auth.kuboard.cn/v4/users/prebind-oidc",
+      "path": "/api/auth.kubuddy.cn/v4/users/prebind-oidc",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/users/prebind-oidc",
       "operationId": "prebindOidcUser",
       "controller": "UserController",
       "tag": "User",
       "summary": "",
       "description": "预创建 OIDC 占位用户，依赖 ConfigLogin.enableOidc + oidcTrustEmail=true。email 自动 trim + lower-case 归一化。",
-      "returnType": "KuboardResponse<KuboardUser>",
+      "returnType": "KubuddyResponse<KubuddyUser>",
       "params": [
         {
           "name": "req",
           "in": "body",
-          "type": "KuboardOidcPrebindRequest",
+          "type": "KubuddyOidcPrebindRequest",
           "required": true
         }
       ]
     },
     {
       "method": "GET",
-      "path": "/api/auth.kuboard.cn/v4/users",
-      "registeredPath": "/api/auth.kuboard.cn/v4/users",
+      "path": "/api/auth.kubuddy.cn/v4/users",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/users",
       "operationId": "listUser",
       "controller": "UserController",
       "tag": "User",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<KuboardPage<KuboardUser>>",
+      "returnType": "KubuddyResponse<KubuddyPage<KubuddyUser>>",
       "params": [
         {
           "name": "pageNum",
@@ -996,7 +996,7 @@
         {
           "name": "source",
           "in": "query",
-          "type": "KuboardAuthenticationReader.KuboardUserSourceEnum",
+          "type": "KubuddyAuthenticationReader.KubuddyUserSourceEnum",
           "required": false
         },
         {
@@ -1020,7 +1020,7 @@
         {
           "name": "status",
           "in": "query",
-          "type": "KuboardUserStatusEnum",
+          "type": "KubuddyUserStatusEnum",
           "required": false
         },
         {
@@ -1057,14 +1057,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/auth.kuboard.cn/v4/users/{uid}",
-      "registeredPath": "/api/auth.kuboard.cn/v4/users/:uid",
+      "path": "/api/auth.kubuddy.cn/v4/users/{uid}",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/users/:uid",
       "operationId": "getUserByUid",
       "controller": "UserController",
       "tag": "User",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<KuboardUser>",
+      "returnType": "KubuddyResponse<KubuddyUser>",
       "params": [
         {
           "name": "uid",
@@ -1075,21 +1075,21 @@
         {
           "name": "source",
           "in": "query",
-          "type": "KuboardAuthenticationReader.KuboardUserSourceEnum",
+          "type": "KubuddyAuthenticationReader.KubuddyUserSourceEnum",
           "required": false
         }
       ]
     },
     {
       "method": "PUT",
-      "path": "/api/auth.kuboard.cn/v4/users/{uid}",
-      "registeredPath": "/api/auth.kuboard.cn/v4/users/:uid",
+      "path": "/api/auth.kubuddy.cn/v4/users/{uid}",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/users/:uid",
       "operationId": "updateUser",
       "controller": "UserController",
       "tag": "User",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<String>",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
           "name": "uid",
@@ -1100,21 +1100,21 @@
         {
           "name": "user",
           "in": "body",
-          "type": "KuboardUser",
+          "type": "KubuddyUser",
           "required": true
         }
       ]
     },
     {
       "method": "POST",
-      "path": "/api/auth.kuboard.cn/v4/users/{uid}/unlock",
-      "registeredPath": "/api/auth.kuboard.cn/v4/users/:uid/unlock",
+      "path": "/api/auth.kubuddy.cn/v4/users/{uid}/unlock",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/users/:uid/unlock",
       "operationId": "unlock",
       "controller": "UserController",
       "tag": "User",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<String>",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
           "name": "uid",
@@ -1126,33 +1126,39 @@
     },
     {
       "method": "POST",
-      "path": "/api/auth.kuboard.cn/v4/users/{uid}/reset-password",
-      "registeredPath": "/api/auth.kuboard.cn/v4/users/:uid/reset-password",
+      "path": "/api/auth.kubuddy.cn/v4/users/{uid}/reset-password",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/users/:uid/reset-password",
       "operationId": "resetUserPassword",
       "controller": "UserController",
       "tag": "User",
       "summary": "",
-      "description": "",
-      "returnType": "KuboardResponse<String>",
+      "description": "新密码仅从 JSON 请求体读取，按账户密码策略校验。",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
           "name": "uid",
           "in": "path",
           "type": "String",
+          "required": true
+        },
+        {
+          "name": "passwordRequest",
+          "in": "body",
+          "type": "PasswordRequest",
           "required": true
         }
       ]
     },
     {
       "method": "DELETE",
-      "path": "/api/auth.kuboard.cn/v4/users",
-      "registeredPath": "/api/auth.kuboard.cn/v4/users",
+      "path": "/api/auth.kubuddy.cn/v4/users",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/users",
       "operationId": "deleteUserByUid",
       "controller": "UserController",
       "tag": "User",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<Integer>",
+      "returnType": "KubuddyResponse<Integer>",
       "params": [
         {
           "name": "uid",
@@ -1164,14 +1170,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/auth.kuboard.cn/v4/users/{uid}/review-access-rule",
-      "registeredPath": "/api/auth.kuboard.cn/v4/users/:uid/review-access-rule",
+      "path": "/api/auth.kubuddy.cn/v4/users/{uid}/review-access-rule",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/users/:uid/review-access-rule",
       "operationId": "reviewUserAccessRule",
       "controller": "UserController",
       "tag": "User",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<List<KuboardAuthAccessRules>>",
+      "returnType": "KubuddyResponse<List<KubuddyAuthAccessRules>>",
       "params": [
         {
           "name": "uid",
@@ -1182,40 +1188,40 @@
         {
           "name": "userSource",
           "in": "query",
-          "type": "KuboardAuthenticationReader.KuboardUserSourceEnum",
+          "type": "KubuddyAuthenticationReader.KubuddyUserSourceEnum",
           "required": false
         }
       ]
     },
     {
       "method": "POST",
-      "path": "/api/auth.kuboard.cn/v4/user-group",
-      "registeredPath": "/api/auth.kuboard.cn/v4/user-group",
+      "path": "/api/auth.kubuddy.cn/v4/user-group",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/user-group",
       "operationId": "createUserGroup",
       "controller": "UserGroupController",
       "tag": "UserGroup",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<Integer>",
+      "returnType": "KubuddyResponse<Integer>",
       "params": [
         {
           "name": "userGroups",
           "in": "body",
-          "type": "List<KuboardUserGroupCreate>",
+          "type": "List<KubuddyUserGroupCreate>",
           "required": true
         }
       ]
     },
     {
       "method": "GET",
-      "path": "/api/auth.kuboard.cn/v4/user-group",
-      "registeredPath": "/api/auth.kuboard.cn/v4/user-group",
+      "path": "/api/auth.kubuddy.cn/v4/user-group",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/user-group",
       "operationId": "listUserGroup",
       "controller": "UserGroupController",
       "tag": "UserGroup",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<KuboardPage<KuboardUserGroup>>",
+      "returnType": "KubuddyResponse<KubuddyPage<KubuddyUserGroup>>",
       "params": [
         {
           "name": "pageNum",
@@ -1244,19 +1250,19 @@
         {
           "name": "status",
           "in": "query",
-          "type": "KuboardUserGroupStatusEnum",
+          "type": "KubuddyUserGroupStatusEnum",
           "required": false
         },
         {
           "name": "userStatus",
           "in": "query",
-          "type": "KuboardUserStatusEnum",
+          "type": "KubuddyUserStatusEnum",
           "required": false
         },
         {
           "name": "groupStatus",
           "in": "query",
-          "type": "KuboardGroupStatusEnum",
+          "type": "KubuddyGroupStatusEnum",
           "required": false
         },
         {
@@ -1287,14 +1293,14 @@
     },
     {
       "method": "PUT",
-      "path": "/api/auth.kuboard.cn/v4/user-group/{uid}",
-      "registeredPath": "/api/auth.kuboard.cn/v4/user-group/:uid",
+      "path": "/api/auth.kubuddy.cn/v4/user-group/{uid}",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/user-group/:uid",
       "operationId": "updateUserGroup",
       "controller": "UserGroupController",
       "tag": "UserGroup",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<Integer>",
+      "returnType": "KubuddyResponse<Integer>",
       "params": [
         {
           "name": "uid",
@@ -1305,21 +1311,21 @@
         {
           "name": "userGroup",
           "in": "body",
-          "type": "KuboardUserGroup",
+          "type": "KubuddyUserGroup",
           "required": true
         }
       ]
     },
     {
       "method": "DELETE",
-      "path": "/api/auth.kuboard.cn/v4/user-group",
-      "registeredPath": "/api/auth.kuboard.cn/v4/user-group",
+      "path": "/api/auth.kubuddy.cn/v4/user-group",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/user-group",
       "operationId": "deleteUserGroupByUid",
       "controller": "UserGroupController",
       "tag": "UserGroup",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<Integer>",
+      "returnType": "KubuddyResponse<Integer>",
       "params": [
         {
           "name": "uid",
@@ -1331,14 +1337,14 @@
     },
     {
       "method": "POST",
-      "path": "/api/anonymous.kuboard.cn/v4/oidc/backchannel-logout",
-      "registeredPath": "/api/anonymous.kuboard.cn/v4/oidc/backchannel-logout",
+      "path": "/api/anonymous.kubuddy.cn/v4/oidc/backchannel-logout",
+      "registeredPath": "/api/anonymous.kubuddy.cn/v4/oidc/backchannel-logout",
       "operationId": "backchannelLogout",
       "controller": "OidcBackchannelLogoutController",
       "tag": "OIDC Back-Channel Logout",
       "summary": "",
       "description": "OIDC Back-Channel Logout：接收 IdP 投递的 logout_token，注销对应 OIDC 会话",
-      "returnType": "KuboardResponse<OidcBackchannelLogoutService.BackchannelLogoutResult>",
+      "returnType": "KubuddyResponse<OidcBackchannelLogoutService.BackchannelLogoutResult>",
       "params": [
         {
           "name": "logout_token",
@@ -1350,8 +1356,8 @@
     },
     {
       "method": "GET",
-      "path": "/api/anonymous.kuboard.cn/v4/oidc/login-start",
-      "registeredPath": "/api/anonymous.kuboard.cn/v4/oidc/login-start",
+      "path": "/api/anonymous.kubuddy.cn/v4/oidc/login-start",
+      "registeredPath": "/api/anonymous.kubuddy.cn/v4/oidc/login-start",
       "operationId": "loginStart",
       "controller": "OidcLoginController",
       "tag": "OIDC",
@@ -1375,13 +1381,13 @@
     },
     {
       "method": "GET",
-      "path": "/api/anonymous.kuboard.cn/v4/oidc/callback",
-      "registeredPath": "/api/anonymous.kuboard.cn/v4/oidc/callback",
+      "path": "/api/anonymous.kubuddy.cn/v4/oidc/callback",
+      "registeredPath": "/api/anonymous.kubuddy.cn/v4/oidc/callback",
       "operationId": "callback",
       "controller": "OidcLoginController",
       "tag": "OIDC",
       "summary": "",
-      "description": "OIDC IdP 回调：state → code → token → JWKS 验签 → 签 Kuboard JWT → 302 落地页",
+      "description": "OIDC IdP 回调：state → code → token → JWKS 验签 → 签 Kubuddy JWT → 302 落地页",
       "returnType": "void",
       "params": [
         {
@@ -1406,14 +1412,14 @@
     },
     {
       "method": "POST",
-      "path": "/api/anonymous.kuboard.cn/v4/oidc/finish",
-      "registeredPath": "/api/anonymous.kuboard.cn/v4/oidc/finish",
+      "path": "/api/anonymous.kubuddy.cn/v4/oidc/finish",
+      "registeredPath": "/api/anonymous.kubuddy.cn/v4/oidc/finish",
       "operationId": "finish",
       "controller": "OidcLoginController",
       "tag": "OIDC",
       "summary": "",
-      "description": "OIDC 备用端点：SPA 拿到 code 后调用，返回 Kuboard JWT JSON",
-      "returnType": "KuboardResponse<KuboardLoginResponse>",
+      "description": "OIDC 备用端点：SPA 拿到 code 后调用，返回 Kubuddy JWT JSON",
+      "returnType": "KubuddyResponse<KubuddyLoginResponse>",
       "params": [
         {
           "name": "code",
@@ -1431,38 +1437,38 @@
     },
     {
       "method": "POST",
-      "path": "/api/auth.kuboard.cn/v4/oidc/silent-refresh",
-      "registeredPath": "/api/auth.kuboard.cn/v4/oidc/silent-refresh",
+      "path": "/api/auth.kubuddy.cn/v4/oidc/silent-refresh",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/oidc/silent-refresh",
       "operationId": "silentRefresh",
       "controller": "OidcSilentRefreshController",
       "tag": "OIDC Silent Refresh",
       "summary": "",
-      "description": "静默续期：用 IdP refresh_token 换新 id_token 并重签 Kuboard JWT；无法续期时 data=null，不报错",
-      "returnType": "KuboardResponse<KuboardLoginResponse>",
+      "description": "静默续期：用 IdP refresh_token 换新 id_token 并重签 Kubuddy JWT；无法续期时 data=null，不报错",
+      "returnType": "KubuddyResponse<KubuddyLoginResponse>",
       "params": []
     },
     {
       "method": "POST",
-      "path": "/api/auth.kuboard.cn/v4/oidc/logout",
-      "registeredPath": "/api/auth.kuboard.cn/v4/oidc/logout",
+      "path": "/api/auth.kubuddy.cn/v4/oidc/logout",
+      "registeredPath": "/api/auth.kubuddy.cn/v4/oidc/logout",
       "operationId": "logout",
       "controller": "OidcSilentRefreshController",
       "tag": "OIDC Silent Refresh",
       "summary": "",
       "description": "OIDC 登出：删除当前用户 OIDC 会话，返回 IdP end_session_endpoint 跳转 URL。需 JWT 鉴权，H4 加固后已不允许匿名调用。",
-      "returnType": "KuboardResponse<OidcLoginController.OidcLogoutResult>",
+      "returnType": "KubuddyResponse<OidcLoginController.OidcLogoutResult>",
       "params": []
     },
     {
       "method": "GET",
-      "path": "/api/config.kuboard.cn/v4/backup",
-      "registeredPath": "/api/config.kuboard.cn/v4/backup",
+      "path": "/api/config.kubuddy.cn/v4/backup",
+      "registeredPath": "/api/config.kubuddy.cn/v4/backup",
       "operationId": "exportSnapshot",
       "controller": "BackupController",
       "tag": "Backup",
       "summary": "导出配置快照",
       "description": "把角色与授权规则、用户组、用户、系统配置、集群、Helm 仓库、License（以及可选的用户 AK/SK）打包成一份可读可 diff 的 JSON 快照。敏感信息默认不导出：MFA TOTP 种子、集群访问凭据、Helm 仓库密码需要显式开启；JWT 私钥与 OIDC 加密密钥恒定排除。",
-      "returnType": "KuboardResponse<KuboardConfigSnapshot>",
+      "returnType": "KubuddyResponse<KubuddyConfigSnapshot>",
       "params": [
         {
           "name": "sections",
@@ -1492,52 +1498,52 @@
     },
     {
       "method": "POST",
-      "path": "/api/config.kuboard.cn/v4/backup",
-      "registeredPath": "/api/config.kuboard.cn/v4/backup",
+      "path": "/api/config.kubuddy.cn/v4/backup",
+      "registeredPath": "/api/config.kubuddy.cn/v4/backup",
       "operationId": "importSnapshot",
       "controller": "BackupController",
       "tag": "Backup",
       "summary": "导入配置快照",
       "description": "按自然键 upsert 快照中的对象。dryRun=true 时只计算差异不落库（预检）；mode=replace 时额外删除快照中不存在的本地对象（需 overwrite=true 才会执行删除）。导入成功后会自动失效权限 / 菜单 / 集群 / AK 缓存，无需重启后端。",
-      "returnType": "KuboardResponse<KuboardConfigImportResult>",
+      "returnType": "KubuddyResponse<KubuddyConfigImportResult>",
       "params": [
         {
           "name": "request",
           "in": "body",
-          "type": "KuboardConfigImportRequest",
+          "type": "KubuddyConfigImportRequest",
           "required": true
         }
       ]
     },
     {
       "method": "POST",
-      "path": "/api/cluster.kuboard.cn/v4/cluster",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster",
       "operationId": "importCluster",
       "controller": "ClusterController",
       "tag": "Cluster",
-      "summary": "导入集群。导入集群前，应使用 /api/cluster.kuboard.cn/v4/cluster/0/ping-apiserver 接口检查集群输入参数是否有效以及集群是否可以连通。",
+      "summary": "导入集群。导入集群前，应使用 /api/cluster.kubuddy.cn/v4/cluster/0/ping-apiserver 接口检查集群输入参数是否有效以及集群是否可以连通。",
       "description": "",
-      "returnType": "KuboardResponse<String>",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
           "name": "cluster",
           "in": "body",
-          "type": "KuboardCluster",
+          "type": "KubuddyCluster",
           "required": true
         }
       ]
     },
     {
       "method": "PUT",
-      "path": "/api/cluster.kuboard.cn/v4/cluster/{uid}",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster/:uid",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster/{uid}",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster/:uid",
       "operationId": "updateCluster",
       "controller": "ClusterController",
       "tag": "Cluster",
       "summary": "修改集群的导入信息",
       "description": "",
-      "returnType": "KuboardResponse<String>",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
           "name": "uid",
@@ -1548,21 +1554,21 @@
         {
           "name": "cluster",
           "in": "body",
-          "type": "KuboardCluster",
+          "type": "KubuddyCluster",
           "required": true
         }
       ]
     },
     {
       "method": "PUT",
-      "path": "/api/cluster.kuboard.cn/v4/cluster/{uid}/config",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster/:uid/config",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster/{uid}/config",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster/:uid/config",
       "operationId": "updateClusterConfig",
       "controller": "ClusterController",
       "tag": "Cluster",
       "summary": "更新集群的非敏感配置（描述 / 时区 / NodePort 范围）。不修改导入凭据，不探活 apiserver。",
       "description": "",
-      "returnType": "KuboardResponse<String>",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
           "name": "uid",
@@ -1573,21 +1579,21 @@
         {
           "name": "config",
           "in": "body",
-          "type": "KuboardClusterConfigUpdate",
+          "type": "KubuddyClusterConfigUpdate",
           "required": true
         }
       ]
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster",
       "operationId": "listClusters",
       "controller": "ClusterController",
       "tag": "Cluster",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<KuboardPage<KuboardCluster>>",
+      "returnType": "KubuddyResponse<KubuddyPage<KubuddyCluster>>",
       "params": [
         {
           "name": "pageNum",
@@ -1616,19 +1622,19 @@
         {
           "name": "importType",
           "in": "query",
-          "type": "KuboardClusterImportTypeEnum",
+          "type": "KubuddyClusterImportTypeEnum",
           "required": false
         },
         {
           "name": "importStatus",
           "in": "query",
-          "type": "KuboardClusterImportStatusEnum",
+          "type": "KubuddyClusterImportStatusEnum",
           "required": false
         },
         {
           "name": "healthStatus",
           "in": "query",
-          "type": "KuboardClusterHealthStatusEnum",
+          "type": "KubuddyClusterHealthStatusEnum",
           "required": false
         },
         {
@@ -1659,14 +1665,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster/{uid}",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster/:uid",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster/{uid}",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster/:uid",
       "operationId": "getClusterByUid",
       "controller": "ClusterController",
       "tag": "Cluster",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<KuboardCluster>",
+      "returnType": "KubuddyResponse<KubuddyCluster>",
       "params": [
         {
           "name": "uid",
@@ -1678,14 +1684,14 @@
     },
     {
       "method": "DELETE",
-      "path": "/api/cluster.kuboard.cn/v4/cluster",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster",
       "operationId": "deleteClusterById",
       "controller": "ClusterController",
       "tag": "Cluster",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<Integer>",
+      "returnType": "KubuddyResponse<Integer>",
       "params": [
         {
           "name": "uid",
@@ -1697,14 +1703,14 @@
     },
     {
       "method": "POST",
-      "path": "/api/cluster.kuboard.cn/v4/cluster/{uid}/ping-apiserver",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster/:uid/ping-apiserver",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster/{uid}/ping-apiserver",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster/:uid/ping-apiserver",
       "operationId": "pingApiServer",
       "controller": "ClusterController",
       "tag": "Cluster",
       "summary": "校验集群的链接参数是否正确，是否可以正常调用 kubernetes 集群的 apiServer 接口",
       "description": "",
-      "returnType": "KuboardResponse<Map<String, Object>>",
+      "returnType": "KubuddyResponse<Map<String, Object>>",
       "params": [
         {
           "name": "uid",
@@ -1715,21 +1721,21 @@
         {
           "name": "cluster",
           "in": "body",
-          "type": "KuboardCluster",
+          "type": "KubuddyCluster",
           "required": true
         }
       ]
     },
     {
       "method": "POST",
-      "path": "/api/cluster.kuboard.cn/v4/cluster/{uid}/restart-full-sync",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster/:uid/restart-full-sync",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster/{uid}/restart-full-sync",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster/:uid/restart-full-sync",
       "operationId": "restartFullSync",
       "controller": "ClusterController",
       "tag": "Cluster",
       "summary": "重启全量同步",
       "description": "scope=retryFailed（默认）只删除并重建需要重试的资源任务行（失败 / 受限同步 / 从未成功 / 卡死），健康资源与其缓存行不受影响；scope=selected 按 taskIds 只重建显式指定的资源行（健康行也可以，未知 id 与 API 发现伪任务会被跳过并在 skippedReasons 中说明）；scope=all 为旧语义，删除并重建全部资源任务行并把集群置回「导入中」。",
-      "returnType": "KuboardResponse<KuboardClusterRestartResult>",
+      "returnType": "KubuddyResponse<KubuddyClusterRestartResult>",
       "params": [
         {
           "name": "uid",
@@ -1753,14 +1759,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster/{uid}/sync-task-logs",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster/:uid/sync-task-logs",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster/{uid}/sync-task-logs",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster/:uid/sync-task-logs",
       "operationId": "listSyncTaskLogs",
       "controller": "ClusterController",
       "tag": "Cluster",
       "summary": "列出某个同步任务最近的日志，用于排查同步失败原因",
       "description": "",
-      "returnType": "KuboardResponse<List<KuboardClusterSyncTaskLog>>",
+      "returnType": "KubuddyResponse<List<KubuddyClusterSyncTaskLog>>",
       "params": [
         {
           "name": "uid",
@@ -1790,14 +1796,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster/{uid}/certificates",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster/:uid/certificates",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster/{uid}/certificates",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster/:uid/certificates",
       "operationId": "getClusterCertificates",
       "controller": "ClusterController",
       "tag": "Cluster",
-      "summary": "读取集群证书到期快照（apiserver 服务端证书、Kuboard 客户端证书、集群 CA）",
-      "description": "零特权采集：apiserver 服务端证书通过一次 TLS 握手读取，Kuboard 客户端证书与 CA 由导入凭据本地解析。快照缓存 6 小时，过期时后台异步刷新，首次访问返回空列表并置 refreshing=true。",
-      "returnType": "KuboardResponse<KuboardClusterCertificateReport>",
+      "summary": "读取集群证书到期快照（apiserver 服务端证书、Kubuddy 客户端证书、集群 CA）",
+      "description": "零特权采集：apiserver 服务端证书通过一次 TLS 握手读取，Kubuddy 客户端证书与 CA 由导入凭据本地解析。快照缓存 6 小时，过期时后台异步刷新，首次访问返回空列表并置 refreshing=true。",
+      "returnType": "KubuddyResponse<KubuddyClusterCertificateReport>",
       "params": [
         {
           "name": "uid",
@@ -1809,14 +1815,14 @@
     },
     {
       "method": "POST",
-      "path": "/api/cluster.kuboard.cn/v4/cluster/{uid}/certificates/refresh",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster/:uid/certificates/refresh",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster/{uid}/certificates/refresh",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster/:uid/certificates/refresh",
       "operationId": "refreshClusterCertificates",
       "controller": "ClusterController",
       "tag": "Cluster",
       "summary": "强制重新采集集群证书到期快照",
       "description": "不阻塞：立即返回当前快照（refreshing=true），采集完成后再次读取即可。",
-      "returnType": "KuboardResponse<KuboardClusterCertificateReport>",
+      "returnType": "KubuddyResponse<KubuddyClusterCertificateReport>",
       "params": [
         {
           "name": "uid",
@@ -1828,14 +1834,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/k8s-capability",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/k8s-capability",
+      "path": "/api/cluster.kubuddy.cn/v4/k8s-capability",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/k8s-capability",
       "operationId": "getCapabilities",
       "controller": "K8sCapabilityController",
       "tag": "K8sCapability",
       "summary": "查询集群 capability",
       "description": "按集群 ID 和 feature 列表查询版本兼容能力。features 参数为逗号分隔的 capability 名称，不传时返回默认集。",
-      "returnType": "ResponseEntity<KuboardResponse<K8sCapabilityResponse>>",
+      "returnType": "ResponseEntity<KubuddyResponse<K8sCapabilityResponse>>",
       "params": [
         {
           "name": "clusterId",
@@ -1853,14 +1859,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache",
       "operationId": "listK8sObjectInCache",
       "controller": "ClusterCacheController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "从缓存中查询 K8S 对象",
-      "returnType": "KuboardResponse<KuboardPage<ClusterCacheItem>>",
+      "returnType": "KubuddyResponse<KubuddyPage<ClusterCacheItem>>",
       "params": [
         {
           "name": "pageNum",
@@ -2022,14 +2028,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/label-keys",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/label-keys",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/label-keys",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/label-keys",
       "operationId": "labelKeys",
       "controller": "ClusterCacheController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "节点 label key 补全（仅 resource=nodes / core 组；按当前用户 list 授权的 scope 过滤，结果缓存 60s）",
-      "returnType": "KuboardResponse<LabelKeysResponse>",
+      "returnType": "KubuddyResponse<LabelKeysResponse>",
       "params": [
         {
           "name": "clusterIds",
@@ -2071,14 +2077,14 @@
     },
     {
       "method": "DELETE",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/cluster-cache",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/cluster-cache",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/cluster-cache",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/cluster-cache",
       "operationId": "deleteClusterCacheItems",
       "controller": "ClusterCacheController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "删除缓存中的条目",
-      "returnType": "KuboardResponse<Integer>",
+      "returnType": "KubuddyResponse<Integer>",
       "params": [
         {
           "name": "ids",
@@ -2090,14 +2096,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/cluster-namespace-tree",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/cluster-namespace-tree",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/cluster-namespace-tree",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/cluster-namespace-tree",
       "operationId": "getClusterNamespaceTree",
       "controller": "ClusterCacheController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "根据资源类型查询当前登录用户可以查看的集群及名称空间树，以及该资源类型是否有缓存",
-      "returnType": "KuboardResponse<ClusterTree>",
+      "returnType": "KubuddyResponse<ClusterTree>",
       "params": [
         {
           "name": "apiGroupName",
@@ -2121,14 +2127,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/check-resource-available",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/check-resource-available",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/check-resource-available",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/check-resource-available",
       "operationId": "checkResourceAvailable",
       "controller": "ClusterCacheController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "检查指定资源在集群中是否可用，未安装时返回安装引导",
-      "returnType": "KuboardAvailabilityResponse",
+      "returnType": "KubuddyAvailabilityResponse",
       "params": [
         {
           "name": "clusterId",
@@ -2152,14 +2158,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/crd-printer-columns",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/crd-printer-columns",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/crd-printer-columns",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/crd-printer-columns",
       "operationId": "crdPrinterColumns",
       "controller": "ClusterCacheController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "获取自定义资源（CRD）的 additionalPrinterColumns 列定义，供 CR 列表页自动渲染列",
-      "returnType": "KuboardResponse<List<CrdPrinterColumnItem>>",
+      "returnType": "KubuddyResponse<List<CrdPrinterColumnItem>>",
       "params": [
         {
           "name": "apiGroup",
@@ -2189,14 +2195,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/kind-to-resource-name",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/kind-to-resource-name",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/kind-to-resource-name",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/kind-to-resource-name",
       "operationId": "mapKindToResourceName",
       "controller": "ClusterCacheController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<KindToResourceNameItem>",
+      "returnType": "KubuddyResponse<KindToResourceNameItem>",
       "params": [
         {
           "name": "clusterId",
@@ -2220,14 +2226,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/resource-name-to-kind",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/resource-name-to-kind",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/resource-name-to-kind",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/resource-name-to-kind",
       "operationId": "mapResourceNameToKind",
       "controller": "ClusterCacheController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<KindToResourceNameItem>",
+      "returnType": "KubuddyResponse<KindToResourceNameItem>",
       "params": [
         {
           "name": "clusterId",
@@ -2251,14 +2257,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/direct",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/direct",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/direct",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/direct",
       "operationId": "listK8sObjectDirectly",
       "controller": "ClusterCacheController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "从 Kubernetes apiServer 接口获取列表信息，并组装成包含集群ID，集群名称的数据。limit 与 continueToken 同时使用时可分块拉取（limit 为空 = 全量拉取），并透出 apiserver 的 continue token 供继续加载；fieldSelector / labelSelector 原样透传给 apiserver 做服务端过滤",
-      "returnType": "KuboardResponse<KuboardContinuePage<ClusterCacheItem>>",
+      "returnType": "KubuddyResponse<KubuddyContinuePage<ClusterCacheItem>>",
       "params": [
         {
           "name": "clusterId",
@@ -2324,14 +2330,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/select-namespace",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/select-namespace",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/select-namespace",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/select-namespace",
       "operationId": "selectNamespace",
       "controller": "ClusterCacheController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "名称空间选择器查询名称空间列表时的接口",
-      "returnType": "KuboardResponse<List<SelectNamespaceItem>>",
+      "returnType": "KubuddyResponse<List<SelectNamespaceItem>>",
       "params": [
         {
           "name": "clusterId",
@@ -2354,26 +2360,26 @@
         {
           "name": "authVerb",
           "in": "query",
-          "type": "KuboardRoleSpecRuleVerbEnum",
+          "type": "KubuddyRoleSpecRuleVerbEnum",
           "required": false
         }
       ]
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/select-cluster",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/select-cluster",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/select-cluster",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/select-cluster",
       "operationId": "selectCluster",
       "controller": "ClusterCacheController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "集群选择器查询集群列表时的接口。includeAllImportStatus=true 时连同一并返回导入中 / 导入失败的集群（供首页仪表盘展示「有问题的集群」），响应中携带集群健康状态与原因",
-      "returnType": "KuboardResponse<List<SelectClusterItem>>",
+      "returnType": "KubuddyResponse<List<SelectClusterItem>>",
       "params": [
         {
           "name": "authScopeType",
           "in": "query",
-          "type": "KuboardAuthScopeTypeEnum",
+          "type": "KubuddyAuthScopeTypeEnum",
           "required": false
         },
         {
@@ -2391,7 +2397,7 @@
         {
           "name": "authVerb",
           "in": "query",
-          "type": "KuboardRoleSpecRuleVerbEnum",
+          "type": "KubuddyRoleSpecRuleVerbEnum",
           "required": false
         },
         {
@@ -2410,14 +2416,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/cache-status",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/cache-status",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/cache-status",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/cache-status",
       "operationId": "cacheStatus",
       "controller": "ClusterCacheController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<CacheStatus>",
+      "returnType": "KubuddyResponse<CacheStatus>",
       "params": [
         {
           "name": "apiGroup",
@@ -2435,26 +2441,26 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/cache-resources",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/cache-resources",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/cache-resources",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/cache-resources",
       "operationId": "listCachedResources",
       "controller": "ClusterCacheController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "列出系统中所有已配置为可缓存的 K8s 资源 (apiGroup, resource, syncType)",
-      "returnType": "KuboardResponse<List<CachedResourceConfig>>",
+      "returnType": "KubuddyResponse<List<CachedResourceConfig>>",
       "params": []
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/searchable-types",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/searchable-types",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/searchable-types",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/searchable-types",
       "operationId": "searchableTypes",
       "controller": "ClusterCacheController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "全局搜索可用的资源类型清单：每个类型的缓存方式 + 它在各集群上的可搜索状态",
-      "returnType": "KuboardResponse<List<SearchableTypeItem>>",
+      "returnType": "KubuddyResponse<List<SearchableTypeItem>>",
       "params": [
         {
           "name": "clusterIds",
@@ -2466,14 +2472,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/search",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/search",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/search",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/search",
       "operationId": "search",
       "controller": "ClusterCacheController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "全局搜索：跨资源类型按名称检索 K8s 对象，结果按 Kind 分组（仅覆盖已缓存的资源类型）",
-      "returnType": "KuboardResponse<KuboardSearchResult>",
+      "returnType": "KubuddyResponse<KubuddySearchResult>",
       "params": [
         {
           "name": "keyword",
@@ -2521,14 +2527,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/cache-data-count",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/cache-data-count",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/cache-data-count",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/cache-data-count",
       "operationId": "cacheDataCount",
       "controller": "ClusterCacheController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "统计缓存中属于集群/名称空间的各类对象的个数",
-      "returnType": "KuboardResponse<List<ClusterSyncDataCount>>",
+      "returnType": "KubuddyResponse<List<ClusterSyncDataCount>>",
       "params": [
         {
           "name": "clusterId",
@@ -2546,14 +2552,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/pod-count-on-nodes",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/pod-count-on-nodes",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/pod-count-on-nodes",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/pod-count-on-nodes",
       "operationId": "podCountOnNodes",
       "controller": "ClusterCacheController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "统计每个节点上容器组的数量",
-      "returnType": "KuboardResponse<List<PodCountOnNode>>",
+      "returnType": "KubuddyResponse<List<PodCountOnNode>>",
       "params": [
         {
           "name": "clusterId",
@@ -2571,14 +2577,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/request-on-nodes",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/request-on-nodes",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/request-on-nodes",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/request-on-nodes",
       "operationId": "requestOnNodes",
       "controller": "ClusterCacheController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "按节点聚合容器组的资源请求量（CPU 毫核 / 内存字节）与容器组数",
-      "returnType": "KuboardResponse<List<NodeRequestOnNode>>",
+      "returnType": "KubuddyResponse<List<NodeRequestOnNode>>",
       "params": [
         {
           "name": "clusterId",
@@ -2596,14 +2602,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/node-summary",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/node-summary",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/node-summary",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/node-summary",
       "operationId": "nodeSummary",
       "controller": "ClusterCacheController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "节点聚合：集群级 allocatable / 就绪 / 封禁汇总；includeNodes=true 时附带 slim 节点投影（池视图用）",
-      "returnType": "KuboardResponse<KuboardNodeSummary>",
+      "returnType": "KubuddyResponse<KubuddyNodeSummary>",
       "params": [
         {
           "name": "clusterId",
@@ -2621,14 +2627,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/metrics-server/nodes",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/metrics-server/nodes",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/metrics-server/nodes",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/metrics-server/nodes",
       "operationId": "nodes",
       "controller": "MetricsServerController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "查询 metrics-server 节点实时用量（fallback 路径，Prometheus 不可用时）",
-      "returnType": "KuboardResponse<Map<String, Object>>",
+      "returnType": "KubuddyResponse<Map<String, Object>>",
       "params": [
         {
           "name": "clusterId",
@@ -2640,14 +2646,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/metrics-server/pods",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/metrics-server/pods",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/metrics-server/pods",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/metrics-server/pods",
       "operationId": "pods",
       "controller": "MetricsServerController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "查询 metrics-server Pod 实时用量（fallback 路径，Prometheus 不可用时）",
-      "returnType": "KuboardResponse<Map<String, Object>>",
+      "returnType": "KubuddyResponse<Map<String, Object>>",
       "params": [
         {
           "name": "clusterId",
@@ -2671,14 +2677,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/metrics-server/dashboard",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/metrics-server/dashboard",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/metrics-server/dashboard",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/metrics-server/dashboard",
       "operationId": "dashboard",
       "controller": "MetricsServerController",
       "tag": "ClusterCache",
       "summary": "",
-      "description": "查询 kuboard/metrics-scraper 的 30 分钟历史曲线（dashboard API，恢复 metrics-scraper 时代机制）",
-      "returnType": "KuboardResponse<Map<String, Object>>",
+      "description": "查询 kubuddy/metrics-scraper 的 30 分钟历史曲线（dashboard API，恢复 metrics-scraper 时代机制）",
+      "returnType": "KubuddyResponse<Map<String, Object>>",
       "params": [
         {
           "name": "clusterId",
@@ -2714,14 +2720,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/prometheus/location",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/prometheus/location",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/prometheus/location",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/prometheus/location",
       "operationId": "location",
       "controller": "PrometheusController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "解析指定集群的 Prometheus Service 位置（namespace/name/port）",
-      "returnType": "KuboardResponse<Map<String, Object>>",
+      "returnType": "KubuddyResponse<Map<String, Object>>",
       "params": [
         {
           "name": "clusterId",
@@ -2733,14 +2739,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/prometheus/query-range",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/prometheus/query-range",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/prometheus/query-range",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/prometheus/query-range",
       "operationId": "queryRange",
       "controller": "PrometheusController",
       "tag": "ClusterCache",
       "summary": "",
       "description": "执行 Prometheus 范围查询（/api/v1/query_range），返回归一化后的样本列表",
-      "returnType": "KuboardResponse<Map<String, Object>>",
+      "returnType": "KubuddyResponse<Map<String, Object>>",
       "params": [
         {
           "name": "clusterId",
@@ -2776,20 +2782,20 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/list-ingress-controllers",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/list-ingress-controllers",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/list-ingress-controllers",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/list-ingress-controllers",
       "operationId": "listIngressControllers",
       "controller": "IngressControllerRegistryController",
       "tag": "ClusterCache",
       "summary": "获取 Ingress Controller 候选列表",
       "description": "获取 Ingress Controller 候选列表，供 IngressClass 表单控制器下拉使用",
-      "returnType": "KuboardResponse<ListIngressControllersResponse>",
+      "returnType": "KubuddyResponse<ListIngressControllersResponse>",
       "params": []
     },
     {
       "method": "POST",
-      "path": "/api/cluster.kuboard.cn/v4/cluster-cache/export",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/cluster-cache/export",
+      "path": "/api/cluster.kubuddy.cn/v4/cluster-cache/export",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/cluster-cache/export",
       "operationId": "export",
       "controller": "ClusterCacheExportController",
       "tag": "ClusterCacheExport",
@@ -2800,7 +2806,7 @@
         {
           "name": "request",
           "in": "body",
-          "type": "KuboardExportRequest",
+          "type": "KubuddyExportRequest",
           "required": true
         }
       ]
@@ -2843,26 +2849,26 @@
     },
     {
       "method": "GET",
-      "path": "/api/health.kuboard.cn/v4/diagnostics",
-      "registeredPath": "/api/health.kuboard.cn/v4/diagnostics",
+      "path": "/api/health.kubuddy.cn/v4/diagnostics",
+      "registeredPath": "/api/health.kubuddy.cn/v4/diagnostics",
       "operationId": "getDiagnostics",
       "controller": "DiagnosticsController",
       "tag": "Diagnostics",
       "summary": "获取平台健康诊断快照",
       "description": "聚合集群同步状态、缓存健康、菜单/授权缓存陈旧度、License 与平台自身运行状况，并给出已判定的问题清单与建议的一键修复动作。",
-      "returnType": "KuboardResponse<KuboardDiagnostics>",
+      "returnType": "KubuddyResponse<KubuddyDiagnostics>",
       "params": []
     },
     {
       "method": "POST",
-      "path": "/api/health.kuboard.cn/v4/diagnostics/actions",
-      "registeredPath": "/api/health.kuboard.cn/v4/diagnostics/actions",
+      "path": "/api/health.kubuddy.cn/v4/diagnostics/actions",
+      "registeredPath": "/api/health.kubuddy.cn/v4/diagnostics/actions",
       "operationId": "executeAction",
       "controller": "DiagnosticsController",
       "tag": "Diagnostics",
       "summary": "执行一键修复动作",
       "description": "action 取值：cache-evict（target = menu / authority / all）、cluster-sync-restart（clusterId）、cluster-ping（clusterId）、stale-cleanup（clusterId / apiGroup / resource：分批清理该任务主表的快照外残留，可重复执行）、oidc-probe（可选 origin：当前访问地址，用于自检 OIDC 配置）、container-transfer-probe（clusterId / namespace / pod 必填，container / dir / sizeBytes 可选，用于判断容器文件上传失败的层次：镜像缺 dd / 目录不可写 / 集群 exec 通道不稳定）。",
-      "returnType": "KuboardResponse<KuboardDiagnosticsActionResult>",
+      "returnType": "KubuddyResponse<KubuddyDiagnosticsActionResult>",
       "params": [
         {
           "name": "body",
@@ -2874,38 +2880,38 @@
     },
     {
       "method": "POST",
-      "path": "/api/health.kuboard.cn/v4/diagnostics/proxy-probe",
-      "registeredPath": "/api/health.kuboard.cn/v4/diagnostics/proxy-probe",
+      "path": "/api/health.kubuddy.cn/v4/diagnostics/proxy-probe",
+      "registeredPath": "/api/health.kubuddy.cn/v4/diagnostics/proxy-probe",
       "operationId": "reportProxyProbe",
       "controller": "DiagnosticsController",
       "tag": "Diagnostics",
       "summary": "上报反向代理探测结果",
       "description": "由健康诊断页在浏览器里发起一次 WebSocket 握手后上报，用于判定反向代理是否正确转发了 WebSocket 升级头、是否把 /k8s-ws 路由到了后端。status 取值：ok / upgrade-lost / unreachable / auth-missing。",
-      "returnType": "KuboardResponse<Map<String, Object>>",
+      "returnType": "KubuddyResponse<Map<String, Object>>",
       "params": [
         {
           "name": "probe",
           "in": "body",
-          "type": "KuboardDiagnosticsProxyProbe",
+          "type": "KubuddyDiagnosticsProxyProbe",
           "required": true
         }
       ]
     },
     {
       "method": "POST",
-      "path": "/api/health.kuboard.cn/v4/diagnostics/request-size-probe",
-      "registeredPath": "/api/health.kuboard.cn/v4/diagnostics/request-size-probe",
+      "path": "/api/health.kubuddy.cn/v4/diagnostics/request-size-probe",
+      "registeredPath": "/api/health.kubuddy.cn/v4/diagnostics/request-size-probe",
       "operationId": "reportRequestSizeProbe",
       "controller": "DiagnosticsController",
       "tag": "Diagnostics",
       "summary": "上报请求长度预算探测结果",
       "description": "由健康诊断页在浏览器里把 request line 逐级撑长后上报，用于量出「反向代理 / 云 LB / 容器」三段中最严的那道长度上限（issue #697）。status 取值：ok / too-small / failed。",
-      "returnType": "KuboardResponse<Map<String, Object>>",
+      "returnType": "KubuddyResponse<Map<String, Object>>",
       "params": [
         {
           "name": "probe",
           "in": "body",
-          "type": "KuboardDiagnosticsRequestSizeProbe",
+          "type": "KubuddyDiagnosticsRequestSizeProbe",
           "required": true
         }
       ]
@@ -2918,8 +2924,8 @@
       "controller": "ProxyProbeController",
       "tag": "Diagnostics",
       "summary": "反向代理可达性探测",
-      "description": "返回 reachedBackend=true 表示请求已到达 Kuboard 后端，说明该路径的反向代理路由是通的；非本格式响应则说明请求未到达后端。",
-      "returnType": "KuboardResponse<Map<String, Object>>",
+      "description": "返回 reachedBackend=true 表示请求已到达 Kubuddy 后端，说明该路径的反向代理路由是通的；非本格式响应则说明请求未到达后端。",
+      "returnType": "KubuddyResponse<Map<String, Object>>",
       "params": []
     },
     {
@@ -2931,19 +2937,19 @@
       "tag": "Diagnostics",
       "summary": "请求长度预算探测",
       "description": "把 pad 拼进查询串以撑长 request line；返回 200 表示该长度被链路接受，400/414 表示超限。响应体固定，不含 pad 内容。",
-      "returnType": "KuboardResponse<Map<String, Object>>",
+      "returnType": "KubuddyResponse<Map<String, Object>>",
       "params": []
     },
     {
       "method": "GET",
-      "path": "/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases",
-      "registeredPath": "/api/helm.kuboard.cn/v4/:clusterId/namespaces/:ns/releases",
+      "path": "/api/helm.kubuddy.cn/v4/{clusterId}/namespaces/{ns}/releases",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/:clusterId/namespaces/:ns/releases",
       "operationId": "listReleases",
       "controller": "HelmController",
       "tag": "Helm",
       "summary": "列出 Helm Release",
       "description": "列出指定 namespace 的所有 Helm Release",
-      "returnType": "KuboardResponse<List<HelmReleaseSummary>>",
+      "returnType": "KubuddyResponse<List<HelmReleaseSummary>>",
       "params": [
         {
           "name": "clusterId",
@@ -2961,14 +2967,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}",
-      "registeredPath": "/api/helm.kuboard.cn/v4/:clusterId/namespaces/:ns/releases/:name",
+      "path": "/api/helm.kubuddy.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/:clusterId/namespaces/:ns/releases/:name",
       "operationId": "getRelease",
       "controller": "HelmController",
       "tag": "Helm",
       "summary": "获取 Release 详情",
       "description": "获取指定 release 的详情信息",
-      "returnType": "KuboardResponse<HelmReleaseDetail>",
+      "returnType": "KubuddyResponse<HelmReleaseDetail>",
       "params": [
         {
           "name": "clusterId",
@@ -2992,14 +2998,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/resources",
-      "registeredPath": "/api/helm.kuboard.cn/v4/:clusterId/namespaces/:ns/releases/:name/resources",
+      "path": "/api/helm.kubuddy.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/resources",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/:clusterId/namespaces/:ns/releases/:name/resources",
       "operationId": "getReleaseResources",
       "controller": "HelmController",
       "tag": "Helm",
       "summary": "获取 Release 资源状态",
       "description": "实时查询该 release 的 Pod / Deployment 状态",
-      "returnType": "KuboardResponse<List<HelmResourceStatus>>",
+      "returnType": "KubuddyResponse<List<HelmResourceStatus>>",
       "params": [
         {
           "name": "clusterId",
@@ -3023,14 +3029,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/managed-resources",
-      "registeredPath": "/api/helm.kuboard.cn/v4/:clusterId/namespaces/:ns/releases/:name/managed-resources",
+      "path": "/api/helm.kubuddy.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/managed-resources",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/:clusterId/namespaces/:ns/releases/:name/managed-resources",
       "operationId": "getManagedResources",
       "controller": "HelmController",
       "tag": "Helm",
       "summary": "获取 Release 管理的 K8s 对象",
       "description": "基于 helm manifest 解析出该 release 管理的全部 K8s 对象并查询实时状态",
-      "returnType": "KuboardResponse<List<HelmManagedResource>>",
+      "returnType": "KubuddyResponse<List<HelmManagedResource>>",
       "params": [
         {
           "name": "clusterId",
@@ -3054,14 +3060,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/revisions",
-      "registeredPath": "/api/helm.kuboard.cn/v4/:clusterId/namespaces/:ns/releases/:name/revisions",
+      "path": "/api/helm.kubuddy.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/revisions",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/:clusterId/namespaces/:ns/releases/:name/revisions",
       "operationId": "listRevisions",
       "controller": "HelmController",
       "tag": "Helm",
       "summary": "获取 Revision 历史",
       "description": "获取指定 release 的 revision 历史列表",
-      "returnType": "KuboardResponse<List<HelmReleaseRevision>>",
+      "returnType": "KubuddyResponse<List<HelmReleaseRevision>>",
       "params": [
         {
           "name": "clusterId",
@@ -3085,14 +3091,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/revisions/{revision}/values",
-      "registeredPath": "/api/helm.kuboard.cn/v4/:clusterId/namespaces/:ns/releases/:name/revisions/:revision/values",
+      "path": "/api/helm.kubuddy.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/revisions/{revision}/values",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/:clusterId/namespaces/:ns/releases/:name/revisions/:revision/values",
       "operationId": "getValues",
       "controller": "HelmController",
       "tag": "Helm",
       "summary": "获取 Revision Values",
       "description": "获取指定 revision 的 values 内容",
-      "returnType": "KuboardResponse<String>",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
           "name": "clusterId",
@@ -3122,14 +3128,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/revisions/{revision}/manifest",
-      "registeredPath": "/api/helm.kuboard.cn/v4/:clusterId/namespaces/:ns/releases/:name/revisions/:revision/manifest",
+      "path": "/api/helm.kubuddy.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/revisions/{revision}/manifest",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/:clusterId/namespaces/:ns/releases/:name/revisions/:revision/manifest",
       "operationId": "getManifest",
       "controller": "HelmController",
       "tag": "Helm",
       "summary": "获取 Revision Manifest",
       "description": "获取指定 revision 的 manifest 内容",
-      "returnType": "KuboardResponse<String>",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
           "name": "clusterId",
@@ -3159,14 +3165,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/revisions/{revision}/notes",
-      "registeredPath": "/api/helm.kuboard.cn/v4/:clusterId/namespaces/:ns/releases/:name/revisions/:revision/notes",
+      "path": "/api/helm.kubuddy.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/revisions/{revision}/notes",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/:clusterId/namespaces/:ns/releases/:name/revisions/:revision/notes",
       "operationId": "getNotes",
       "controller": "HelmController",
       "tag": "Helm",
       "summary": "获取 Revision Notes",
       "description": "获取指定 revision 的 notes 内容",
-      "returnType": "KuboardResponse<String>",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
           "name": "clusterId",
@@ -3196,8 +3202,8 @@
     },
     {
       "method": "GET",
-      "path": "/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/events",
-      "registeredPath": "/api/helm.kuboard.cn/v4/:clusterId/namespaces/:ns/releases/:name/events",
+      "path": "/api/helm.kubuddy.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/events",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/:clusterId/namespaces/:ns/releases/:name/events",
       "operationId": "streamEvents",
       "controller": "HelmController",
       "tag": "Helm",
@@ -3233,14 +3239,14 @@
     },
     {
       "method": "POST",
-      "path": "/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases",
-      "registeredPath": "/api/helm.kuboard.cn/v4/:clusterId/namespaces/:ns/releases",
+      "path": "/api/helm.kubuddy.cn/v4/{clusterId}/namespaces/{ns}/releases",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/:clusterId/namespaces/:ns/releases",
       "operationId": "install",
       "controller": "HelmController",
       "tag": "Helm",
       "summary": "安装 Release",
       "description": "安装新的 Helm Release",
-      "returnType": "KuboardResponse<Map<String, String>>",
+      "returnType": "KubuddyResponse<Map<String, String>>",
       "params": [
         {
           "name": "clusterId",
@@ -3264,14 +3270,14 @@
     },
     {
       "method": "POST",
-      "path": "/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/chart-upload",
-      "registeredPath": "/api/helm.kuboard.cn/v4/:clusterId/namespaces/:ns/releases/chart-upload",
+      "path": "/api/helm.kubuddy.cn/v4/{clusterId}/namespaces/{ns}/releases/chart-upload",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/:clusterId/namespaces/:ns/releases/chart-upload",
       "operationId": "uploadChart",
       "controller": "HelmController",
       "tag": "Helm",
       "summary": "上传离线 Chart 包",
       "description": "上传 .tgz / .tar.gz 文件，校验合法性后返回 chartUploadId",
-      "returnType": "KuboardResponse<HelmChartUploadService.UploadResult>",
+      "returnType": "KubuddyResponse<HelmChartUploadService.UploadResult>",
       "params": [
         {
           "name": "clusterId",
@@ -3295,14 +3301,14 @@
     },
     {
       "method": "PUT",
-      "path": "/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}",
-      "registeredPath": "/api/helm.kuboard.cn/v4/:clusterId/namespaces/:ns/releases/:name",
+      "path": "/api/helm.kubuddy.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/:clusterId/namespaces/:ns/releases/:name",
       "operationId": "upgrade",
       "controller": "HelmController",
       "tag": "Helm",
       "summary": "升级 Release",
       "description": "升级指定的 Helm Release",
-      "returnType": "KuboardResponse<Map<String, String>>",
+      "returnType": "KubuddyResponse<Map<String, String>>",
       "params": [
         {
           "name": "clusterId",
@@ -3332,14 +3338,14 @@
     },
     {
       "method": "POST",
-      "path": "/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/rollback",
-      "registeredPath": "/api/helm.kuboard.cn/v4/:clusterId/namespaces/:ns/releases/:name/rollback",
+      "path": "/api/helm.kubuddy.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/rollback",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/:clusterId/namespaces/:ns/releases/:name/rollback",
       "operationId": "rollback",
       "controller": "HelmController",
       "tag": "Helm",
       "summary": "回滚 Release",
       "description": "回滚指定的 Helm Release 到指定 revision",
-      "returnType": "KuboardResponse<Map<String, String>>",
+      "returnType": "KubuddyResponse<Map<String, String>>",
       "params": [
         {
           "name": "clusterId",
@@ -3369,14 +3375,14 @@
     },
     {
       "method": "DELETE",
-      "path": "/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}",
-      "registeredPath": "/api/helm.kuboard.cn/v4/:clusterId/namespaces/:ns/releases/:name",
+      "path": "/api/helm.kubuddy.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/:clusterId/namespaces/:ns/releases/:name",
       "operationId": "uninstall",
       "controller": "HelmController",
       "tag": "Helm",
       "summary": "卸载 Release",
       "description": "卸载指定的 Helm Release",
-      "returnType": "KuboardResponse<Map<String, String>>",
+      "returnType": "KubuddyResponse<Map<String, String>>",
       "params": [
         {
           "name": "clusterId",
@@ -3400,14 +3406,14 @@
     },
     {
       "method": "POST",
-      "path": "/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/sessions/{sessionId}/cancel",
-      "registeredPath": "/api/helm.kuboard.cn/v4/:clusterId/namespaces/:ns/releases/:name/sessions/:sessionId/cancel",
+      "path": "/api/helm.kubuddy.cn/v4/{clusterId}/namespaces/{ns}/releases/{name}/sessions/{sessionId}/cancel",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/:clusterId/namespaces/:ns/releases/:name/sessions/:sessionId/cancel",
       "operationId": "cancel",
       "controller": "HelmController",
       "tag": "Helm",
       "summary": "取消 Helm 操作",
       "description": "取消指定 sessionId 对应的 helm 操作（install/upgrade/rollback/uninstall），强制终止子进程（SIGKILL），推送 CANCELED 事件",
-      "returnType": "KuboardResponse<CancelResponse>",
+      "returnType": "KubuddyResponse<CancelResponse>",
       "params": [
         {
           "name": "clusterId",
@@ -3437,14 +3443,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/helm.kuboard.cn/v4/chart-repos",
-      "registeredPath": "/api/helm.kuboard.cn/v4/chart-repos",
+      "path": "/api/helm.kubuddy.cn/v4/chart-repos",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/chart-repos",
       "operationId": "listRepos",
       "controller": "HelmMarketController",
       "tag": "HelmMarket",
       "summary": "",
       "description": "",
-      "returnType": "ResponseEntity<KuboardResponse<List<HelmChartRepo>>>",
+      "returnType": "ResponseEntity<KubuddyResponse<List<HelmChartRepo>>>",
       "params": [
         {
           "name": "X-User-Role",
@@ -3456,14 +3462,14 @@
     },
     {
       "method": "POST",
-      "path": "/api/helm.kuboard.cn/v4/chart-repos",
-      "registeredPath": "/api/helm.kuboard.cn/v4/chart-repos",
+      "path": "/api/helm.kubuddy.cn/v4/chart-repos",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/chart-repos",
       "operationId": "createRepo",
       "controller": "HelmMarketController",
       "tag": "HelmMarket",
       "summary": "",
       "description": "",
-      "returnType": "ResponseEntity<KuboardResponse<HelmChartRepo>>",
+      "returnType": "ResponseEntity<KubuddyResponse<HelmChartRepo>>",
       "params": [
         {
           "name": "request",
@@ -3475,14 +3481,14 @@
     },
     {
       "method": "PUT",
-      "path": "/api/helm.kuboard.cn/v4/chart-repos/{id}",
-      "registeredPath": "/api/helm.kuboard.cn/v4/chart-repos/:id",
+      "path": "/api/helm.kubuddy.cn/v4/chart-repos/{id}",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/chart-repos/:id",
       "operationId": "updateRepo",
       "controller": "HelmMarketController",
       "tag": "HelmMarket",
       "summary": "",
       "description": "",
-      "returnType": "ResponseEntity<KuboardResponse<HelmChartRepo>>",
+      "returnType": "ResponseEntity<KubuddyResponse<HelmChartRepo>>",
       "params": [
         {
           "name": "id",
@@ -3500,14 +3506,14 @@
     },
     {
       "method": "DELETE",
-      "path": "/api/helm.kuboard.cn/v4/chart-repos/{id}",
-      "registeredPath": "/api/helm.kuboard.cn/v4/chart-repos/:id",
+      "path": "/api/helm.kubuddy.cn/v4/chart-repos/{id}",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/chart-repos/:id",
       "operationId": "deleteRepo",
       "controller": "HelmMarketController",
       "tag": "HelmMarket",
       "summary": "",
       "description": "",
-      "returnType": "ResponseEntity<KuboardResponse<Object>>",
+      "returnType": "ResponseEntity<KubuddyResponse<Object>>",
       "params": [
         {
           "name": "id",
@@ -3519,14 +3525,14 @@
     },
     {
       "method": "PUT",
-      "path": "/api/helm.kuboard.cn/v4/chart-repos/{id}/refresh",
-      "registeredPath": "/api/helm.kuboard.cn/v4/chart-repos/:id/refresh",
+      "path": "/api/helm.kubuddy.cn/v4/chart-repos/{id}/refresh",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/chart-repos/:id/refresh",
       "operationId": "refreshRepo",
       "controller": "HelmMarketController",
       "tag": "HelmMarket",
       "summary": "",
       "description": "",
-      "returnType": "ResponseEntity<KuboardResponse<HelmChartRepo>>",
+      "returnType": "ResponseEntity<KubuddyResponse<HelmChartRepo>>",
       "params": [
         {
           "name": "id",
@@ -3538,14 +3544,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/helm.kuboard.cn/v4/charts",
-      "registeredPath": "/api/helm.kuboard.cn/v4/charts",
+      "path": "/api/helm.kubuddy.cn/v4/charts",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/charts",
       "operationId": "listCharts",
       "controller": "HelmMarketController",
       "tag": "HelmMarket",
       "summary": "",
       "description": "",
-      "returnType": "ResponseEntity<KuboardResponse<List<HelmChartSummary>>>",
+      "returnType": "ResponseEntity<KubuddyResponse<List<HelmChartSummary>>>",
       "params": [
         {
           "name": "keyword",
@@ -3563,14 +3569,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/helm.kuboard.cn/v4/charts/{repo}/{name}/versions",
-      "registeredPath": "/api/helm.kuboard.cn/v4/charts/:repo/:name/versions",
+      "path": "/api/helm.kubuddy.cn/v4/charts/{repo}/{name}/versions",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/charts/:repo/:name/versions",
       "operationId": "listVersions",
       "controller": "HelmMarketController",
       "tag": "HelmMarket",
       "summary": "",
       "description": "",
-      "returnType": "ResponseEntity<KuboardResponse<List<HelmChartVersion>>>",
+      "returnType": "ResponseEntity<KubuddyResponse<List<HelmChartVersion>>>",
       "params": [
         {
           "name": "repo",
@@ -3588,14 +3594,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/helm.kuboard.cn/v4/charts/{repo}/{name}/readme",
-      "registeredPath": "/api/helm.kuboard.cn/v4/charts/:repo/:name/readme",
+      "path": "/api/helm.kubuddy.cn/v4/charts/{repo}/{name}/readme",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/charts/:repo/:name/readme",
       "operationId": "readMe",
       "controller": "HelmMarketController",
       "tag": "HelmMarket",
       "summary": "",
       "description": "",
-      "returnType": "ResponseEntity<KuboardResponse<String>>",
+      "returnType": "ResponseEntity<KubuddyResponse<String>>",
       "params": [
         {
           "name": "repo",
@@ -3619,14 +3625,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/helm.kuboard.cn/v4/charts/{repo}/{name}/values",
-      "registeredPath": "/api/helm.kuboard.cn/v4/charts/:repo/:name/values",
+      "path": "/api/helm.kubuddy.cn/v4/charts/{repo}/{name}/values",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/charts/:repo/:name/values",
       "operationId": "values",
       "controller": "HelmMarketController",
       "tag": "HelmMarket",
       "summary": "",
       "description": "",
-      "returnType": "ResponseEntity<KuboardResponse<String>>",
+      "returnType": "ResponseEntity<KubuddyResponse<String>>",
       "params": [
         {
           "name": "repo",
@@ -3650,14 +3656,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/helm.kuboard.cn/v4/{clusterId}/namespaces/{ns}/charts/{repo}/{name}/values-schema",
-      "registeredPath": "/api/helm.kuboard.cn/v4/:clusterId/namespaces/:ns/charts/:repo/:name/values-schema",
+      "path": "/api/helm.kubuddy.cn/v4/{clusterId}/namespaces/{ns}/charts/{repo}/{name}/values-schema",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/:clusterId/namespaces/:ns/charts/:repo/:name/values-schema",
       "operationId": "getValuesSchema",
       "controller": "HelmMarketController",
       "tag": "HelmMarket",
       "summary": "获取 Chart Values Schema",
       "description": "获取指定 chart 的 values.schema.json（JSON Schema draft-07），chart 无 schema 或 helm < 3.8 时返回 null",
-      "returnType": "ResponseEntity<KuboardResponse<String>>",
+      "returnType": "ResponseEntity<KubuddyResponse<String>>",
       "params": [
         {
           "name": "clusterId",
@@ -3693,14 +3699,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/helm.kuboard.cn/v4/charts/{repo}/{name}/chart-info",
-      "registeredPath": "/api/helm.kuboard.cn/v4/charts/:repo/:name/chart-info",
+      "path": "/api/helm.kubuddy.cn/v4/charts/{repo}/{name}/chart-info",
+      "registeredPath": "/api/helm.kubuddy.cn/v4/charts/:repo/:name/chart-info",
       "operationId": "chartInfo",
       "controller": "HelmMarketController",
       "tag": "HelmMarket",
       "summary": "获取 Chart.yaml 完整元信息",
       "description": "",
-      "returnType": "ResponseEntity<KuboardResponse<HelmChartInfo>>",
+      "returnType": "ResponseEntity<KubuddyResponse<HelmChartInfo>>",
       "params": [
         {
           "name": "repo",
@@ -3855,8 +3861,8 @@
     },
     {
       "method": "GET",
-      "path": "/api/k8s.kuboard.cn/v4/list-nodes",
-      "registeredPath": "/api/k8s.kuboard.cn/v4/list-nodes",
+      "path": "/api/k8s.kubuddy.cn/v4/list-nodes",
+      "registeredPath": "/api/k8s.kubuddy.cn/v4/list-nodes",
       "operationId": "listNodes",
       "controller": "NodeInfoController",
       "tag": "ListK8sNodes",
@@ -3898,14 +3904,14 @@
     },
     {
       "method": "POST",
-      "path": "/api/cd.kuboard.cn/v4/update-image-tag",
-      "registeredPath": "/api/cd.kuboard.cn/v4/update-image-tag",
+      "path": "/api/cd.kubuddy.cn/v4/update-image-tag",
+      "registeredPath": "/api/cd.kubuddy.cn/v4/update-image-tag",
       "operationId": "updateImageTag",
       "controller": "CdController",
       "tag": "CdApi",
       "summary": "更新指定工作负载的镜像标签",
-      "description": "此接口可用于更新指定工作负载的镜像标签，支持的工作负载类型包括：deployments / daemonsets / statefulsets。<br>\\n需要同时具备 kuboard 级别 cd.kuboard.cn/update-image-tag 权限以及 namespace 级别对应 workload 的权限。<br>\\n例如，如果假设某个 Deployment 在集群 1c2v4oylSxO 的名称空间 test 下，如果使用此接口更新该 Deployment 的镜像，需要同时具备如下两个权限：<br>\\n<li>kuboard 级别 cd.kuboard.cn/update-image-tag 的创建权限</li>\\n<li>集群 1c2v4oylSxO/名称空间 test 对应的名称空间级别 apps/deployments 的修改权限</li>\\n\\n",
-      "returnType": "KuboardResponse<?>",
+      "description": "此接口可用于更新指定工作负载的镜像标签，支持的工作负载类型包括：deployments / daemonsets / statefulsets。<br>\\n需要同时具备 kubuddy 级别 cd.kubuddy.cn/update-image-tag 权限以及 namespace 级别对应 workload 的权限。<br>\\n例如，如果假设某个 Deployment 在集群 1c2v4oylSxO 的名称空间 test 下，如果使用此接口更新该 Deployment 的镜像，需要同时具备如下两个权限：<br>\\n<li>kubuddy 级别 cd.kubuddy.cn/update-image-tag 的创建权限</li>\\n<li>集群 1c2v4oylSxO/名称空间 test 对应的名称空间级别 apps/deployments 的修改权限</li>\\n\\n",
+      "returnType": "KubuddyResponse<?>",
       "params": [
         {
           "name": "req",
@@ -3923,14 +3929,14 @@
     },
     {
       "method": "POST",
-      "path": "/api/cd.kuboard.cn/v4/restart-workload",
-      "registeredPath": "/api/cd.kuboard.cn/v4/restart-workload",
+      "path": "/api/cd.kubuddy.cn/v4/restart-workload",
+      "registeredPath": "/api/cd.kubuddy.cn/v4/restart-workload",
       "operationId": "restartWorkload",
       "controller": "CdController",
       "tag": "CdApi",
       "summary": "重启指定的工作负载",
-      "description": "此接口可用于重启指定的工作负载，支持的工作负载类型包括：deployments / daemonsets / statefulsets。<br>\\n需要同时具备 kuboard 级别 cd.kuboard.cn/restart-workload 权限以及 namespace 级别对应 workload 的权限。<br>\\n例如，如果假设某个 Deployment 在集群 1c2v4oylSxO 的名称空间 test 下，如果使用此接口更新该 Deployment 的镜像，需要同时具备如下两个权限：<br>\\n<li>kuboard 级别 cd.kuboard.cn/restart-workload 的创建权限</li>\\n<li>集群 1c2v4oylSxO/名称空间 test 对应的名称空间级别 apps/deployments 的修改权限</li>\\n\\n",
-      "returnType": "KuboardResponse<?>",
+      "description": "此接口可用于重启指定的工作负载，支持的工作负载类型包括：deployments / daemonsets / statefulsets。<br>\\n需要同时具备 kubuddy 级别 cd.kubuddy.cn/restart-workload 权限以及 namespace 级别对应 workload 的权限。<br>\\n例如，如果假设某个 Deployment 在集群 1c2v4oylSxO 的名称空间 test 下，如果使用此接口更新该 Deployment 的镜像，需要同时具备如下两个权限：<br>\\n<li>kubuddy 级别 cd.kubuddy.cn/restart-workload 的创建权限</li>\\n<li>集群 1c2v4oylSxO/名称空间 test 对应的名称空间级别 apps/deployments 的修改权限</li>\\n\\n",
+      "returnType": "KubuddyResponse<?>",
       "params": [
         {
           "name": "req",
@@ -4025,11 +4031,11 @@
       "path": "/k8s-proxy/{clusterId}/api/v1/namespaces/{namespace}/{resource}/{name}/proxy-discover/{port}",
       "registeredPath": "/k8s-proxy/:clusterId/api/v1/namespaces/:namespace/:resource/:name/proxy-discover/:port",
       "operationId": "proxyDiscover",
-      "controller": "KuboardProxyController",
-      "tag": "ClusterKuboardProxy",
+      "controller": "KubuddyProxyController",
+      "tag": "ClusterKubuddyProxy",
       "summary": "",
       "description": "",
-      "returnType": "KuboardProxyDiscoveryResult",
+      "returnType": "KubuddyProxyDiscoveryResult",
       "params": [
         {
           "name": "clusterId",
@@ -4068,8 +4074,8 @@
       "path": "/k8s-proxy/{clusterIdOrName}/api/v1/namespaces/{namespace}/{resource}/{protocol}:{name}:{port}/proxy/{*path}",
       "registeredPath": "/k8s-proxy/:clusterIdOrName/api/v1/namespaces/:namespace/:resource/:protocol_name_port/proxy/*path",
       "operationId": "get",
-      "controller": "KuboardProxyController",
-      "tag": "ClusterKuboardProxy",
+      "controller": "KubuddyProxyController",
+      "tag": "ClusterKubuddyProxy",
       "summary": "",
       "description": "",
       "returnType": "void",
@@ -4129,8 +4135,8 @@
       "path": "/k8s-proxy/{clusterIdOrName}/api/v1/namespaces/{namespace}/{resource}/{protocol}:{name}:{port}/proxy/{*path}",
       "registeredPath": "/k8s-proxy/:clusterIdOrName/api/v1/namespaces/:namespace/:resource/:protocol_name_port/proxy/*path",
       "operationId": "post",
-      "controller": "KuboardProxyController",
-      "tag": "ClusterKuboardProxy",
+      "controller": "KubuddyProxyController",
+      "tag": "ClusterKubuddyProxy",
       "summary": "",
       "description": "",
       "returnType": "void",
@@ -4190,8 +4196,8 @@
       "path": "/k8s-proxy/{clusterIdOrName}/api/v1/namespaces/{namespace}/{resource}/{protocol}:{name}:{port}/proxy/{*path}",
       "registeredPath": "/k8s-proxy/:clusterIdOrName/api/v1/namespaces/:namespace/:resource/:protocol_name_port/proxy/*path",
       "operationId": "patch",
-      "controller": "KuboardProxyController",
-      "tag": "ClusterKuboardProxy",
+      "controller": "KubuddyProxyController",
+      "tag": "ClusterKubuddyProxy",
       "summary": "",
       "description": "",
       "returnType": "void",
@@ -4251,8 +4257,8 @@
       "path": "/k8s-proxy/{clusterIdOrName}/api/v1/namespaces/{namespace}/{resource}/{protocol}:{name}:{port}/proxy/{*path}",
       "registeredPath": "/k8s-proxy/:clusterIdOrName/api/v1/namespaces/:namespace/:resource/:protocol_name_port/proxy/*path",
       "operationId": "delete",
-      "controller": "KuboardProxyController",
-      "tag": "ClusterKuboardProxy",
+      "controller": "KubuddyProxyController",
+      "tag": "ClusterKubuddyProxy",
       "summary": "",
       "description": "",
       "returnType": "void",
@@ -4312,8 +4318,8 @@
       "path": "/k8s-proxy/{clusterIdOrName}/api/v1/namespaces/{namespace}/{resource}/{protocol}:{name}:{port}/proxy/{*path}",
       "registeredPath": "/k8s-proxy/:clusterIdOrName/api/v1/namespaces/:namespace/:resource/:protocol_name_port/proxy/*path",
       "operationId": "put",
-      "controller": "KuboardProxyController",
-      "tag": "ClusterKuboardProxy",
+      "controller": "KubuddyProxyController",
+      "tag": "ClusterKubuddyProxy",
       "summary": "",
       "description": "",
       "returnType": "void",
@@ -4370,14 +4376,14 @@
     },
     {
       "method": "POST",
-      "path": "/api/cluster.kuboard.cn/v4/node-shell/start",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/node-shell/start",
+      "path": "/api/cluster.kubuddy.cn/v4/node-shell/start",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/node-shell/start",
       "operationId": "start",
       "controller": "NodeShellController",
       "tag": "NodeShell",
       "summary": "启动 Node Shell",
       "description": "在目标 Node 上创建特权 Debug Pod，同步轮询至 Ready，返回 exec URL",
-      "returnType": "ResponseEntity<KuboardResponse<StartNodeShellResult>>",
+      "returnType": "ResponseEntity<KubuddyResponse<StartNodeShellResult>>",
       "params": [
         {
           "name": "request",
@@ -4389,14 +4395,14 @@
     },
     {
       "method": "DELETE",
-      "path": "/api/cluster.kuboard.cn/v4/node-shell/{podName}",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/node-shell/:podName",
+      "path": "/api/cluster.kubuddy.cn/v4/node-shell/{podName}",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/node-shell/:podName",
       "operationId": "cleanup",
       "controller": "NodeShellController",
       "tag": "NodeShell",
       "summary": "清理 Node Shell",
       "description": "删除 Node Shell Pod 并注销 session",
-      "returnType": "ResponseEntity<KuboardResponse<Map<String, Object>>>",
+      "returnType": "ResponseEntity<KubuddyResponse<Map<String, Object>>>",
       "params": [
         {
           "name": "podName",
@@ -4420,14 +4426,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/cluster.kuboard.cn/v4/node-shell",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/node-shell",
+      "path": "/api/cluster.kubuddy.cn/v4/node-shell",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/node-shell",
       "operationId": "listActive",
       "controller": "NodeShellController",
       "tag": "NodeShell",
       "summary": "列取活跃 Shell",
       "description": "按集群和节点查询活跃的 Node Shell session 列表",
-      "returnType": "ResponseEntity<KuboardResponse<List<NodeShellListItem>>>",
+      "returnType": "ResponseEntity<KubuddyResponse<List<NodeShellListItem>>>",
       "params": [
         {
           "name": "clusterId",
@@ -4445,14 +4451,14 @@
     },
     {
       "method": "POST",
-      "path": "/api/cluster.kuboard.cn/v4/pods/ephemeral-containers",
-      "registeredPath": "/api/cluster.kuboard.cn/v4/pods/ephemeral-containers",
+      "path": "/api/cluster.kubuddy.cn/v4/pods/ephemeral-containers",
+      "registeredPath": "/api/cluster.kubuddy.cn/v4/pods/ephemeral-containers",
       "operationId": "injectDebugContainer",
       "controller": "PodDebugContainerController",
       "tag": "PodDebugContainer",
       "summary": "注入调试容器",
       "description": "对运行中的 Pod 通过 ephemeralcontainers subresource 注入调试容器",
-      "returnType": "ResponseEntity<KuboardResponse<Map<String, Object>>>",
+      "returnType": "ResponseEntity<KubuddyResponse<Map<String, Object>>>",
       "params": [
         {
           "name": "request",
@@ -4574,14 +4580,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/license.kuboard.cn/v4/license",
-      "registeredPath": "/api/license.kuboard.cn/v4/license",
+      "path": "/api/license.kubuddy.cn/v4/license",
+      "registeredPath": "/api/license.kubuddy.cn/v4/license",
       "operationId": "listLicenses",
       "controller": "LicenseController",
       "tag": "License",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<KuboardPage<KuboardLicense>>",
+      "returnType": "KubuddyResponse<KubuddyPage<KubuddyLicense>>",
       "params": [
         {
           "name": "pageNum",
@@ -4598,7 +4604,7 @@
         {
           "name": "statuses",
           "in": "query",
-          "type": "List<KuboardLicenseStatusEnum>",
+          "type": "List<KubuddyLicenseStatusEnum>",
           "required": false
         },
         {
@@ -4617,14 +4623,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/license.kuboard.cn/v4/license/{uid}",
-      "registeredPath": "/api/license.kuboard.cn/v4/license/:uid",
+      "path": "/api/license.kubuddy.cn/v4/license/{uid}",
+      "registeredPath": "/api/license.kubuddy.cn/v4/license/:uid",
       "operationId": "getLicenseById",
       "controller": "LicenseController",
       "tag": "License",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<KuboardLicense>",
+      "returnType": "KubuddyResponse<KubuddyLicense>",
       "params": [
         {
           "name": "uid",
@@ -4636,33 +4642,33 @@
     },
     {
       "method": "POST",
-      "path": "/api/license.kuboard.cn/v4/license",
-      "registeredPath": "/api/license.kuboard.cn/v4/license",
+      "path": "/api/license.kubuddy.cn/v4/license",
+      "registeredPath": "/api/license.kubuddy.cn/v4/license",
       "operationId": "importLicense",
       "controller": "LicenseController",
       "tag": "License",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<KuboardLicense>",
+      "returnType": "KubuddyResponse<KubuddyLicense>",
       "params": [
         {
           "name": "license",
           "in": "body",
-          "type": "KuboardLicense",
+          "type": "KubuddyLicense",
           "required": true
         }
       ]
     },
     {
       "method": "DELETE",
-      "path": "/api/license.kuboard.cn/v4/license/{uid}",
-      "registeredPath": "/api/license.kuboard.cn/v4/license/:uid",
+      "path": "/api/license.kubuddy.cn/v4/license/{uid}",
+      "registeredPath": "/api/license.kubuddy.cn/v4/license/:uid",
       "operationId": "deleteLicenseById",
       "controller": "LicenseController",
       "tag": "License",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<Void>",
+      "returnType": "KubuddyResponse<Void>",
       "params": [
         {
           "name": "uid",
@@ -4674,39 +4680,39 @@
     },
     {
       "method": "POST",
-      "path": "/api/login.kuboard.cn/v4/login",
-      "registeredPath": "/api/login.kuboard.cn/v4/login",
+      "path": "/api/login.kubuddy.cn/v4/login",
+      "registeredPath": "/api/login.kubuddy.cn/v4/login",
       "operationId": "login",
       "controller": "LoginController",
       "tag": "Login",
       "summary": "",
       "description": "登录接口",
-      "returnType": "KuboardResponse<KuboardLoginResponse>",
+      "returnType": "KubuddyResponse<KubuddyLoginResponse>",
       "params": [
         {
           "name": "loginRequest",
           "in": "body",
-          "type": "KuboardLoginRequest",
+          "type": "KubuddyLoginRequest",
           "required": true
         }
       ]
     },
     {
       "method": "POST",
-      "path": "/api/login.kuboard.cn/v4/login-refresh-token",
-      "registeredPath": "/api/login.kuboard.cn/v4/login-refresh-token",
+      "path": "/api/login.kubuddy.cn/v4/login-refresh-token",
+      "registeredPath": "/api/login.kubuddy.cn/v4/login-refresh-token",
       "operationId": "loginRefreshToken",
       "controller": "LoginController",
       "tag": "Login",
       "summary": "",
       "description": "更新 Token",
-      "returnType": "KuboardResponse<KuboardLoginResponse>",
+      "returnType": "KubuddyResponse<KubuddyLoginResponse>",
       "params": []
     },
     {
       "method": "POST",
-      "path": "/api/login.kuboard.cn/v4/logout",
-      "registeredPath": "/api/login.kuboard.cn/v4/logout",
+      "path": "/api/login.kubuddy.cn/v4/logout",
+      "registeredPath": "/api/login.kubuddy.cn/v4/logout",
       "operationId": "logout",
       "controller": "LoginController",
       "tag": "Login",
@@ -4717,88 +4723,88 @@
     },
     {
       "method": "GET",
-      "path": "/api/login.kuboard.cn/v4/login-menu",
-      "registeredPath": "/api/login.kuboard.cn/v4/login-menu",
+      "path": "/api/login.kubuddy.cn/v4/login-menu",
+      "registeredPath": "/api/login.kubuddy.cn/v4/login-menu",
       "operationId": "getAuthorizedMenuList",
       "controller": "LoginController",
       "tag": "Login",
       "summary": "",
       "description": "查询当前登录用户的授权菜单列表以及授权规则",
-      "returnType": "KuboardResponse<KuboardMenu>",
+      "returnType": "KubuddyResponse<KubuddyMenu>",
       "params": []
     },
     {
       "method": "GET",
-      "path": "/api/login.kuboard.cn/v4/login-password-policy",
-      "registeredPath": "/api/login.kuboard.cn/v4/login-password-policy",
+      "path": "/api/login.kubuddy.cn/v4/login-password-policy",
+      "registeredPath": "/api/login.kubuddy.cn/v4/login-password-policy",
       "operationId": "getPasswordPolicy",
       "controller": "LoginController",
       "tag": "Login",
       "summary": "",
       "description": "查询当前密码策略，用户修改密码时，需要在前端使用该策略对用户输入的新密码进行校验",
-      "returnType": "KuboardResponse<ConfigLoginPasswordPolicy>",
+      "returnType": "KubuddyResponse<ConfigLoginPasswordPolicy>",
       "params": []
     },
     {
       "method": "POST",
-      "path": "/api/login.kuboard.cn/v4/login-update-password",
-      "registeredPath": "/api/login.kuboard.cn/v4/login-update-password",
+      "path": "/api/login.kubuddy.cn/v4/login-update-password",
+      "registeredPath": "/api/login.kubuddy.cn/v4/login-update-password",
       "operationId": "updateUserPassword",
       "controller": "LoginController",
       "tag": "Login",
       "summary": "",
-      "description": "修改当前登录用户的密码",
-      "returnType": "KuboardResponse<String>",
+      "description": "新密码仅从 JSON 请求体读取，按账户密码策略校验。",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
-          "name": "password",
-          "in": "query",
-          "type": "String",
+          "name": "passwordRequest",
+          "in": "body",
+          "type": "PasswordRequest",
           "required": true
         }
       ]
     },
     {
       "method": "POST",
-      "path": "/api/login.kuboard.cn/v4/login-update-profile",
-      "registeredPath": "/api/login.kuboard.cn/v4/login-update-profile",
+      "path": "/api/login.kubuddy.cn/v4/login-update-profile",
+      "registeredPath": "/api/login.kubuddy.cn/v4/login-update-profile",
       "operationId": "updateUserProfile",
       "controller": "LoginController",
       "tag": "Login",
       "summary": "",
       "description": "修改当前登录用户的个人信息，可以修改的字段包括 spec.fullName, spec.email",
-      "returnType": "KuboardResponse<String>",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
           "name": "user",
           "in": "body",
-          "type": "KuboardUser",
+          "type": "KubuddyUser",
           "required": true
         }
       ]
     },
     {
       "method": "GET",
-      "path": "/api/login.kuboard.cn/v4/login-get-profile",
-      "registeredPath": "/api/login.kuboard.cn/v4/login-get-profile",
+      "path": "/api/login.kubuddy.cn/v4/login-get-profile",
+      "registeredPath": "/api/login.kubuddy.cn/v4/login-get-profile",
       "operationId": "getLoginUserProfile",
       "controller": "LoginController",
       "tag": "Login",
       "summary": "",
       "description": "查看当前登录用户的个人信息",
-      "returnType": "KuboardResponse<KuboardUser>",
+      "returnType": "KubuddyResponse<KubuddyUser>",
       "params": []
     },
     {
       "method": "GET",
-      "path": "/api/login.kuboard.cn/v4/login-list-user-group",
-      "registeredPath": "/api/login.kuboard.cn/v4/login-list-user-group",
+      "path": "/api/login.kubuddy.cn/v4/login-list-user-group",
+      "registeredPath": "/api/login.kubuddy.cn/v4/login-list-user-group",
       "operationId": "listLoginUserUserGroup",
       "controller": "LoginController",
       "tag": "Login",
       "summary": "",
       "description": "查看当前登录用户所属的用户分组",
-      "returnType": "KuboardResponse<KuboardPage<KuboardUserGroup>>",
+      "returnType": "KubuddyResponse<KubuddyPage<KubuddyUserGroup>>",
       "params": [
         {
           "name": "pageNum",
@@ -4815,13 +4821,13 @@
         {
           "name": "status",
           "in": "query",
-          "type": "KuboardUserGroupStatusEnum",
+          "type": "KubuddyUserGroupStatusEnum",
           "required": false
         },
         {
           "name": "groupStatus",
           "in": "query",
-          "type": "KuboardGroupStatusEnum",
+          "type": "KubuddyGroupStatusEnum",
           "required": false
         },
         {
@@ -4852,98 +4858,98 @@
     },
     {
       "method": "GET",
-      "path": "/api/login.kuboard.cn/v4/login-todo-list",
-      "registeredPath": "/api/login.kuboard.cn/v4/login-todo-list",
+      "path": "/api/login.kubuddy.cn/v4/login-todo-list",
+      "registeredPath": "/api/login.kubuddy.cn/v4/login-todo-list",
       "operationId": "listTodo",
       "controller": "LoginController",
       "tag": "Login",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<List<KuboardTodo>>",
+      "returnType": "KubuddyResponse<List<KubuddyTodo>>",
       "params": []
     },
     {
       "method": "POST",
-      "path": "/api/login.kuboard.cn/v4/login-backup-reminder/mute",
-      "registeredPath": "/api/login.kuboard.cn/v4/login-backup-reminder/mute",
+      "path": "/api/login.kubuddy.cn/v4/login-backup-reminder/mute",
+      "registeredPath": "/api/login.kubuddy.cn/v4/login-backup-reminder/mute",
       "operationId": "muteBackupReminder",
       "controller": "LoginController",
       "tag": "Login",
       "summary": "静音配置备份提醒",
       "description": "把当前用户的配置备份提醒静音到「当前时间 + 提醒周期」，静音期内不再产出该待办。",
-      "returnType": "KuboardResponse<Date>",
+      "returnType": "KubuddyResponse<Date>",
       "params": []
     },
     {
       "method": "GET",
-      "path": "/api/login.kuboard.cn/v4/login-backup-reminder/status",
-      "registeredPath": "/api/login.kuboard.cn/v4/login-backup-reminder/status",
+      "path": "/api/login.kubuddy.cn/v4/login-backup-reminder/status",
+      "registeredPath": "/api/login.kubuddy.cn/v4/login-backup-reminder/status",
       "operationId": "getBackupReminderStatus",
       "controller": "LoginController",
       "tag": "Login",
       "summary": "查询配置备份提醒状态",
       "description": "返回上次配置导出时间、距今天数、提醒周期、严重阈值、当前用户的静音截止时间。",
-      "returnType": "KuboardResponse<KuboardBackupReminderStatus>",
+      "returnType": "KubuddyResponse<KubuddyBackupReminderStatus>",
       "params": []
     },
     {
       "method": "POST",
-      "path": "/api/login.kuboard.cn/v4/login-sync-degraded/mute",
-      "registeredPath": "/api/login.kuboard.cn/v4/login-sync-degraded/mute",
+      "path": "/api/login.kubuddy.cn/v4/login-sync-degraded/mute",
+      "registeredPath": "/api/login.kubuddy.cn/v4/login-sync-degraded/mute",
       "operationId": "muteSyncDegradedTodo",
       "controller": "LoginController",
       "tag": "Login",
       "summary": "静音受限同步待办",
       "description": "把当前用户的「受限同步」待办静音到「当前时间 + 静音天数」，静音期内不再产出该待办。",
-      "returnType": "KuboardResponse<Date>",
+      "returnType": "KubuddyResponse<Date>",
       "params": []
     },
     {
       "method": "POST",
-      "path": "/api/login.kuboard.cn/v4/login-sync-failed/mute",
-      "registeredPath": "/api/login.kuboard.cn/v4/login-sync-failed/mute",
+      "path": "/api/login.kubuddy.cn/v4/login-sync-failed/mute",
+      "registeredPath": "/api/login.kubuddy.cn/v4/login-sync-failed/mute",
       "operationId": "muteSyncFailedTodo",
       "controller": "LoginController",
       "tag": "Login",
       "summary": "静音同步失败待办",
       "description": "把当前用户的「同步失败」待办静音到「当前时间 + syncFailedTodoMuteDays 天」，静音期内不再产出该待办。",
-      "returnType": "KuboardResponse<Date>",
+      "returnType": "KubuddyResponse<Date>",
       "params": []
     },
     {
       "method": "GET",
-      "path": "/api/login.kuboard.cn/v4/login-sync-failed/status",
-      "registeredPath": "/api/login.kuboard.cn/v4/login-sync-failed/status",
+      "path": "/api/login.kubuddy.cn/v4/login-sync-failed/status",
+      "registeredPath": "/api/login.kubuddy.cn/v4/login-sync-failed/status",
       "operationId": "getSyncFailedTodoStatus",
       "controller": "LoginController",
       "tag": "Login",
       "summary": "查询同步失败待办状态",
       "description": "返回开关、静音状态、当前可见的失败资源数，以及此刻是否会产出一条聚合待办。",
-      "returnType": "KuboardResponse<KuboardSyncFailedTodoStatus>",
+      "returnType": "KubuddyResponse<KubuddySyncFailedTodoStatus>",
       "params": []
     },
     {
       "method": "GET",
-      "path": "/api/login.kuboard.cn/v4/login-mfa/enroll",
-      "registeredPath": "/api/login.kuboard.cn/v4/login-mfa/enroll",
+      "path": "/api/login.kubuddy.cn/v4/login-mfa/enroll",
+      "registeredPath": "/api/login.kubuddy.cn/v4/login-mfa/enroll",
       "operationId": "getEnroll",
       "controller": "LoginControllerMfa",
       "tag": "LoginMfa",
       "summary": "",
       "description": "获取 MFA 注册信息（secret、otpauth URI、恢复码）",
-      "returnType": "KuboardResponse<MfaEnrollmentResponse>",
+      "returnType": "KubuddyResponse<MfaEnrollmentResponse>",
       "params": []
     },
     {
       "method": "POST",
-      "path": "/api/login.kuboard.cn/v4/login-mfa/enroll",
-      "registeredPath": "/api/login.kuboard.cn/v4/login-mfa/enroll",
+      "path": "/api/login.kubuddy.cn/v4/login-mfa/enroll",
+      "registeredPath": "/api/login.kubuddy.cn/v4/login-mfa/enroll",
       "operationId": "postEnroll",
       "controller": "LoginControllerMfa",
       "tag": "LoginMfa",
       "summary": "",
       "description": "确认 MFA 绑定（校验 TOTP 码后写入 secret）",
-      "returnType": "KuboardResponse<MfaEnrollmentResponse>",
+      "returnType": "KubuddyResponse<MfaEnrollmentResponse>",
       "params": [
         {
           "name": "request",
@@ -4955,14 +4961,14 @@
     },
     {
       "method": "DELETE",
-      "path": "/api/login.kuboard.cn/v4/login-mfa/enroll",
-      "registeredPath": "/api/login.kuboard.cn/v4/login-mfa/enroll",
+      "path": "/api/login.kubuddy.cn/v4/login-mfa/enroll",
+      "registeredPath": "/api/login.kubuddy.cn/v4/login-mfa/enroll",
       "operationId": "deleteEnroll",
       "controller": "LoginControllerMfa",
       "tag": "LoginMfa",
       "summary": "",
       "description": "解绑 MFA（需要当前密码二次确认）",
-      "returnType": "KuboardResponse<String>",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
           "name": "request",
@@ -4974,14 +4980,14 @@
     },
     {
       "method": "POST",
-      "path": "/api/login.kuboard.cn/v4/login-mfa/recovery-codes/regenerate",
-      "registeredPath": "/api/login.kuboard.cn/v4/login-mfa/recovery-codes/regenerate",
+      "path": "/api/login.kubuddy.cn/v4/login-mfa/recovery-codes/regenerate",
+      "registeredPath": "/api/login.kubuddy.cn/v4/login-mfa/recovery-codes/regenerate",
       "operationId": "postLoginMfaRecoveryCodesRegenerate",
       "controller": "LoginControllerMfa",
       "tag": "LoginMfa",
       "summary": "",
       "description": "重新生成恢复码（需要 TOTP 或现有恢复码验证）",
-      "returnType": "KuboardResponse<MfaRecoveryCodesResponse>",
+      "returnType": "KubuddyResponse<MfaRecoveryCodesResponse>",
       "params": [
         {
           "name": "request",
@@ -4993,33 +4999,33 @@
     },
     {
       "method": "POST",
-      "path": "/api/login.kuboard.cn/v4/user-key-secret",
-      "registeredPath": "/api/login.kuboard.cn/v4/user-key-secret",
+      "path": "/api/login.kubuddy.cn/v4/user-key-secret",
+      "registeredPath": "/api/login.kubuddy.cn/v4/user-key-secret",
       "operationId": "createUserKeySecret",
       "controller": "UserKeySecretController",
       "tag": "LoginUserKeySecret",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<String>",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
           "name": "userKeySecret",
           "in": "body",
-          "type": "KuboardUserKeySecret",
+          "type": "KubuddyUserKeySecret",
           "required": true
         }
       ]
     },
     {
       "method": "GET",
-      "path": "/api/login.kuboard.cn/v4/user-key-secret",
-      "registeredPath": "/api/login.kuboard.cn/v4/user-key-secret",
+      "path": "/api/login.kubuddy.cn/v4/user-key-secret",
+      "registeredPath": "/api/login.kubuddy.cn/v4/user-key-secret",
       "operationId": "listUserKeySecret",
       "controller": "UserKeySecretController",
       "tag": "LoginUserKeySecret",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<KuboardPage<KuboardUserKeySecret>>",
+      "returnType": "KubuddyResponse<KubuddyPage<KubuddyUserKeySecret>>",
       "params": [
         {
           "name": "pageNum",
@@ -5048,7 +5054,7 @@
         {
           "name": "status",
           "in": "query",
-          "type": "KuboardUserKeySecretStatusEnum",
+          "type": "KubuddyUserKeySecretStatusEnum",
           "required": false
         },
         {
@@ -5067,14 +5073,14 @@
     },
     {
       "method": "GET",
-      "path": "/api/login.kuboard.cn/v4/user-key-secret/{uid}",
-      "registeredPath": "/api/login.kuboard.cn/v4/user-key-secret/:uid",
+      "path": "/api/login.kubuddy.cn/v4/user-key-secret/{uid}",
+      "registeredPath": "/api/login.kubuddy.cn/v4/user-key-secret/:uid",
       "operationId": "getUserKeySecretByUid",
       "controller": "UserKeySecretController",
       "tag": "LoginUserKeySecret",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<KuboardUserKeySecret>",
+      "returnType": "KubuddyResponse<KubuddyUserKeySecret>",
       "params": [
         {
           "name": "uid",
@@ -5086,14 +5092,14 @@
     },
     {
       "method": "PUT",
-      "path": "/api/login.kuboard.cn/v4/user-key-secret/{uid}",
-      "registeredPath": "/api/login.kuboard.cn/v4/user-key-secret/:uid",
+      "path": "/api/login.kubuddy.cn/v4/user-key-secret/{uid}",
+      "registeredPath": "/api/login.kubuddy.cn/v4/user-key-secret/:uid",
       "operationId": "updateUserKeySecret",
       "controller": "UserKeySecretController",
       "tag": "LoginUserKeySecret",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<String>",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
           "name": "uid",
@@ -5104,21 +5110,21 @@
         {
           "name": "userKeySecret",
           "in": "body",
-          "type": "KuboardUserKeySecret",
+          "type": "KubuddyUserKeySecret",
           "required": true
         }
       ]
     },
     {
       "method": "PUT",
-      "path": "/api/login.kuboard.cn/v4/user-key-secret/{uid}/status",
-      "registeredPath": "/api/login.kuboard.cn/v4/user-key-secret/:uid/status",
+      "path": "/api/login.kubuddy.cn/v4/user-key-secret/{uid}/status",
+      "registeredPath": "/api/login.kubuddy.cn/v4/user-key-secret/:uid/status",
       "operationId": "updateUserKeySecretStatus",
       "controller": "UserKeySecretController",
       "tag": "LoginUserKeySecret",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<String>",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
           "name": "uid",
@@ -5129,21 +5135,21 @@
         {
           "name": "status",
           "in": "body",
-          "type": "KuboardUserKeySecretStatus",
+          "type": "KubuddyUserKeySecretStatus",
           "required": true
         }
       ]
     },
     {
       "method": "DELETE",
-      "path": "/api/login.kuboard.cn/v4/user-key-secret",
-      "registeredPath": "/api/login.kuboard.cn/v4/user-key-secret",
+      "path": "/api/login.kubuddy.cn/v4/user-key-secret",
+      "registeredPath": "/api/login.kubuddy.cn/v4/user-key-secret",
       "operationId": "deleteUserKeySecretByUid",
       "controller": "UserKeySecretController",
       "tag": "LoginUserKeySecret",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<Integer>",
+      "returnType": "KubuddyResponse<Integer>",
       "params": [
         {
           "name": "uid",
@@ -5155,8 +5161,8 @@
     },
     {
       "method": "GET",
-      "path": "/api/mcp.kuboard.cn/v4/change-plans",
-      "registeredPath": "/api/mcp.kuboard.cn/v4/change-plans",
+      "path": "/api/mcp.kubuddy.cn/v4/change-plans",
+      "registeredPath": "/api/mcp.kubuddy.cn/v4/change-plans",
       "operationId": "listPlans",
       "controller": "ChangePlanController",
       "tag": "ChangePlan",
@@ -5246,8 +5252,8 @@
     },
     {
       "method": "GET",
-      "path": "/api/mcp.kuboard.cn/v4/change-plans/task-summary",
-      "registeredPath": "/api/mcp.kuboard.cn/v4/change-plans/task-summary",
+      "path": "/api/mcp.kubuddy.cn/v4/change-plans/task-summary",
+      "registeredPath": "/api/mcp.kubuddy.cn/v4/change-plans/task-summary",
       "operationId": "taskSummary",
       "controller": "ChangePlanController",
       "tag": "ChangePlan",
@@ -5265,8 +5271,8 @@
     },
     {
       "method": "GET",
-      "path": "/api/mcp.kuboard.cn/v4/change-plans/{planId}",
-      "registeredPath": "/api/mcp.kuboard.cn/v4/change-plans/:planId",
+      "path": "/api/mcp.kubuddy.cn/v4/change-plans/{planId}",
+      "registeredPath": "/api/mcp.kubuddy.cn/v4/change-plans/:planId",
       "operationId": "getPlan",
       "controller": "ChangePlanController",
       "tag": "ChangePlan",
@@ -5284,8 +5290,8 @@
     },
     {
       "method": "POST",
-      "path": "/api/mcp.kuboard.cn/v4/change-plans/{planId}/approve",
-      "registeredPath": "/api/mcp.kuboard.cn/v4/change-plans/:planId/approve",
+      "path": "/api/mcp.kubuddy.cn/v4/change-plans/{planId}/approve",
+      "registeredPath": "/api/mcp.kubuddy.cn/v4/change-plans/:planId/approve",
       "operationId": "approvePlan",
       "controller": "ChangePlanController",
       "tag": "ChangePlan",
@@ -5309,8 +5315,8 @@
     },
     {
       "method": "POST",
-      "path": "/api/mcp.kuboard.cn/v4/change-plans/{planId}/reject",
-      "registeredPath": "/api/mcp.kuboard.cn/v4/change-plans/:planId/reject",
+      "path": "/api/mcp.kubuddy.cn/v4/change-plans/{planId}/reject",
+      "registeredPath": "/api/mcp.kubuddy.cn/v4/change-plans/:planId/reject",
       "operationId": "rejectPlan",
       "controller": "ChangePlanController",
       "tag": "ChangePlan",
@@ -5334,8 +5340,8 @@
     },
     {
       "method": "DELETE",
-      "path": "/api/mcp.kuboard.cn/v4/change-plans/{planId}",
-      "registeredPath": "/api/mcp.kuboard.cn/v4/change-plans/:planId",
+      "path": "/api/mcp.kubuddy.cn/v4/change-plans/{planId}",
+      "registeredPath": "/api/mcp.kubuddy.cn/v4/change-plans/:planId",
       "operationId": "deletePlan",
       "controller": "ChangePlanController",
       "tag": "ChangePlan",
@@ -5353,8 +5359,8 @@
     },
     {
       "method": "POST",
-      "path": "/api/mcp.kuboard.cn/v4/change-plans/{planId}/rollback",
-      "registeredPath": "/api/mcp.kuboard.cn/v4/change-plans/:planId/rollback",
+      "path": "/api/mcp.kubuddy.cn/v4/change-plans/{planId}/rollback",
+      "registeredPath": "/api/mcp.kubuddy.cn/v4/change-plans/:planId/rollback",
       "operationId": "rollbackPlan",
       "controller": "ChangePlanController",
       "tag": "ChangePlan",
@@ -5397,38 +5403,38 @@
     },
     {
       "method": "GET",
-      "path": "/api/system-config.kuboard.cn/v4/k8s-resources/disableable",
-      "registeredPath": "/api/system-config.kuboard.cn/v4/k8s-resources/disableable",
+      "path": "/api/system-config.kubuddy.cn/v4/k8s-resources/disableable",
+      "registeredPath": "/api/system-config.kubuddy.cn/v4/k8s-resources/disableable",
       "operationId": "getDisableable",
       "controller": "K8sResourceController",
       "tag": "K8sResource",
       "summary": "查询可禁用资源清单",
       "description": "返回全量可禁用资源清单 + 当前禁用状态。",
-      "returnType": "KuboardResponse<Map<String, Object>>",
+      "returnType": "KubuddyResponse<Map<String, Object>>",
       "params": []
     },
     {
       "method": "GET",
-      "path": "/api/system-config.kuboard.cn/v4/k8s-resources/menu-tree",
-      "registeredPath": "/api/system-config.kuboard.cn/v4/k8s-resources/menu-tree",
+      "path": "/api/system-config.kubuddy.cn/v4/k8s-resources/menu-tree",
+      "registeredPath": "/api/system-config.kubuddy.cn/v4/k8s-resources/menu-tree",
       "operationId": "getMenuTree",
       "controller": "K8sResourceController",
       "tag": "K8sResource",
       "summary": "查询全量菜单树",
       "description": "返回全量菜单树（与左侧菜单栏一致），每个节点附加 disable 标注。",
-      "returnType": "KuboardResponse<List<MenuTreeNode>>",
+      "returnType": "KubuddyResponse<List<MenuTreeNode>>",
       "params": []
     },
     {
       "method": "PUT",
-      "path": "/api/system-config.kuboard.cn/v4/k8s-resources/disabled",
-      "registeredPath": "/api/system-config.kuboard.cn/v4/k8s-resources/disabled",
+      "path": "/api/system-config.kubuddy.cn/v4/k8s-resources/disabled",
+      "registeredPath": "/api/system-config.kubuddy.cn/v4/k8s-resources/disabled",
       "operationId": "updateDisabled",
       "controller": "K8sResourceController",
       "tag": "K8sResource",
       "summary": "更新禁用资源列表",
       "description": "更新被禁用的 K8s 资源 key 列表（格式 apiGroup/resource）。",
-      "returnType": "KuboardResponse<Map<String, Object>>",
+      "returnType": "KubuddyResponse<Map<String, Object>>",
       "params": [
         {
           "name": "body",
@@ -5440,26 +5446,26 @@
     },
     {
       "method": "GET",
-      "path": "/api/config.kuboard.cn/v4/system-config",
-      "registeredPath": "/api/config.kuboard.cn/v4/system-config",
+      "path": "/api/config.kubuddy.cn/v4/system-config",
+      "registeredPath": "/api/config.kubuddy.cn/v4/system-config",
       "operationId": "listSystemConfigs",
       "controller": "SystemConfigController",
       "tag": "SystemConfig",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<List<KuboardSystemConfig>>",
+      "returnType": "KubuddyResponse<List<KubuddySystemConfig>>",
       "params": []
     },
     {
       "method": "GET",
-      "path": "/api/config.kuboard.cn/v4/system-config/{uid}",
-      "registeredPath": "/api/config.kuboard.cn/v4/system-config/:uid",
+      "path": "/api/config.kubuddy.cn/v4/system-config/{uid}",
+      "registeredPath": "/api/config.kubuddy.cn/v4/system-config/:uid",
       "operationId": "getSystemConfigsById",
       "controller": "SystemConfigController",
       "tag": "SystemConfig",
       "summary": "",
       "description": "",
-      "returnType": "KuboardResponse<KuboardSystemConfig>",
+      "returnType": "KubuddyResponse<KubuddySystemConfig>",
       "params": [
         {
           "name": "uid",
@@ -5471,14 +5477,14 @@
     },
     {
       "method": "PUT",
-      "path": "/api/config.kuboard.cn/v4/system-config/{uid}",
-      "registeredPath": "/api/config.kuboard.cn/v4/system-config/:uid",
+      "path": "/api/config.kubuddy.cn/v4/system-config/{uid}",
+      "registeredPath": "/api/config.kubuddy.cn/v4/system-config/:uid",
       "operationId": "updateSystemConfigById",
       "controller": "SystemConfigController",
       "tag": "SystemConfig",
       "summary": "",
       "description": "修改修改系统参数",
-      "returnType": "KuboardResponse<String>",
+      "returnType": "KubuddyResponse<String>",
       "params": [
         {
           "name": "uid",
@@ -5489,7 +5495,7 @@
         {
           "name": "config",
           "in": "body",
-          "type": "KuboardSystemConfig",
+          "type": "KubuddySystemConfig",
           "required": true
         }
       ]
@@ -5510,7 +5516,7 @@
     },
     {
       "name": "diagnose_workload",
-      "description": "对一个 K8s 工作负载做组合诊断：汇总对象状态、Pod 明细、Event、Prometheus 指标与审计变更史，返回「结论 + 证据链」。只读，不产生任何变更。Prometheus 未配置或不可达时会自动跳过指标证据。示例：diagnose_workload(clusterId=\"kuboard-dev-128\", namespace=\"default\", name=\"nginx\")"
+      "description": "对一个 K8s 工作负载做组合诊断：汇总对象状态、Pod 明细、Event、Prometheus 指标与审计变更史，返回「结论 + 证据链」。只读，不产生任何变更。Prometheus 未配置或不可达时会自动跳过指标证据。示例：diagnose_workload(clusterId=\"kubuddy-dev-128\", namespace=\"default\", name=\"nginx\")"
     },
     {
       "name": "list_events",
@@ -5518,43 +5524,43 @@
     },
     {
       "name": "list_k8s",
-      "description": "列出指定 K8s 资源（按 clusterId / apiGroup / resource / namespace 过滤，支持 fieldSelector / labelSelector）。支持所有已注册的 K8s 资源类型，自动分流：cacheable 资源走缓存，非 cacheable 资源直查 apiserver。按 Pod IP 定位 Pod 的标准用法：list_k8s(clusterId=\"c1\", apiGroup=\"\", resource=\"pods\", fieldSelector=\"status.podIP=10.244.3.5\")；不传 namespace 表示当前用户被授权的全部命名空间，无需逐个命名空间遍历。pods 的 status.podIP / spec.nodeName / metadata.name 由缓存精确匹配（快）；其它 selector 透传 apiserver（需指定 namespace 或集群级 list 权限）。默认返回 50 条（limit 可调，上限 500）。分页能力按路径不同：直查路径 meta.truncated=true 时用 meta.continueToken 继续翻页；缓存路径不分页（也不接受 continueToken），meta.truncated=true 时按 meta.nextAction 收敛（increase-limit：把 limit 放大到 total，上限 500；narrow-filter：用 namespace / fieldSelector 收窄范围）。示例：list_k8s(clusterId=\"kuboard-dev-128\", apiGroup=\"apps\", resource=\"deployments\", namespace=\"default\")"
+      "description": "列出指定 K8s 资源（按 clusterId / apiGroup / resource / namespace 过滤，支持 fieldSelector / labelSelector）。支持所有已注册的 K8s 资源类型，自动分流：cacheable 资源走缓存，非 cacheable 资源直查 apiserver。按 Pod IP 定位 Pod 的标准用法：list_k8s(clusterId=\"c1\", apiGroup=\"\", resource=\"pods\", fieldSelector=\"status.podIP=10.244.3.5\")；不传 namespace 表示当前用户被授权的全部命名空间，无需逐个命名空间遍历。pods 的 status.podIP / spec.nodeName / metadata.name 由缓存精确匹配（快）；其它 selector 透传 apiserver（需指定 namespace 或集群级 list 权限）。默认返回 50 条（limit 可调，上限 500）。分页能力按路径不同：直查路径 meta.truncated=true 时用 meta.continueToken 继续翻页；缓存路径不分页（也不接受 continueToken），meta.truncated=true 时按 meta.nextAction 收敛（increase-limit：把 limit 放大到 total，上限 500；narrow-filter：用 namespace / fieldSelector 收窄范围）。示例：list_k8s(clusterId=\"kubuddy-dev-128\", apiGroup=\"apps\", resource=\"deployments\", namespace=\"default\")"
     },
     {
       "name": "get_k8s",
-      "description": "获取单个 K8s 资源详情。与 list_k8s 同样的 capability 分流。示例：get_k8s(clusterId=\"kuboard-dev-128\", apiGroup=\"apps\", resource=\"deployments\", namespace=\"default\", name=\"nginx\")"
+      "description": "获取单个 K8s 资源详情。与 list_k8s 同样的 capability 分流。示例：get_k8s(clusterId=\"kubuddy-dev-128\", apiGroup=\"apps\", resource=\"deployments\", namespace=\"default\", name=\"nginx\")"
     },
     {
       "name": "apply_k8s",
-      "description": "应用 K8s YAML（支持 create/update，dryRun 模式可预览）。自动探测现有资源：GET 200 → PUT（更新），GET 404 → POST（创建）。dryRun=true 时通过 ?dryRun=All 透传 apiserver，1.18+ 集群返回 virtual-write 状态。参数 apiGroup / resource / namespace 与 YAML 中 apiVersion / kind / metadata.namespace 必须一致，不一致返回 422。如需纳入审批流，请先调用 create_plan → append_step_to_plan(tool=\"apply_k8s\", args, description) → finalize_plan → 用户审批 → apply_plan(planId, approvalToken)。示例：apply_k8s(clusterId=\"kuboard-dev-128\", apiGroup=\"\", resource=\"configmaps\", namespace=\"default\", yaml=\"apiVersion: v1\\nkind: ConfigMap\\nmetadata:\\n  name: test-cm\\n  namespace: default\\ndata:\\n  key: value\\n\", dryRun=true)"
+      "description": "应用 K8s YAML（支持 create/update，dryRun 模式可预览）。自动探测现有资源：GET 200 → PUT（更新），GET 404 → POST（创建）。dryRun=true 时通过 ?dryRun=All 透传 apiserver，1.18+ 集群返回 virtual-write 状态。参数 apiGroup / resource / namespace 与 YAML 中 apiVersion / kind / metadata.namespace 必须一致，不一致返回 422。如需纳入审批流，请先调用 create_plan → append_step_to_plan(tool=\"apply_k8s\", args, description) → finalize_plan → 用户审批 → apply_plan(planId, approvalToken)。示例：apply_k8s(clusterId=\"kubuddy-dev-128\", apiGroup=\"\", resource=\"configmaps\", namespace=\"default\", yaml=\"apiVersion: v1\\nkind: ConfigMap\\nmetadata:\\n  name: test-cm\\n  namespace: default\\ndata:\\n  key: value\\n\", dryRun=true)"
     },
     {
       "name": "patch_k8s",
-      "description": "RFC 6902 JSON Patch 修改 K8s 资源字段（dryRun 模式可预览）。patches 为 JSON Patch 操作数组，如 [{\"op\":\"replace\",\"path\":\"/spec/replicas\",\"value\":5}]。如需纳入审批流，请先调用 create_plan → append_step_to_plan(tool=\"patch_k8s\", args, description) → finalize_plan → 用户审批 → apply_plan(planId, approvalToken)。示例：patch_k8s(clusterId=\"kuboard-dev-128\", apiGroup=\"apps\", resource=\"deployments\", namespace=\"default\", name=\"nginx\", patches=[{\"op\":\"replace\",\"path\":\"/spec/replicas\",\"value\":5}], dryRun=true)"
+      "description": "RFC 6902 JSON Patch 修改 K8s 资源字段（dryRun 模式可预览）。patches 为 JSON Patch 操作数组，如 [{\"op\":\"replace\",\"path\":\"/spec/replicas\",\"value\":5}]。如需纳入审批流，请先调用 create_plan → append_step_to_plan(tool=\"patch_k8s\", args, description) → finalize_plan → 用户审批 → apply_plan(planId, approvalToken)。示例：patch_k8s(clusterId=\"kubuddy-dev-128\", apiGroup=\"apps\", resource=\"deployments\", namespace=\"default\", name=\"nginx\", patches=[{\"op\":\"replace\",\"path\":\"/spec/replicas\",\"value\":5}], dryRun=true)"
     },
     {
       "name": "delete_k8s",
-      "description": "删除单个 K8s 资源（dryRun 模式可预览）。不存在时幂等返回成功。如需纳入审批流，请先调用 create_plan → append_step_to_plan(tool=\"delete_k8s\", args, description) → finalize_plan → 用户审批 → apply_plan(planId, approvalToken)。示例：delete_k8s(clusterId=\"kuboard-dev-128\", apiGroup=\"\", resource=\"configmaps\", namespace=\"default\", name=\"test-cm\", dryRun=true)"
+      "description": "删除单个 K8s 资源（dryRun 模式可预览）。不存在时幂等返回成功。如需纳入审批流，请先调用 create_plan → append_step_to_plan(tool=\"delete_k8s\", args, description) → finalize_plan → 用户审批 → apply_plan(planId, approvalToken)。示例：delete_k8s(clusterId=\"kubuddy-dev-128\", apiGroup=\"\", resource=\"configmaps\", namespace=\"default\", name=\"test-cm\", dryRun=true)"
     },
     {
       "name": "delete_k8s_collection",
-      "description": "删除整个 K8s resource collection（HIGH 危险度，需走 plan 审批）。propagationPolicy 可选：Background（默认）/ Foreground / Orphan。删除 PVC collection 时建议显式传 Foreground 避免孤儿 PVC。labelSelector / fieldSelector 可选：只删除匹配对象（K8s delete-collection 原生查询参数，等价 kubectl -l）。注意：不传 selector 时删除的是 namespace 内整个资源集合。如需纳入审批流，请先调用 create_plan → append_step_to_plan(tool=\"delete_k8s_collection\", args, description) → finalize_plan → 用户审批 → apply_plan(planId, approvalToken)。示例：delete_k8s_collection(clusterId=\"kuboard-dev-128\", apiGroup=\"\", resource=\"configmaps\", namespace=\"default\", dryRun=true)"
+      "description": "删除整个 K8s resource collection（HIGH 危险度，需走 plan 审批）。propagationPolicy 可选：Background（默认）/ Foreground / Orphan。删除 PVC collection 时建议显式传 Foreground 避免孤儿 PVC。labelSelector / fieldSelector 可选：只删除匹配对象（K8s delete-collection 原生查询参数，等价 kubectl -l）。注意：不传 selector 时删除的是 namespace 内整个资源集合。如需纳入审批流，请先调用 create_plan → append_step_to_plan(tool=\"delete_k8s_collection\", args, description) → finalize_plan → 用户审批 → apply_plan(planId, approvalToken)。示例：delete_k8s_collection(clusterId=\"kubuddy-dev-128\", apiGroup=\"\", resource=\"configmaps\", namespace=\"default\", dryRun=true)"
     },
     {
       "name": "get_node_metrics",
-      "description": "查询节点 CPU / 内存实时用量（通过 metrics-server）。示例：get_node_metrics(clusterId=\"kuboard-dev-128\", name=\"node-1\")"
+      "description": "查询节点 CPU / 内存实时用量（通过 metrics-server）。示例：get_node_metrics(clusterId=\"kubuddy-dev-128\", name=\"node-1\")"
     },
     {
       "name": "get_pod_metrics",
-      "description": "查询 Pod CPU / 内存实时用量（通过 metrics-server）。示例：get_pod_metrics(clusterId=\"kuboard-dev-128\", namespace=\"default\", name=\"pod-1\")"
+      "description": "查询 Pod CPU / 内存实时用量（通过 metrics-server）。示例：get_pod_metrics(clusterId=\"kubuddy-dev-128\", namespace=\"default\", name=\"pod-1\")"
     },
     {
       "name": "drain_node",
-      "description": "节点排水：将节点标记为不可调度（cordon），然后驱逐该节点上的所有 Pod。危险度 HIGH，需走 plan 审批。支持 dryRun 模式。如需纳入审批流，请先调用 create_plan → append_step_to_plan(tool=\"drain_node\", args, description) → finalize_plan → 用户审批 → apply_plan(planId, approvalToken)。示例：drain_node(clusterId=\"kuboard-dev-128\", nodeName=\"worker-1\", gracePeriodSeconds=30, force=false, dryRun=false)"
+      "description": "节点排水：将节点标记为不可调度（cordon），然后驱逐该节点上的所有 Pod。危险度 HIGH，需走 plan 审批。支持 dryRun 模式。如需纳入审批流，请先调用 create_plan → append_step_to_plan(tool=\"drain_node\", args, description) → finalize_plan → 用户审批 → apply_plan(planId, approvalToken)。示例：drain_node(clusterId=\"kubuddy-dev-128\", nodeName=\"worker-1\", gracePeriodSeconds=30, force=false, dryRun=false)"
     },
     {
       "name": "evict_pod",
-      "description": "驱逐 Pod（Eviction 子资源）。自动探测 K8s API preferredVersion（policy/v1 或 policy/v1beta1）。危险度 HIGH，需走 plan 审批。支持 dryRun 模式。如需纳入审批流，请先调用 create_plan → append_step_to_plan(tool=\"evict_pod\", args, description) → finalize_plan → 用户审批 → apply_plan(planId, approvalToken)。示例：evict_pod(clusterId=\"kuboard-dev-128\", namespace=\"default\", podName=\"nginx-1\", gracePeriodSeconds=30, force=false, dryRun=false)"
+      "description": "驱逐 Pod（Eviction 子资源）。自动探测 K8s API preferredVersion（policy/v1 或 policy/v1beta1）。危险度 HIGH，需走 plan 审批。支持 dryRun 模式。如需纳入审批流，请先调用 create_plan → append_step_to_plan(tool=\"evict_pod\", args, description) → finalize_plan → 用户审批 → apply_plan(planId, approvalToken)。示例：evict_pod(clusterId=\"kubuddy-dev-128\", namespace=\"default\", podName=\"nginx-1\", gracePeriodSeconds=30, force=false, dryRun=false)"
     },
     {
       "name": "create_plan",
@@ -5566,7 +5572,7 @@
     },
     {
       "name": "finalize_plan",
-      "description": "把 plan 从 CREATED 原子转 PENDING，并返回给用户看的审批提示。重要：返回后必须先把 userNotice 原样输出给用户（告知去 Kuboard「AI 变更审批」页面审批），然后按 nextAction 执行——type=loop 时立即循环调用 await_plan_result，直到 status 不再等于 until 指定的值，不要停下来询问用户。PENDING 的 plan 不能再 append_step_to_plan；如需追加对象请先 cancel 再重新 create_plan。返回体还会带 siblingPlans（同会话其它未决计划）、conflicts（与本计划改同一对象的其它计划）与 hint：conflicts 非空时应先按 hint 决策——能合并就合并成一个 plan 再重新提交，确实要分阶段执行才继续等待。"
+      "description": "把 plan 从 CREATED 原子转 PENDING，并返回给用户看的审批提示。重要：返回后必须先把 userNotice 原样输出给用户（告知去 Kubuddy「AI 变更审批」页面审批），然后按 nextAction 执行——type=loop 时立即循环调用 await_plan_result，直到 status 不再等于 until 指定的值，不要停下来询问用户。PENDING 的 plan 不能再 append_step_to_plan；如需追加对象请先 cancel 再重新 create_plan。返回体还会带 siblingPlans（同会话其它未决计划）、conflicts（与本计划改同一对象的其它计划）与 hint：conflicts 非空时应先按 hint 决策——能合并就合并成一个 plan 再重新提交，确实要分阶段执行才继续等待。"
     },
     {
       "name": "get_plan_approve_status",
@@ -5602,7 +5608,7 @@
     },
     {
       "name": "exec_pod_change",
-      "description": "在 Pod 容器内执行任意命令（含会改动状态的命令）。该工具受强制审批门保护：agent 不能直接调用，必须先 create_plan → append_step_to_plan(tool='exec_pod_change', args={clusterId,namespace,name,container,command}) → finalize_plan，由用户在 Kuboard UI 批准后才会真正执行。dryRun=true 时只做校验（权限 / 容器 / 命令解析），不执行命令。"
+      "description": "在 Pod 容器内执行任意命令（含会改动状态的命令）。该工具受强制审批门保护：agent 不能直接调用，必须先 create_plan → append_step_to_plan(tool='exec_pod_change', args={clusterId,namespace,name,container,command}) → finalize_plan，由用户在 Kubuddy UI 批准后才会真正执行。dryRun=true 时只做校验（权限 / 容器 / 命令解析），不执行命令。"
     },
     {
       "name": "get_pod",

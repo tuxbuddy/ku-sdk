@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"time"
 
-	kubuddy "github.com/yi-nology/kubuddy-sdk/go"
+	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
 )
 
 // WorkloadEvents identifies the live Deployment even if Events is empty.

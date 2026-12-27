@@ -11,7 +11,7 @@ import (
 	"github.com/cloudwego/kitex/client/callopt"
 	pkgerrors "github.com/oekit/pkg/errors"
 
-	kubuddy "github.com/yi-nology/kubuddy-sdk/go"
+	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
 )
 
 type scriptedClient struct {

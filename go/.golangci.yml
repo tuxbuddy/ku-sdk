@@ -44,7 +44,7 @@ formatters:
   settings:
     goimports:
       local-prefixes:
-        - github.com/yi-nology/kubuddy-sdk/go
+        - github.com/tuxbuddy/kubuddy-sdk/go
 
 issues:
   max-issues-per-linter: 0

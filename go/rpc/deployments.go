@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"time"
 
-	kubuddy "github.com/yi-nology/kubuddy-sdk/go"
-	"github.com/yi-nology/kubuddy-sdk/go/internal/observerconfig"
+	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
+	"github.com/tuxbuddy/kubuddy-sdk/go/internal/observerconfig"
 )
 
 // DeploymentQuery selects cached Deployments of one cluster. Name is a
@@ -35,24 +35,6 @@ type DeploymentSummary struct {
 	Containers []ContainerImage `json:"containers"`
 }
 
-// ListDeployments retains the v0.8 state projection, including deleting
-// objects. Use ListDeploymentSummaries for active inventory and all images.
-func (r *Reader) ListDeployments(ctx context.Context, q DeploymentQuery) (items []DeploymentState, err error) {
-	if r != nil {
-		start := time.Now()
-		defer func() { r.onRead.finish("ListDeployments", start, false, err) }()
-	}
-	summaries, err := r.deployments(ctx, q, false, false)
-	if err != nil {
-		return nil, err
-	}
-	items = make([]DeploymentState, len(summaries))
-	for i := range summaries {
-		items[i] = summaries[i].DeploymentState
-	}
-	return items, nil
-}
-
 // ListDeploymentSummaries reads active workloads from the given starting
 // page. Repeated identities and page drift invalidate the entire result.
 func (r *Reader) ListDeploymentSummaries(ctx context.Context, q DeploymentQuery) (items []DeploymentSummary, err error) {
@@ -60,7 +42,7 @@ func (r *Reader) ListDeploymentSummaries(ctx context.Context, q DeploymentQuery)
 		start := time.Now()
 		defer func() { r.onRead.finish("ListDeploymentSummaries", start, false, err) }()
 	}
-	return r.deployments(ctx, q, true, false)
+	return r.deployments(ctx, q, false)
 }
 
 // GetDeployment requires an exact cluster UID, namespace, workload and
@@ -74,7 +56,7 @@ func (r *Reader) GetDeployment(ctx context.Context, q DeploymentQuery) (item *De
 	if !observerconfig.Label(q.Namespace) || !observerconfig.Name(q.Name) || !observerconfig.Label(q.Container) || q.PageNum > 1 {
 		return nil, kubuddy.ErrBadRequest
 	}
-	items, err := r.deployments(ctx, q, true, true)
+	items, err := r.deployments(ctx, q, true)
 	if err != nil {
 		return nil, err
 	}
@@ -87,7 +69,7 @@ func (r *Reader) GetDeployment(ctx context.Context, q DeploymentQuery) (item *De
 	return &items[0].DeploymentState, nil
 }
 
-func (r *Reader) deployments(ctx context.Context, q DeploymentQuery, active, exact bool) ([]DeploymentSummary, error) {
+func (r *Reader) deployments(ctx context.Context, q DeploymentQuery, exact bool) ([]DeploymentSummary, error) {
 	if err := r.validate(ctx); err != nil {
 		return nil, err
 	}
@@ -96,11 +78,9 @@ func (r *Reader) deployments(ctx context.Context, q DeploymentQuery, active, exa
 		return nil, kubuddy.ErrBadRequest
 	}
 	objects := ObjectQuery{ClusterID: q.ClusterID, APIGroup: "apps", Resource: "deployments", Name: q.Name, PageNum: q.PageNum, PageSize: q.PageSize}
-	if active {
-		objects.OrderBy, objects.SortOrder = "name", "asc"
-		if objects.PageSize == 0 {
-			objects.PageSize = 100
-		}
+	objects.OrderBy, objects.SortOrder = "name", "asc"
+	if objects.PageSize == 0 {
+		objects.PageSize = 100
 	}
 	out := make([]DeploymentSummary, 0)
 	seen := map[[2]string]bool{}
@@ -115,15 +95,13 @@ func (r *Reader) deployments(ctx context.Context, q DeploymentQuery, active, exa
 			return nil, ErrInvalidObservation
 		}
 		m := d.Metadata
-		if active {
-			key := [2]string{m.Namespace, m.Name}
-			if item.ClusterName == "" || (clusterName != "" && item.ClusterName != clusterName) || item.DeleteTime != nil || m.UID == "" ||
-				seen[key] || uids[m.UID] || d.Kind != "Deployment" || d.APIVersion != "apps/v1" {
-				return nil, ErrInvalidResponse
-			}
-			seen[key], uids[m.UID], clusterName = true, true, item.ClusterName
+		key := [2]string{m.Namespace, m.Name}
+		if item.ClusterName == "" || (clusterName != "" && item.ClusterName != clusterName) || item.DeleteTime != nil || m.UID == "" ||
+			seen[key] || uids[m.UID] || d.Kind != "Deployment" || d.APIVersion != "apps/v1" {
+			return nil, ErrInvalidResponse
 		}
-		if (q.Namespace != "" && m.Namespace != q.Namespace) || (exact && m.Name != q.Name) || (active && m.DeletionTimestamp != nil) {
+		seen[key], uids[m.UID], clusterName = true, true, item.ClusterName
+		if (q.Namespace != "" && m.Namespace != q.Namespace) || (exact && m.Name != q.Name) || m.DeletionTimestamp != nil {
 			continue
 		}
 		containers := d.Spec.Template.Spec.Containers
@@ -135,19 +113,17 @@ func (r *Reader) deployments(ctx context.Context, q DeploymentQuery, active, exa
 			return nil, ErrInvalidObservation
 		}
 		summary := DeploymentSummary{DeploymentState: d.state(name), CreatedAt: m.CreationTimestamp}
-		if active {
-			if len(containers) == 0 || summary.Desired == nil || *summary.Desired < 0 || summary.Replicas < 0 || summary.Ready < 0 || summary.Available < 0 ||
-				summary.Updated < 0 || summary.Unavailable < 0 || summary.Terminating < 0 {
+		if len(containers) == 0 || summary.Desired == nil || *summary.Desired < 0 || summary.Replicas < 0 || summary.Ready < 0 || summary.Available < 0 ||
+			summary.Updated < 0 || summary.Unavailable < 0 || summary.Terminating < 0 {
+			return nil, ErrInvalidObservation
+		}
+		names := map[string]bool{}
+		for _, c := range containers {
+			if !observerconfig.Label(c.Name) || names[c.Name] || c.Image == "" {
 				return nil, ErrInvalidObservation
 			}
-			names := map[string]bool{}
-			for _, c := range containers {
-				if !observerconfig.Label(c.Name) || names[c.Name] || c.Image == "" {
-					return nil, ErrInvalidObservation
-				}
-				names[c.Name] = true
-				summary.Containers = append(summary.Containers, ContainerImage{Name: c.Name, Image: c.Image})
-			}
+			names[c.Name] = true
+			summary.Containers = append(summary.Containers, ContainerImage{Name: c.Name, Image: c.Image})
 		}
 		out = append(out, summary)
 	}

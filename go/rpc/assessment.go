@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	kubuddy "github.com/yi-nology/kubuddy-sdk/go"
-	"github.com/yi-nology/kubuddy-sdk/go/internal/observerconfig"
+	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
+	"github.com/tuxbuddy/kubuddy-sdk/go/internal/observerconfig"
 )
 
 // DeploymentState is the subset needed from an independently read Kubernetes

@@ -5,12 +5,13 @@ import (
 	"encoding/base64"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"strings"
 )
 
 // PathLogin 是人类账号登录路由（匿名端点）。
-const PathLogin = "/api/login.kuboard.cn/v4/login"
+const PathLogin = "/api/login.kubuddy.cn/v4/login"
 
 // LoginRequest 是登录请求。Password 为明文口令，SDK 按服务端契约做 Base64 编码后提交；
 // UserSource 为空时默认 "dao"。
@@ -23,14 +24,11 @@ type LoginRequest struct {
 
 // LoginResult 是登录结果（accessToken 可直接传给 WithToken）。
 type LoginResult struct {
-	AccessToken string `json:"accessToken"`
-	TokenID     string `json:"tokenId"`
-	// Deprecated: 服务端成功响应从不设置 mfaRequired；MFA 挑战通过 400 错误信封表达，
-	// 请用 *MFARequiredError / APIError.Data 判断。
-	MFARequired               bool `json:"mfaRequired,omitempty"`
-	MFABindRequired           bool `json:"mfaBindRequired,omitempty"`
-	MFARecoveryCodesRemaining int  `json:"mfaRecoveryCodesRemaining"`
-	MFAVerified               bool `json:"mfaVerified,omitempty"`
+	AccessToken               string `json:"accessToken"`
+	TokenID                   string `json:"tokenId"`
+	MFABindRequired           bool   `json:"mfaBindRequired,omitempty"`
+	MFARecoveryCodesRemaining int    `json:"mfaRecoveryCodesRemaining"`
+	MFAVerified               bool   `json:"mfaVerified,omitempty"`
 }
 
 // MFARequiredError 表示登录需要 MFA 校验码（HTTP 400 且错误信封 data.mfaRequired=true）。
@@ -48,7 +46,7 @@ func (e *MFARequiredError) Unwrap() []error {
 	return []error{&e.APIError, ErrMFARequired}
 }
 
-// Login 以人类账号口令换取 JWT（POST /api/login.kuboard.cn/v4/login）。
+// Login 以人类账号口令换取 JWT（POST /api/login.kubuddy.cn/v4/login）。
 // 该请求不携带客户端已配置的机器凭据（避免在匿名端点上透出 AK.SK）。
 //
 // 服务端响应契约：
@@ -82,6 +80,9 @@ func (c *Client) Login(ctx context.Context, req LoginRequest) (*LoginResult, err
 			return nil, &MFARequiredError{APIError: *apiErr}
 		}
 		return nil, err
+	}
+	if strings.TrimSpace(out.AccessToken) == "" || strings.TrimSpace(out.TokenID) == "" {
+		return nil, fmt.Errorf("%w: login did not return a session", ErrOperationFailed)
 	}
 	return &out, nil
 }

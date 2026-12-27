@@ -10,14 +10,14 @@
 | 使用原始 Thrift 或对接旧代码 | `rpc.NewServiceClient`、`rpc.WrapReader` | 按方法选用相应身份 |
 
 ```bash
-go get github.com/yi-nology/kubuddy-sdk/go@v0.9.0
+go get github.com/tuxbuddy/kubuddy-sdk/go@v0.10.0
 ```
 
-Go 1.26 起可用。下文省略标准库导入，SDK 的两个包为 `github.com/yi-nology/kubuddy-sdk/go` 和 `github.com/yi-nology/kubuddy-sdk/go/rpc`。完整适配代码见 [examples/integration/service.go](examples/integration/service.go)。
+Go 1.26 起可用。下文省略标准库导入，SDK 的两个包为 `github.com/tuxbuddy/kubuddy-sdk/go` 和 `github.com/tuxbuddy/kubuddy-sdk/go/rpc`。完整适配代码见 [examples/integration/service.go](examples/integration/service.go)。
 
 ## 1. 通用只读查询
 
-从 KuBuddy 服务端 `v0.5.1` 起，普通机器凭据还会校验所属账号状态与集群读取权限。账号须已启用且未过期。按实际调用给 `kuboard` 作用域的 `cluster.kuboard.cn/cluster` 资源授予以下动词。
+普通机器凭据还会校验所属账号状态与集群读取权限。账号须已启用且未过期。按实际调用给 `kubuddy` 作用域的 `cluster.kubuddy.cn/cluster` 资源授予以下动词。
 
 | 调用 | 所需权限 |
 | --- | --- |
@@ -64,16 +64,16 @@ for c, err := range reader.IterClusters(ctx, rpc.ClusterQuery{HealthStatus: "rea
 | `ListDeploymentSummaries(ctx, q)` | 按命名空间过滤，返回所有常规容器的名称和镜像。`Name` 为包含匹配 |
 | `GetDeployment(ctx, q)` | 必须指定 `ClusterID`、`Namespace`、`Name` 和 `Container`，按完整名称精确匹配，不选取同名的其他命名空间或第一个容器 |
 
-查询结果来自服务端缓存。省略 `PageNum` 时从第一页开始，`GetDeployment` 禁止从中间页开始。`ListDeployments` 仍提供兼容的单容器投影。显示缓存状态时结合 `GetCluster` 的状态与同步时间，执行变更前从目标集群重新核对。
+查询结果来自服务端缓存。省略 `PageNum` 时从第一页开始，`GetDeployment` 禁止从中间页开始。使用 `ListDeploymentSummaries` 读取全部业务容器镜像。单目标读取应指定容器名。显示缓存状态时结合 `GetCluster` 的状态与同步时间，执行变更前从目标集群重新核对。
 
 ## 2. 为每个调用方配置观察授权
 
-服务端需支持 `rollout.schema=1`。**所有副本升级到 v0.5.0 后再切换为数组策略**。每个授权包含一个集群、一个命名空间和最多 32 个目标。查看[服务端策略与挂载说明](https://github.com/yi-nology/kubuddy-service/blob/v0.5.5/docs/deployment-observer.md)。
+服务端需支持 `rollout.schema=1`。服务端只接受授权数组。每个授权包含一个集群、一个命名空间和最多 32 个目标。查看[服务端策略与挂载说明](https://github.com/tuxbuddy/kubuddy-service/blob/v0.6.0/docs/deployment-observer.md)。
 
 离线工具只读取本机文件，输出至新的私有目录，不连接 Kubernetes。安装后确保 Go 的可执行文件目录位于 `PATH`。
 
 ```bash
-go install github.com/yi-nology/kubuddy-sdk/go/cmd/kubuddy-observer@v0.9.0
+go install github.com/tuxbuddy/kubuddy-sdk/go/cmd/kubuddy-observer@v0.10.0
 ```
 
 用实际集群信息填写 `scope-a.json`，其中 `targets` 的键为 Deployment 名，值为容器名。
@@ -85,11 +85,11 @@ go install github.com/yi-nology/kubuddy-sdk/go/cmd/kubuddy-observer@v0.9.0
   "apiServer": "https://cluster.example:6443",
   "namespace": "web",
   "targets": {"api": "app", "gateway": "nginx"},
-  "resources": ["replicasets", "pods", "events", "services"]
+  "resources": ["deployments", "replicasets", "pods", "events", "services"]
 }
 ```
 
-`resources` 可省略，缺省只允许 Deployment 核对。需要资源树、历史修订、事件或服务入口时，登记 `replicasets`、`pods`、`events`、`services`（服务端 v0.5.3 起）；服务端只放行目标 Deployment 归属树内的对象，并按单页脱敏视图返回。Service 的选择器必须命中目标 Pod 且不能命中同命名空间的非目标 Pod，避免共享 Service 越界。未登记的资源和旧策略保持一致，一律 40301。
+`resources` 必须包含 `deployments`。只核对部署时将数组设为 `["deployments"]`。读取资源树时再授予 `replicasets`、`pods`、`services`，按需授予 `events`。
 
 ```bash
 # 仅在全新环境中初始化。已有单条策略也用下一条命令追加。
@@ -162,7 +162,7 @@ renderDiagnostics(report)
 
 ### 读取观察凭据的资源树
 
-服务端 `v0.5.3` 起，运维策略可在 `scope.resources` 登记 `replicasets`、`pods`、`events`、`services`。仍使用同一个 `DeploymentObserver` 调用类型化方法，SDK 会把结果解码并核对 `clusterId`、`clusterName`、UID、本地目标归属和分页窗口。
+运维策略可在 `scope.resources` 登记 `replicasets`、`pods`、`events`、`services`。仍使用同一个 `DeploymentObserver` 调用类型化方法，SDK 会把结果解码并核对 `clusterId`、`clusterName`、UID、本地目标归属和分页窗口。
 
 ```go
 sets, err := observer.ListReplicaSets(ctx, rpc.ObserverResourceQuery{PageSize: 100})
@@ -185,7 +185,7 @@ services, err := observer.ListServices(ctx, rpc.ObserverResourceQuery{})
 
 ### 聚合资源树与诊断
 
-服务端 `v0.5.5` 可用上面的四个单项接口。仅在全部服务端副本支持 `apps/workloadtrees`、目标在授权范围内且同时授予 `replicasets`、`pods`、`services` 后，显式切换到聚合模式。沿用 `ListK8sObjects` 的只读 RPC，调用 `observer.GetWorkloadTree(ctx, "api")` 可同时拿到 `Deployment`、`Cached`、`Health`、`ReplicaSets`、`Pods`、`Services`。只需摘要时使用 `GetWorkloadHealth`。已取得树时直接读取 `tree.Health` 和 `tree.ReplicaSets`，后者只能显示保留的副本集，不能作为发布记录。
+服务端 v0.6.0 支持按名称读取 `GetWorkloadTree`、`GetWorkloadHealth` 和 `GetWorkloadEvents`。资源视图与发布历史共用一次树查询，事件仅在展开时请求。响应缺失对象 UID 或根 UID 发生变化时，丢弃该次结果并重读工作负载树。授权失败时直接返回错误。
 
 采样跨 Kubernetes 资源类型，无法保证同一时刻的全局快照。缓存和实时根 UID 不符、父子归属错误或页不完整时丢弃整棵树。`Health.State` 为 `rpc.Stale` 时展示同步和采样时间，避免将过期数据呈现为健康。事件需要单独的 `events` 授权。所有服务端副本支持 `apps/workloadevents` 后，展开时调用 `observer.GetWorkloadEvents(ctx, "api")`。空列表也包含 `DeploymentUID`，请核验其与树根一致，并检查本次同步与采样时间。使用旧版 `ListEvents` 时可能缺少 UID，应避免把无法核实的事件挂在重建后的同名对象上。
 
@@ -202,7 +202,7 @@ services, err := observer.ListServices(ctx, rpc.ObserverResourceQuery{})
 | `ErrPlanUnconfirmed` | 仅按原计划 ID 对账，核对目标当前状态，禁用自动重发 |
 | `ErrPlanCall`、`ErrPlanResponse` | 排查传输或回执，核对已提交的计划后再处理 |
 
-服务端 `v0.5.5` 在 PostgreSQL 保存计划步骤时存在整数列写入问题，MySQL 连续追加相同风险的步骤可能回滚。相应场景需先升级到包含服务端修复的版本。服务端关闭自动续跑时由人工审批流程提供令牌，调用 `ApplyAfterApproval(ctx, token)`。禁止把审批令牌、原始参数、预检内容或回执写到用户日志。
+在 MySQL 和 PostgreSQL 上均应按计划 ID 核实步骤、风险和最终执行状态。服务端关闭自动续跑时由人工审批流程提供令牌，调用 `ApplyAfterApproval(ctx, token)`。禁止把审批令牌、原始参数、预检内容或回执写到用户日志。
 
 ## 5. 处理故障和升级
 
@@ -216,4 +216,4 @@ services, err := observer.ListServices(ctx, rpc.ObserverResourceQuery{})
 
 `Reader` 和 `DeploymentObserver` 可以直接用 `errors.Is` 分类。原始 Kitex 客户端可先用 `rpc.Classify(err)`，用 `rpc.Code(err)` 提取业务码。`errors.As` 可继续获取底层错误。向前端返回固定文案，避免透出底层错误、载荷或文件。
 
-从 `go/v0.3.0` 迁移时可先保留已有 API，再替换凭据缓存与核对逻辑。Go 模块依赖下限保持不变。新版加强了组合凭据、对象标识与分页校验。REST 与 MCP 不再跟随跨源跳转或重放写请求。MCP 遇到会话失效时仅自动重试 `ping` 和 `tools/list`，`tools/call` 返回 `mcp.ErrSessionNotFound`，由业务方确认操作状态后再决定是否重试。
+使用 `github.com/tuxbuddy/kubuddy-sdk/go@v0.10.0`，并重新签发服务端授权。REST 与 MCP 不再跟随跨源跳转或重放写请求。MCP 遇到会话失效时仅自动重试 `ping` 和 `tools/list`，`tools/call` 返回 `mcp.ErrSessionNotFound`，由业务方确认操作状态后再决定是否重试。
