@@ -45,6 +45,8 @@ type ReplicaSetObservation struct {
 // PodObservation is a redacted Pod owned through a target Deployment's
 // ReplicaSet. Image contains only the configured target container image.
 type PodObservation struct {
+	ReplicaSetUID  string     `json:"replicaSetUID,omitempty"`
+	DeploymentUID  string     `json:"deploymentUID,omitempty"`
 	Kind           string     `json:"kind"`
 	ClusterID      string     `json:"clusterId"`
 	ClusterName    string     `json:"clusterName"`
@@ -64,6 +66,8 @@ type PodObservation struct {
 // EventObservation is a redacted Event whose involvedObject belongs to the
 // target Deployment tree. Message is truncated by the server to 4 KiB.
 type EventObservation struct {
+	InvolvedUID    string     `json:"involvedUID,omitempty"`
+	DeploymentUID  string     `json:"deploymentUID,omitempty"`
 	Kind           string     `json:"kind"`
 	ClusterID      string     `json:"clusterId"`
 	ClusterName    string     `json:"clusterName"`
@@ -228,21 +232,37 @@ func fetchObserverResource[T any](ctx context.Context, o *DeploymentObserver, re
 }
 
 // ListReplicaSets reads one page of ReplicaSets owned by the configured target Deployments.
-func (o *DeploymentObserver) ListReplicaSets(ctx context.Context, q ObserverResourceQuery) (*kubuddy.Page[ReplicaSetObservation], error) {
+func (o *DeploymentObserver) ListReplicaSets(ctx context.Context, q ObserverResourceQuery) (out *kubuddy.Page[ReplicaSetObservation], err error) {
+	if o != nil {
+		start := time.Now()
+		defer func() { o.onRead.finish("ListReplicaSets", start, false, err) }()
+	}
 	return fetchObserverResource(ctx, o, "replicasets", "apps", q, decodeObserverReplicaSet)
 }
 
 // ListPods reads one page of Pods owned through target ReplicaSets.
-func (o *DeploymentObserver) ListPods(ctx context.Context, q ObserverResourceQuery) (*kubuddy.Page[PodObservation], error) {
+func (o *DeploymentObserver) ListPods(ctx context.Context, q ObserverResourceQuery) (out *kubuddy.Page[PodObservation], err error) {
+	if o != nil {
+		start := time.Now()
+		defer func() { o.onRead.finish("ListPods", start, false, err) }()
+	}
 	return fetchObserverResource(ctx, o, "pods", "", q, decodeObserverPod)
 }
 
 // ListEvents reads one page of Events whose involvedObject is a target Deployment, ReplicaSet or Pod.
-func (o *DeploymentObserver) ListEvents(ctx context.Context, q ObserverResourceQuery) (*kubuddy.Page[EventObservation], error) {
+func (o *DeploymentObserver) ListEvents(ctx context.Context, q ObserverResourceQuery) (out *kubuddy.Page[EventObservation], err error) {
+	if o != nil {
+		start := time.Now()
+		defer func() { o.onRead.finish("ListEvents", start, false, err) }()
+	}
 	return fetchObserverResource(ctx, o, "events", "", q, decodeObserverEvent)
 }
 
 // ListServices reads one page of Services attributed to the configured target Deployments by Pod selector.
-func (o *DeploymentObserver) ListServices(ctx context.Context, q ObserverResourceQuery) (*kubuddy.Page[ServiceObservation], error) {
+func (o *DeploymentObserver) ListServices(ctx context.Context, q ObserverResourceQuery) (out *kubuddy.Page[ServiceObservation], err error) {
+	if o != nil {
+		start := time.Now()
+		defer func() { o.onRead.finish("ListServices", start, false, err) }()
+	}
 	return fetchObserverResource(ctx, o, "services", "", q, decodeObserverService)
 }

@@ -3,16 +3,16 @@
 模块路径：`github.com/yi-nology/kubuddy-sdk/go`（tag 前缀 `go/vX.Y.Z`）。
 本包是 [kubuddy-sdk](../README.md) 多语言仓的 Go 实现；共享契约在 [`../spec/`](../spec/README.md)。
 
-**服务间接入**请先看 [Go 服务接入 KuBuddy](SERVICE_INTEGRATION.md)，包含按服务分配和轮换观察凭据、直接使用 NNS、类型化读取、状态判定和 [v0.5.0 迁移说明](CHANGELOG.md)。
+**服务间接入**请先看 [Go 服务接入 KuBuddy](SERVICE_INTEGRATION.md)，包含按服务分配和轮换观察凭据、直接使用 NNS、类型化读取、状态判定和 [版本与迁移说明](CHANGELOG.md)。
 
 ## 安装
 
 ```bash
-go get github.com/yi-nology/kubuddy-sdk/go@v0.8.0
+go get github.com/yi-nology/kubuddy-sdk/go@v0.9.0
 ```
 
 要求 Go ≥ `go.mod` 的 go 指令（当前 1.26.0）。根包 `kubuddy` 与 `mcp` 包只依赖标准库与
-零三方依赖的 `github.com/oekit/pkg`；只有 `rpc` 包引入 Kitex / oekit NNS 依赖。当前保留 `oekit/pkg v0.85.0`、`oekit/kitex v0.12.0` 和 `oekit/nns v0.14.2` 的依赖下限。
+零三方依赖的 `github.com/oekit/pkg`；只有 `rpc` 包引入 Kitex / oekit NNS 依赖。具体依赖版本见 [go.mod](go.mod)。
 
 ## 三个对接面 + 运维面
 
@@ -67,7 +67,7 @@ objects, err := cli.ListCachedObjects(ctx, kubuddy.ClusterCacheQuery{
 | `WithAccessKey(ak, sk)` | 机器凭据 `<AK>.<SK>`；与 `WithToken` 互斥 |
 | `WithToken(jwt)` | 人类会话 JWT |
 | `WithHTTPClient` / `WithTimeout` | 自定义 `*http.Client` / 单请求超时（默认 30s） |
-| `WithUserAgent` | 默认 `kubuddy-sdk-go/0.5.0` |
+| `WithUserAgent` | 可覆盖默认的 `kubuddy-sdk-go/<版本>`。已发布的 `go/v0.5.1` 仍上报 `0.5.0`，依赖版本以 Go 模块信息为准 |
 | `WithHeader(k, v)` / `WithHeaderInjector(fn)` | 静态附加头（同名按 Add 追加；`Content-Type` 例外，按覆盖语义最后设置生效）/ 每请求动态头（traceparent、动态凭据；本 SDK 不引入 OTel 依赖） |
 | `WithRetry(max, base)` / `WithRetryJitter(0~1)` | 只读请求重试次数与退避（默认 2 次 / 200ms / 20% 单边向上抖动 / 上限 5s） |
 | `WithMaxResponseBytes(n)` | 响应体上限（默认 64 MiB；超限返回 `ErrResponseTooLarge`） |
@@ -204,6 +204,38 @@ err = mcpCli.CallToolJSON(ctx, "list_clusters", map[string]any{}, &out)
 - 未复用 `oekit/pkg/sse.FrameReader`：其单行上限 1 MiB，而 MCP 响应把整帧 JSON 写成单个 `data:` 行
   （大对象/日志类工具可超 1 MiB）；SDK 按整体响应体上限读取并核对 JSON-RPC 请求 ID，避免截断或串用其他请求的结果。
 
+### 将变更交给审批人
+
+[可编译的示例](examples/integration/plan.go)展示了如何创建计划、逐步预检和提交。业务服务要先校验目标、工具参数与权限。每次成功创建都保存 `plan.ID()`，由计划所有者在独立的人工审批流程中核准。执行程序调用 `WaitForApproval` 后还要复查工作负载 UID、资源版本和预期镜像。将这些前置条件写入 Kubernetes JSON Patch，防止检查后目标发生变化。
+
+`ApplyAfterApproval` 每个计划句柄只发送一次。服务端关闭自动续跑时需要显式传入审批令牌。令牌不能写入日志。失去回执或收到不一致结果时，使用 `errors.Is(err, mcp.ErrPlanUnconfirmed)` 判断，按原 ID 调用 `GetPlanStatus` 核查执行结果。任务重启时不能依赖内存句柄去重。详见[服务接入指南](SERVICE_INTEGRATION.md)。
+
+### 给可见工具显示风险和审批提示
+
+服务端 `v0.5.5` 的 `tools/list` 返回当前账号可见的名称、说明和参数结构。需要展示风险等级、审批和预演能力时，在服务启动时加载[部署版本对应的工具清单](https://github.com/yi-nology/kubuddy-service/blob/v0.5.5/docs/mcp-tools.json)，并复用解析结果。以下方法从 `go/v0.9.0` 开始提供。
+
+```go
+manifest, err := mcp.ParseToolManifest(manifestJSON)
+if err != nil {
+    return err
+}
+tools, err := mcpCli.ListTools(ctx)
+if err != nil {
+    return err
+}
+for _, tool := range tools {
+    hints, known := manifest.Lookup(tool)
+    if !known {
+        fmt.Printf("%s  风险未知\n", tool.Name)
+        continue
+    }
+    fmt.Printf("%s  %s  只读=%t  需审批=%t\n",
+        tool.Name, hints.DangerLevel, hints.ReadOnlyHint, hints.RequiresApproval)
+}
+```
+
+只遍历 `ListTools` 的结果。清单匹配会检查工具名、输入结构和服务端提供的只读标记。未知工具或不匹配的声明请显示“未知”，避免把零值当作免审批。提示仅用于展示，实际权限和审批以服务端为准。
+
 ## RPC 客户端（`rpc` 包）
 
 生产服务优先用 `NewReader`。它直接返回根包的类型，业务错误可用 `errors.Is` 分类。
@@ -227,6 +259,8 @@ for _, item := range page.List {
 已有 Kitex 客户端可传给 `rpc.WrapReader`，或继续调用原始 Thrift 方法读取 `PayloadJson`。`NewServiceClient` 强制使用传入的 NNS 实例，`NewClient` 仍支持本地直连。处理原始错误时可使用 `rpc.Code`、`rpc.Classify` 和 `errors.As`。查询条件和所有方法见[接入指南](SERVICE_INTEGRATION.md)。
 
 使用受范围限制的观察凭据读取资源树时，使用 `rpc.DeploymentObserver` 的类型化方法：`ListReplicaSets`、`ListPods`、`ListEvents`、`ListServices`。它们按页返回脱敏视图并核对集群身份、UID、目标归属与分页，不经过 `Reader.ListK8sObjects` 的 `ClusterCacheItem` 校验。
+
+`Reader` 提供按集群 UID 查询的 `ListNamespaces`、`ListNodes`、`ListDeploymentSummaries` 与 `GetDeployment`。服务端新增 `workloadtrees` 能力后可显式启用 `GetWorkloadTree` 和 `GetWorkloadHealth`。事件扩展 `workloadevents` 对应 `GetWorkloadEvents`，空列表也会返回 Deployment UID。已发布的服务端 `v0.5.5` 使用上述四个单项资源读取方法。见[接入指南](SERVICE_INTEGRATION.md)的权限表与示例。
 
 ## 任意路由
 

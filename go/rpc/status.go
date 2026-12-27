@@ -1,9 +1,11 @@
 package rpc
 
 import (
+	"context"
 	"errors"
 	"fmt"
 
+	"github.com/cloudwego/kitex/pkg/kerrors"
 	pkgerrors "github.com/oekit/pkg/errors"
 
 	kubuddy "github.com/yi-nology/kubuddy-sdk/go"
@@ -28,8 +30,12 @@ func Code(err error) int {
 
 // Classify maps RPC business errors to the same errors.Is categories as REST.
 // The original error remains available via errors.As. Non-business errors,
-// including context cancellation, pass through unchanged.
+// including context cancellation, pass through unchanged except that Kitex
+// RPC timeouts also match context.DeadlineExceeded.
 func Classify(err error) error {
+	if errors.Is(err, kerrors.ErrRPCTimeout) && !errors.Is(err, context.DeadlineExceeded) {
+		return &statusError{category: context.DeadlineExceeded, cause: err}
+	}
 	var category error
 	switch Code(err) {
 	case CodeInvalidArgument:
@@ -56,6 +62,9 @@ type statusError struct {
 }
 
 func (e *statusError) Error() string {
+	if errors.Is(e.category, context.DeadlineExceeded) {
+		return "rpc: request deadline exceeded"
+	}
 	return fmt.Sprintf("rpc: %v (code %d)", e.category, Code(e.cause))
 }
 func (e *statusError) Unwrap() error        { return e.cause }

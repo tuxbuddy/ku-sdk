@@ -30,12 +30,13 @@ type deploymentJSON struct {
 	Kind       string `json:"kind"`
 	APIVersion string `json:"apiVersion"`
 	Metadata   struct {
-		Name              string  `json:"name"`
-		Namespace         string  `json:"namespace"`
-		UID               string  `json:"uid"`
-		ResourceVersion   string  `json:"resourceVersion"`
-		Generation        int64   `json:"generation"`
-		DeletionTimestamp *string `json:"deletionTimestamp"`
+		Name              string     `json:"name"`
+		Namespace         string     `json:"namespace"`
+		UID               string     `json:"uid"`
+		ResourceVersion   string     `json:"resourceVersion"`
+		CreationTimestamp *time.Time `json:"creationTimestamp"`
+		Generation        int64      `json:"generation"`
+		DeletionTimestamp *string    `json:"deletionTimestamp"`
 	} `json:"metadata"`
 	Spec struct {
 		Replicas *int32 `json:"replicas"`
@@ -283,7 +284,11 @@ type LiveReader func(context.Context, DeploymentScope) ([]DeploymentState, error
 // Check reads KuBuddy before calling live. Any intervening rollout will
 // change the generation or resource version. The live callback receives
 // neither the observer token nor any incoming RPC metadata added by the SDK.
-func (o *DeploymentObserver) Check(ctx context.Context, live LiveReader, policy AssessmentPolicy) (*DeploymentReport, error) {
+func (o *DeploymentObserver) Check(ctx context.Context, live LiveReader, policy AssessmentPolicy) (out *DeploymentReport, err error) {
+	if o != nil {
+		start := time.Now()
+		defer func() { o.onRead.finish("Check", start, false, err) }()
+	}
 	if live == nil || !policy.defaults() {
 		return nil, kubuddy.ErrBadRequest
 	}

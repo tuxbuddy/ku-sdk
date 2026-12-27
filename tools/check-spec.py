@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import re
 import sys
@@ -393,7 +394,48 @@ def check_fixtures() -> None:
         fail("cluster_not_found_envelope.json must be a 404 KuboardResponse envelope")
 
 
+def check_mcp_effects(tools: list[dict]) -> None:
+    # Approval is independent of planOnly. Executing a plan is itself a write.
+    plan_writes = {
+        "create_plan": ("LOW", False),
+        "append_step_to_plan": ("MEDIUM", False),
+        "finalize_plan": ("LOW", False),
+        "apply_plan": ("HIGH", True),
+        "apply_plan_after_approval": ("HIGH", True),
+    }
+    missing = plan_writes.keys() - {tool["name"] for tool in tools}
+    if missing:
+        fail(f"missing MCP plan tools: {sorted(missing)}")
+
+    for tool in tools:
+        name = tool["name"]
+        meta = tool.get("kubuddy")
+        annotations = tool.get("annotations")
+        if not isinstance(meta, dict) or not isinstance(annotations, dict):
+            fail(f"{name}: missing MCP tool metadata")
+        kind, approval = meta.get("kind"), meta.get("requiresApproval")
+        if kind not in ("read", "write") or not isinstance(approval, bool):
+            fail(f"{name}: invalid kind or requiresApproval")
+        if annotations.get("readOnlyHint") is not (kind == "read"):
+            fail(f"{name}: readOnlyHint disagrees with kind")
+        if name in plan_writes:
+            danger, required = plan_writes[name]
+            if kind != "write" or approval is not required or meta.get("dangerLevel") != danger:
+                fail(f"{name}: expected write, dangerLevel={danger}, requiresApproval={required}")
+
+
+def check_go_release(ref: str) -> None:
+    prefix = "refs/tags/go/v"
+    if not ref.startswith(prefix):
+        return
+    version = ref[len(prefix):]
+    source = (REPO_ROOT / "go/internal/sdkhttp/client.go").read_text(encoding="utf-8")
+    if not version or not re.search(r'^const Version = "' + re.escape(version) + r'"$', source, re.M):
+        fail(f"{ref}: update sdkhttp.Version to match the Go release tag")
+
+
 def main() -> int:
+    check_go_release(os.environ.get("GITHUB_REF", ""))
     routes_doc = load_json(SPEC / "rest" / "routes.json")
     routes = routes_doc.get("routes", [])
     if routes_doc.get("routeCount") != len(routes):
@@ -424,6 +466,7 @@ def main() -> int:
     projected = routes_doc.get("mcpTools", [])
     if len(names) != len(tools) or len(projected) != len(tools) or names != {t["name"] for t in projected}:
         fail("MCP tool names disagree across catalogs")
+    check_mcp_effects(tools)
 
     check_fixtures()
 

@@ -127,6 +127,7 @@
 - `initialize` 响应为 `application/json` 且响应头带 `Mcp-Session-Id`；随后发送无 `id` 的
   `notifications/initialized`（202）。其余请求响应为单帧 SSE：`id:<session>\nevent:message\ndata:<json>\n\n`。
 - `tools/list` 是逐用户裁剪后的可见子集（白名单 → RBAC → capability → 审批门）；全量清单见 `mcp/tools.json`。
+- 服务端 `v0.5.5` 的 `tools/list` 不返回清单里的 `annotations` 和 `kubuddy` 扩展。按线上返回的名称和输入结构匹配对应版本的清单，仅给可见工具显示提示。未匹配到的工具保留未知状态，显示提示不参与授权。
 - `tools/call` 结果：`{"content":[{"type":"text","text":"..."}],"isError":false}`。
   **工具级失败**有两种线上形态（都不是协议错误）：
   1. `isError=true`（如变更计划工具错误）；
@@ -145,9 +146,12 @@
 - 视图对象带 `payloadJson`（REST 原文），可按字段消费或解全量。
 - 类型化业务错误码：40101 未认证、40301 越权、40401 不存在、40001 参数非法、50001 内部错误。
 
+服务端 `v0.5.1` 起，通用机器凭据会检查所属账号状态。`ListClusters` 和通用 `ListK8sObjects` 要求 `kuboard` 作用域的 `cluster.kuboard.cn/cluster` 资源具备 `list` 权限，`GetCluster` 要求 `get` 权限。变更计划仍按所属用户隔离。详见[机器账号权限表](../go/SERVICE_INTEGRATION.md)。
+
 ### 9.1 限定范围的部署核对
 
-- 观察身份使用独立的 `obs-` 令牌。服务端策略决定集群、命名空间和目标，客户端在请求和响应两端复核。文件格式和轮换顺序见[服务端说明](https://github.com/yi-nology/kubuddy-service/blob/v0.5.0/docs/deployment-observer.md)。
+- 聚合树是可选的观察端扩展。使用 `ListK8sObjects`，`apiGroup=apps`、`resource=workloadtrees`（树）或 `resource=workloadevents`（事件）、`name` 精确匹配、页码和页大小均为 1。服务端 `v0.5.5` 尚未提供此扩展。禁止在拒绝访问或响应不完整时切换到权限更大的凭据。
+- 观察身份使用独立的 `obs-` 令牌。服务端策略决定集群、命名空间和目标，客户端在请求和响应两端复核。文件格式和轮换顺序见[服务端说明](https://github.com/yi-nology/kubuddy-service/blob/v0.5.5/docs/deployment-observer.md)。
 - `ListK8sObjects` 只传 `clusterId`、`apiGroup=apps`、`resource=deployments`、`pageNum=1`、`pageSize=32`。不得通过更宽泛的查询或其他凭据重试。响应形态见[测试向量](fixtures/deployment-observation.json)。
 - 验证页头、总数、身份、UID、对象唯一性、`rollout.schema=1` 及同批次时间。缺失目标记录为 `unknown`，非法页或越界数据导致整批失败。
 - 独立读取发生在采样之后。同步年龄默认最多 90 秒，采样年龄最多 15 秒，时钟偏差最多 3 秒。状态和原因见[对接指南](../go/SERVICE_INTEGRATION.md)。不得仅凭采样结果批准写操作。
