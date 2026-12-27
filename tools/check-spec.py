@@ -291,9 +291,9 @@ def parse_operations(lines: list[str]) -> dict[tuple[str, str], dict]:
 
 
 def check_openapi() -> None:
-    openapi = SPEC / "openapi" / "kubuddy-sdk.openapi.yaml"
+    openapi = SPEC / "openapi" / "ku-sdk.openapi.yaml"
     if not openapi.is_file():
-        fail("missing spec/openapi/kubuddy-sdk.openapi.yaml")
+        fail("missing spec/openapi/ku-sdk.openapi.yaml")
     text = openapi.read_text(encoding="utf-8")
     if "openapi: 3.0" not in text or "/api/cluster.kubuddy.cn/v4/cluster" not in text:
         fail("openapi file looks incomplete")

@@ -133,7 +133,7 @@ func TestListClusters(t *testing.T) {
 	if !strings.Contains(got.Get("Accept"), "application/json") {
 		t.Errorf("Accept = %q", got.Get("Accept"))
 	}
-	if !strings.Contains(got.Get("User-Agent"), "kubuddy-sdk-go/") {
+	if !strings.Contains(got.Get("User-Agent"), "ku-sdk-go/") {
 		t.Errorf("User-Agent = %q", got.Get("User-Agent"))
 	}
 }

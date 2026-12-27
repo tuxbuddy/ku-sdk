@@ -31,7 +31,7 @@ func TestDefaultClientVersionMatchesUserAgent(t *testing.T) {
 			return
 		}
 		version := req.Params.ClientInfo.Version
-		if req.Method != "initialize" || version == "" || r.UserAgent() != DefaultUserAgent || r.UserAgent() != "kubuddy-sdk-go/"+version {
+		if req.Method != "initialize" || version == "" || r.UserAgent() != DefaultUserAgent || r.UserAgent() != "ku-sdk-go/"+version {
 			t.Errorf("method=%q, client version=%q, user agent=%q", req.Method, version, r.UserAgent())
 		}
 		w.Header().Set(SessionIDHeader, "version-test")

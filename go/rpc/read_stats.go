@@ -5,7 +5,7 @@ import (
 	"errors"
 	"time"
 
-	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
+	kubuddy "github.com/tuxbuddy/ku-sdk/go"
 )
 
 // ReadStats uses low-cardinality labels. No target, key, trace, or upstream
