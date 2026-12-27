@@ -79,8 +79,8 @@ jobs:
       - name: Check out the matching service contracts
         uses: actions/checkout@v7
         with:
-          repository: tuxbuddy/kubuddy-service
-          ref: 7d433dcaae4d9e38ef5b6fb74024f7cfa4870b96 # v0.6.0
+          repository: tuxbuddy/ku-service
+          ref: bff2fa10f3f9571ea06f5075d4b9657e3b13113e # v0.6.1
           path: .upstream
           persist-credentials: false
           sparse-checkout: |

@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"time"
 
-	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
-	"github.com/tuxbuddy/kubuddy-sdk/go/internal/observerconfig"
+	kubuddy "github.com/tuxbuddy/ku-sdk/go"
+	"github.com/tuxbuddy/ku-sdk/go/internal/observerconfig"
 )
 
 // DeploymentQuery selects cached Deployments of one cluster. Name is a

@@ -1,6 +1,6 @@
 {
-  "source": "kubuddy-service/router/routes.golden.txt",
-  "metadataSource": "kubuddy-service/analysis/api-map.json",
+  "source": "ku-service/router/routes.golden.txt",
+  "metadataSource": "ku-service/analysis/api-map.json",
   "generatedBy": "tools/sync-spec.py",
   "routeCount": 184,
   "mcpToolCount": 41,

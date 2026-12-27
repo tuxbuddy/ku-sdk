@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Sync language-neutral contracts from a kubuddy-service checkout.
+"""Sync language-neutral contracts from a ku-service checkout.
 
 Usage:
-    python3 tools/sync-spec.py [--service /path/to/kubuddy-service] [--check]
+    python3 tools/sync-spec.py [--service /path/to/ku-service] [--check]
 
 Synced artifacts:
     spec/rpc/kubuddy.thrift          <- idl/rpc/kubuddy.thrift
@@ -22,8 +22,8 @@ import re
 import sys
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parent.parent
-OLD_RPC_IMPORT = "github.com/tuxbuddy/kubuddy-service/kitex_gen/kubuddyrpc"
-NEW_RPC_IMPORT = "github.com/tuxbuddy/kubuddy-sdk/go/rpc/internal/kubuddyrpc"
+OLD_RPC_IMPORT = "github.com/tuxbuddy/ku-service/kitex_gen/kubuddyrpc"
+NEW_RPC_IMPORT = "github.com/tuxbuddy/ku-sdk/go/rpc/internal/kubuddyrpc"
 
 # analysis/api-map.json 的 ann（Spring 参数绑定注解）到 routes.json 的 in 映射。
 ANN_TO_IN = {
@@ -49,7 +49,7 @@ PATH_PLACEHOLDER_ALIASES = {"ns": "namespace"}
 
 
 def default_service_dir() -> pathlib.Path:
-    return REPO_ROOT.parent / "kubuddy-service"
+    return REPO_ROOT.parent / "ku-service"
 
 
 def route_key(method: str, path: str) -> str:
@@ -146,8 +146,8 @@ def project_routes(api_map: dict, registered: set[str]) -> dict:
         for t in api_map.get("mcp_tools", [])
     ]
     return {
-        "source": "kubuddy-service/router/routes.golden.txt",
-        "metadataSource": "kubuddy-service/analysis/api-map.json",
+        "source": "ku-service/router/routes.golden.txt",
+        "metadataSource": "ku-service/analysis/api-map.json",
         "generatedBy": "tools/sync-spec.py",
         "routeCount": len(routes),
         "mcpToolCount": len(mcp_tools),

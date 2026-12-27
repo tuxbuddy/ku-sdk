@@ -12,7 +12,7 @@ import (
 	"slices"
 	"time"
 
-	cfg "github.com/tuxbuddy/kubuddy-sdk/go/internal/observerconfig"
+	cfg "github.com/tuxbuddy/ku-sdk/go/internal/observerconfig"
 )
 
 const usage = `Usage:

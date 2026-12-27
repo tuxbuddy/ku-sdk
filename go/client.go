@@ -16,7 +16,7 @@ import (
 	"github.com/oekit/pkg/mathx"
 	"github.com/oekit/pkg/timex"
 
-	"github.com/tuxbuddy/kubuddy-sdk/go/internal/sdkhttp"
+	"github.com/tuxbuddy/ku-sdk/go/internal/sdkhttp"
 )
 
 const (
@@ -226,7 +226,7 @@ func WithMaxResponseBytes(n int64) Option {
 	}
 }
 
-// Client 是 kubuddy-service 的 HTTP 客户端（REST 主端口 + 19095 运维查询端口）。
+// Client 是 ku-service 的 HTTP 客户端（REST 主端口 + 19095 运维查询端口）。
 // 构造后并发安全。
 type Client struct {
 	baseURL          *url.URL

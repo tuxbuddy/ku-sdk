@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
+	kubuddy "github.com/tuxbuddy/ku-sdk/go"
 )
 
 const (

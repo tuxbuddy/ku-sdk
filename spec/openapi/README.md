@@ -1,6 +1,6 @@
 # OpenAPI（SDK 已类型化覆盖面）
 
-`kubuddy-sdk.openapi.yaml` 描述 Go SDK 当前**已类型化**的 REST 与 19095 运维面端点，
+`ku-sdk.openapi.yaml` 描述 Go SDK 当前**已类型化**的 REST 与 19095 运维面端点，
 供未来 Python / Java / Rust SDK 做模型生成或字段对账使用。
 
 - 完整 184 条 REST 路由目录（方法 / 路径 / 注册路径 / 参数位置与线名 / 返回类型）在 `../rest/routes.json`；

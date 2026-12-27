@@ -7,8 +7,8 @@ import (
 	"strings"
 )
 
-const Version = "0.10.0"
-const UserAgent = "kubuddy-sdk-go/" + Version
+const Version = "0.10.1"
+const UserAgent = "ku-sdk-go/" + Version
 
 // SameOrigin prevents replaying login bodies, session identifiers and
 // application headers on a redirect to another origin. Never change the

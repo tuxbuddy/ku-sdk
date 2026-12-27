@@ -5,7 +5,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/tuxbuddy/kubuddy-sdk/go/mcp"
+	"github.com/tuxbuddy/ku-sdk/go/mcp"
 )
 
 func ExampleNewClient() {

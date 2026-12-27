@@ -11,7 +11,7 @@ import (
 	"slices"
 	"strings"
 
-	cfg "github.com/tuxbuddy/kubuddy-sdk/go/internal/observerconfig"
+	cfg "github.com/tuxbuddy/ku-sdk/go/internal/observerconfig"
 )
 
 const (

@@ -10,7 +10,7 @@ import (
 
 	"github.com/cloudwego/kitex/pkg/kerrors"
 
-	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
+	kubuddy "github.com/tuxbuddy/ku-sdk/go"
 )
 
 func inventoryPage(q *ListK8sObjectsReq, items ...*K8sCacheItem) *ListK8sObjectsResp {
