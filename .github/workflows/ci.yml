@@ -57,6 +57,10 @@ jobs:
       - name: Check module metadata
         run: go mod tidy -diff
 
+      # This standalone consumer is a separate module, outside the main test suite.
+      - name: Build the published SDK consumer
+        run: bash examples/release-pair/build.sh "$RUNNER_TEMP/ku-sdk-consumer"
+
       - name: Vet
         run: go vet ./...
 

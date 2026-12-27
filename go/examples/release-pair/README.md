@@ -1,16 +1,8 @@
-# Go 消费者配对验收
+# 用正式版 Go SDK 验证读取和观察权限
 
-[跟踪 #21](https://github.com/tuxbuddy/ku-sdk/issues/21) · [服务端空库和回切](https://github.com/tuxbuddy/ku-service/issues/149) · 2026-12-27 UTC
+[验收范围](https://github.com/tuxbuddy/ku-sdk/issues/21) · [服务端空库演练](https://github.com/tuxbuddy/ku-service/issues/149) · [Go 接入说明](../../SERVICE_INTEGRATION.md)
 
-这里运行三个独立的消费方。各自使用独立模块，关闭工作区，按各自的 go.sum 校验。历史依赖保留原始路径，仓库更名后仍按标签对应的模块声明下载。新项目使用 [Go 接入说明](../../SERVICE_INTEGRATION.md)。
-
-| 二进制 | 模块标签及提交 | 已测服务端 | 实际结果 |
-| --- | --- | --- | --- |
-| legacy | `github.com/yi-nology/kubuddy-sdk/go@v0.9.0` · `4a536a1` | 0.5.5 | ListDeployments 命中指定容器。ReplicaSet 与 Pod 的 UID 分别命中。Pod 没有父 UID，最后一段归属未知。 |
-| current | `github.com/tuxbuddy/kubuddy-sdk/go@v0.10.0` · `ce808d2` | 0.6.0 | ListDeploymentSummaries 返回两个容器，观察接口返回的树和事件根 UID 与独立记录一致。 |
-| renamed | `github.com/tuxbuddy/ku-sdk/go@v0.10.1` · `ac6755b` | 0.6.0、0.6.1 | 两次独立登记，摘要与受限观察均命中同一组 UID。 |
-
-三个模块都按发布标签实际下载、校验并链接。源码直连未测，本地 replace 未使用。build.sh 在临时目录中仅替换第三个样例的包路径、模块标识、锁定版本及对应校验和。构建失败时保留错误，不自动转用本机仓库。验收使用 Go 1.27.5，Linux arm64 服务端、PostgreSQL 16.16 与一次性 Kubernetes 1.31 集群。这里只验证一个集群和两代独立登记，双集群同名对象、容器级归属、重建和迟到数据仍由 B08 覆盖。
+`current` 使用 `github.com/tuxbuddy/ku-sdk/go@v0.10.1`，配套 [ku-service v0.6.1](https://github.com/tuxbuddy/ku-service/releases/tag/v0.6.1)。构建脚本关闭工作区，校验模块和依赖，检查二进制实际链接的 SDK 版本。无需安装其他版本。
 
 ## 复跑
 
@@ -31,11 +23,14 @@ PAIR_READER_FILE="$LAB_READER_PATH" "$consumer" reader
 PAIR_OBSERVER_FILE="$LAB_OBSERVER_PATH" "$consumer" observer
 ```
 
-切换另一组时同步更换地址、集群标识、二进制和两个凭据文件。摘要只验工作负载和容器清单，Pod UID 必须取自批准的明细。旧服务端缺少 Pod 父 UID 时只报告已核实的两个独立 UID，不用对象名拼出归属。
+更换实例时同时更新地址、集群标识和两份凭据。摘要只验工作负载和容器清单，Pod UID 取自获准读取的明细。
 
-## 切换、拒绝与回退
+## 切换和撤销
 
-- 在新实例独立登记，重签两类凭据。保留旧实例和旧消费者。先并行核对根 UID、所选容器及批准的明细，再切换读取流量。
-- 更换观察策略和 client.json，撤除旧条目并重启消费进程。实测旧观察文件在相同集群登记上返回 40101，新文件成功，读取凭据仍有效。旧实例 AK.SK 在新实例返回 40101。把两类文件互换时，两代样例四次调用全部失败。观察样例额外要求拒绝白名单外目标。
-- 新版观察聚合请求带旧实例自己的观察凭据访问 0.5.5，返回 40301。禁用该能力，禁止用权限更大的读取凭据重试。
-- 回切时停止新消费者，切回旧服务入口、登记和旧消费者。复测分项查询并从集群再次核对 UID。实测原 Deployment、ReplicaSet、Pod 三个 UID 均保持一致。读路径回切不撤销集群操作，变更计划需另外对账。完成后撤销演练凭据，清理临时集群和二进制目录。
+- 在新实例独立登记并签发两类凭据。切换读取流量前核对根 UID、目标容器以及 Deployment、ReplicaSet、Pod 的归属链。
+- 轮换观察策略和 `client.json` 后撤销旧条目，重启消费进程。用新凭据验证目标可读，再确认旧凭据、错用的凭据以及授权范围外的请求均被拒绝。观察失败时禁止使用权限更大的读取凭据自动重试。
+- 如需回切，使用保留的已验证实例、该实例的登记和配套凭据，重新核对 UID。回切读取流量不会撤销集群操作，变更计划需单独对账。演练结束后撤销演练凭据并清理测试环境。
+
+## 历史验收记录
+
+[2026-12-27 的三代客户端配对和回切记录](https://github.com/tuxbuddy/ku-sdk/blob/38ea22c5a4da1368b339755ac513b533aa72c2f4/go/examples/release-pair/README.md)保留了当时的源码、依赖版本、观测结果与限制。历史版本已退出当前构建，记录中的旧版下载地址可能失效。
