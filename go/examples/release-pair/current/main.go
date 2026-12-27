@@ -11,7 +11,7 @@ import (
 
 	nns "github.com/oekit/nns/client"
 	"github.com/oekit/registry"
-	"github.com/tuxbuddy/kubuddy-sdk/go/rpc"
+	"github.com/tuxbuddy/ku-sdk/go/rpc"
 )
 
 func main() {

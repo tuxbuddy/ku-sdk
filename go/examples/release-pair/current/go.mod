@@ -5,7 +5,7 @@ go 1.26.0
 require (
 	github.com/oekit/nns v0.18.0
 	github.com/oekit/registry v0.12.1
-	github.com/tuxbuddy/kubuddy-sdk/go v0.10.0
+	github.com/tuxbuddy/ku-sdk/go v0.10.1
 )
 
 require (
