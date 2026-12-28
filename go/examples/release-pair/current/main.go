@@ -1,4 +1,4 @@
-// A loopback-only consumer for the phase-A fixture. Never prints credentials or payloads.
+// A loopback-only consumer for isolated trials. Never prints credentials or raw payloads.
 package main
 
 import (
@@ -30,8 +30,11 @@ func run() error {
 	id, cluster := os.Getenv("PAIR_CLUSTER_ID"), os.Getenv("PAIR_CLUSTER_NAME")
 	setUID := os.Getenv("PAIR_SET_UID")
 	root, pod := os.Getenv("PAIR_ROOT_UID"), os.Getenv("PAIR_POD_UID")
-	if err != nil || port < 1 || port > 65535 || id == "" || cluster == "" || root == "" || setUID == "" || pod == "" || len(os.Args) != 2 {
-		return fmt.Errorf("set the six PAIR variables and choose reader or observer")
+	if err != nil || port < 1 || port > 65535 || id == "" || cluster == "" || len(os.Args) != 2 {
+		return fmt.Errorf("set the endpoint, registration and one consumer mode")
+	}
+	if os.Args[1] != "snapshot" && (root == "" || setUID == "" || pod == "") {
+		return fmt.Errorf("set the three expected UIDs for the phase-A fixture")
 	}
 	ctx, cancel := context.WithTimeout(context.Background(), 90*time.Second)
 	defer cancel()
@@ -40,6 +43,8 @@ func run() error {
 	}))
 	defer service.Close(context.Background())
 	switch os.Args[1] {
+	case "snapshot":
+		return snapshot(ctx, service, id, cluster)
 	case "reader":
 		key, err := os.ReadFile(os.Getenv("PAIR_READER_FILE"))
 		if err != nil {
@@ -102,7 +107,7 @@ func run() error {
 		}
 		fmt.Println("current tree, Pod UID and event root matched, outside target rejected")
 	default:
-		return fmt.Errorf("choose reader or observer")
+		return fmt.Errorf("choose reader, observer or snapshot")
 	}
 	return nil
 }
