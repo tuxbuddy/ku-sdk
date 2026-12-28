@@ -84,7 +84,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: tuxbuddy/ku-service
-          ref: bff2fa10f3f9571ea06f5075d4b9657e3b13113e # v0.6.1
+          ref: b35bc35f1622765059930496e331b11b066417be # v0.6.2
           path: .upstream
           persist-credentials: false
           sparse-checkout: |

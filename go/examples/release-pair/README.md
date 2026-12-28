@@ -2,7 +2,7 @@
 
 [验收范围](https://github.com/tuxbuddy/ku-sdk/issues/21) · [服务端空库演练](https://github.com/tuxbuddy/ku-service/issues/149) · [Go 接入说明](../../SERVICE_INTEGRATION.md)
 
-`current` 使用 `github.com/tuxbuddy/ku-sdk/go@v0.10.1`，配套 [ku-service v0.6.1](https://github.com/tuxbuddy/ku-service/releases/tag/v0.6.1)。构建脚本关闭工作区，校验模块和依赖，检查二进制实际链接的 SDK 版本。无需安装其他版本。
+`current` 使用 `github.com/tuxbuddy/ku-sdk/go@v0.10.1`，配套 [ku-service v0.6.2](https://github.com/tuxbuddy/ku-service/releases/tag/v0.6.2)。构建脚本关闭工作区，校验模块和依赖，检查二进制实际链接的 SDK 版本。无需安装其他版本。
 
 ## 复跑
 

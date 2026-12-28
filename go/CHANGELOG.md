@@ -2,7 +2,7 @@
 
 ## v0.10.1 · 2026-12-27
 
-Go 模块路径变更，调用方需更新导入并重新编译。本版配套 [KuBuddy 服务端 v0.6.1](https://github.com/tuxbuddy/ku-service/releases/tag/v0.6.1)。
+Go 模块路径变更，调用方需更新导入并重新编译。首发配套 [v0.6.1 的源码](https://github.com/tuxbuddy/ku-service/tree/bff2fa10f3f9571ea06f5075d4b9657e3b13113e)。当前请使用 [KuBuddy 服务端 v0.6.2](https://github.com/tuxbuddy/ku-service/releases/tag/v0.6.2) 和同版控制台，SDK 版本不变。
 
 - 更新模块和所有导入到 `github.com/tuxbuddy/ku-sdk/go`。使用 `go get github.com/tuxbuddy/ku-sdk/go@v0.10.1` 并重新构建调用方。
 - 默认 User-Agent 为 `ku-sdk-go/0.10.1`，MCP 客户端名称为 `ku-sdk`。

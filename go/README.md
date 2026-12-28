@@ -237,7 +237,7 @@ err = mcpCli.CallToolJSON(ctx, "list_clusters", map[string]any{}, &out)
 
 ### 给可见工具显示风险和审批提示
 
-服务端 `v0.6.1` 的 `tools/list` 返回当前账号可见的名称、说明和参数结构。需要展示风险等级、审批和预演能力时，在服务启动时加载[部署版本对应的工具清单](https://github.com/tuxbuddy/ku-service/blob/v0.6.1/docs/mcp-tools.json)，并复用解析结果。以下方法从 `go/v0.10.1` 开始提供。
+服务端 `v0.6.2` 的 `tools/list` 返回当前账号可见的名称、说明和参数结构。需要展示风险等级、审批和预演能力时，在服务启动时加载[部署版本对应的工具清单](https://github.com/tuxbuddy/ku-service/blob/v0.6.2/docs/mcp-tools.json)，并复用解析结果。以下方法从 `go/v0.10.1` 开始提供。
 
 ```go
 manifest, err := mcp.ParseToolManifest(manifestJSON)
