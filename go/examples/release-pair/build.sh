@@ -10,6 +10,7 @@ out=$(cd -- "$out" && pwd)
 cd current
 go mod tidy -diff
 go mod verify
+go test -count=1 ./...
 go build -mod=readonly -o "$out/current" .
 go version -m "$out/current" | awk '
   $1 == "=>" { replaced = 1 }

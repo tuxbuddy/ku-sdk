@@ -34,3 +34,21 @@ PAIR_OBSERVER_FILE="$LAB_OBSERVER_PATH" "$consumer" observer
 ## 历史验收记录
 
 [2026-12-27 的三代客户端配对和回切记录](https://github.com/tuxbuddy/ku-sdk/blob/38ea22c5a4da1368b339755ac513b533aa72c2f4/go/examples/release-pair/README.md)保留了当时的源码、依赖版本、观测结果与限制。历史版本已退出当前构建，记录中的旧版下载地址可能失效。
+
+## B08 · 同名对象的独立观察
+
+[SDK #21](https://github.com/tuxbuddy/ku-sdk/issues/21) · [双集群演练 #34](https://github.com/tuxbuddy/deploy/issues/34) · [受限观察边界](https://github.com/tuxbuddy/ku-service/blob/c07df6f7d99f0241bb6d41e3421ef0870e64c6a5/docs/observer-identity.md)
+
+`snapshot` 模式只在回环端口读取 `phase-b/panel-api` 的 `app` 容器，所需资源为 deployments、replicasets、pods 和 services。每个集群各用独立观察文件。分别运行下列命令，文件和输出仅保存在隔离目录。此模式不读取预期 UID。比较前，另从集群直读根对象、控制者和 Pod，再到对应节点核对运行时容器。
+
+```sh
+umask 077
+bash build.sh ./bin-observe
+PAIR_RPC_PORT="$RPC_PORT" PAIR_CLUSTER_ID="$CLUSTER_ID" \
+  PAIR_CLUSTER_NAME="$CLUSTER_NAME" PAIR_OBSERVER_FILE="$CLIENT_FILE" \
+  ./bin-observe/current snapshot > "$LAB_DIR/current.json"
+```
+
+[样例](current/snapshot.go) 在 SDK 对象图校验后只接受一条就绪的 Pod 链。根代次变化、父 UID 缺失、Pod 不唯一、缺节点名、删除中、缓存超过 90 秒、观察超过 15 秒或时钟超前超过 3 秒时停止。无权时返回非零退出码，禁止读取旧文件作回退。每次输出保留 `health` 和 `reason`，不能用读到身份来判定版本健康、镜像可信或允许发布。
+
+本地登记号只在本服务实例内有效。测试台另行记录来源实例、集群锚点、节点 UID、模拟宿主映射、运行时容器 ID、采样时刻与绑定有效期。任一缺失，或当前无权查看时，不得仅凭名称关联。此示例没有跨产品 API、凭据兑换或宿主访问能力。
