@@ -1,6 +1,6 @@
 # KuBuddy SDK
 
-[Go SDK v0.10.1](https://github.com/tuxbuddy/ku-sdk/releases/tag/go/v0.10.1) 配套 [KuBuddy v0.6.1](https://github.com/tuxbuddy/ku-service/releases/tag/v0.6.1)。Go 1.26 及以上可直接安装。
+[Go SDK v0.10.1](https://github.com/tuxbuddy/ku-sdk/releases/tag/go/v0.10.1) 配套 [KuBuddy v0.6.2](https://github.com/tuxbuddy/ku-service/releases/tag/v0.6.2)。Go 1.26 及以上可直接安装。
 
 ```sh
 go get github.com/tuxbuddy/ku-sdk/go@v0.10.1

@@ -68,7 +68,7 @@ for c, err := range reader.IterClusters(ctx, rpc.ClusterQuery{HealthStatus: "rea
 
 ## 2. 为每个调用方配置观察授权
 
-服务端需支持 `rollout.schema=1`。服务端只接受授权数组。每个授权包含一个集群、一个命名空间和最多 32 个目标。查看[服务端策略与挂载说明](https://github.com/tuxbuddy/ku-service/blob/v0.6.1/docs/deployment-observer.md)。
+服务端需支持 `rollout.schema=1`。服务端只接受授权数组。每个授权包含一个集群、一个命名空间和最多 32 个目标。查看[服务端策略与挂载说明](https://github.com/tuxbuddy/ku-service/blob/v0.6.2/docs/deployment-observer.md)。
 
 离线工具只读取本机文件，输出至新的私有目录，不连接 Kubernetes。安装后确保 Go 的可执行文件目录位于 `PATH`。
 
@@ -185,7 +185,7 @@ services, err := observer.ListServices(ctx, rpc.ObserverResourceQuery{})
 
 ### 聚合资源树与诊断
 
-服务端 v0.6.1 支持按名称读取 `GetWorkloadTree`、`GetWorkloadHealth` 和 `GetWorkloadEvents`。资源视图与发布历史共用一次树查询，事件仅在展开时请求。响应缺失对象 UID 或根 UID 发生变化时，丢弃该次结果并重读工作负载树。授权失败时直接返回错误。
+服务端 v0.6.2 支持按名称读取 `GetWorkloadTree`、`GetWorkloadHealth` 和 `GetWorkloadEvents`。资源视图与发布历史共用一次树查询，事件仅在展开时请求。响应缺失对象 UID 或根 UID 发生变化时，丢弃该次结果并重读工作负载树。授权失败时直接返回错误。
 
 采样跨 Kubernetes 资源类型，无法保证同一时刻的全局快照。缓存和实时根 UID 不符、父子归属错误或页不完整时丢弃整棵树。`Health.State` 为 `rpc.Stale` 时展示同步和采样时间，避免将过期数据呈现为健康。事件需要单独的 `events` 授权。所有服务端副本支持 `apps/workloadevents` 后，展开时调用 `observer.GetWorkloadEvents(ctx, "api")`。空列表也包含 `DeploymentUID`，请核验其与树根一致，并检查本次同步与采样时间。使用旧版 `ListEvents` 时可能缺少 UID，应避免把无法核实的事件挂在重建后的同名对象上。
 
