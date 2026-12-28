@@ -40,12 +40,15 @@ func snapshot(ctx context.Context, service *nns.ServiceClient, id, cluster strin
 		return failure("observer", err)
 	}
 	tree, err := reader.GetWorkloadTree(ctx, "panel-api")
+	if errors.Is(err, rpc.ErrInvalidCredential) {
+		return errors.New("snapshot rejected: credential")
+	}
 	if err != nil {
 		return failure("tree", err)
 	}
-	data, ok := oneChain(tree, scope)
-	if !ok {
-		return errors.New("no unique fresh chain in this observation")
+	data, reason := oneChain(tree, scope)
+	if reason != "" {
+		return errors.New("snapshot rejected: " + reason)
 	}
 	return json.NewEncoder(os.Stdout).Encode(data)
 }
@@ -53,30 +56,46 @@ func snapshot(ctx context.Context, service *nns.ServiceClient, id, cluster strin
 // The SDK checks the full graph. The experiment additionally requires a
 // single live replica and a bounded observation. Keep health as a separate
 // result: a tree is never an approval to deploy or access host data.
-func oneChain(t *rpc.WorkloadTree, scope rpc.DeploymentScope) (chain, bool) {
-	if t == nil || len(t.Pods) != 1 {
-		return chain{}, false
+func oneChain(t *rpc.WorkloadTree, scope rpc.DeploymentScope) (chain, string) {
+	if t == nil || len(t.Pods) == 0 {
+		return chain{}, "missing-pod"
+	}
+	if len(t.Pods) != 1 {
+		return chain{}, "ambiguous"
 	}
 	d, h, p := t.Deployment, t.Health, t.Pods[0]
 	if h.ClusterID == "" || h.ClusterID != scope.ClusterID || h.ClusterName != scope.ClusterName ||
-		h.Namespace != scope.Namespace || d.Namespace != scope.Namespace || d.Name != "panel-api" ||
-		d.UID == "" || d.Deleting || h.UID != d.UID || t.Cached.UID != d.UID ||
-		h.SyncedAt <= 0 || h.ObservedAt <= 0 || h.CheckedAt <= 0 || h.State == rpc.Stale ||
+		h.Namespace != scope.Namespace || d.Namespace != scope.Namespace || d.Name != "panel-api" {
+		return chain{}, "scope"
+	}
+	if d.UID == "" || d.Deleting || h.UID != d.UID || t.Cached.UID != d.UID {
+		return chain{}, "root"
+	}
+	if h.SyncedAt <= 0 || h.ObservedAt <= 0 || h.CheckedAt <= 0 || h.State == rpc.Stale ||
 		h.CheckedAt-h.SyncedAt > 90 || h.CheckedAt-h.ObservedAt > 15 ||
-		h.SyncedAt > h.CheckedAt+3 || h.ObservedAt > h.CheckedAt+3 ||
-		p.ClusterID != h.ClusterID || p.ClusterName != h.ClusterName || p.DeploymentUID != d.UID ||
-		p.UID == "" || p.Name == "" || p.ReplicaSetUID == "" || p.NodeName == "" || p.Deleting || !p.Ready {
-		return chain{}, false
+		h.SyncedAt > h.CheckedAt+3 || h.ObservedAt > h.CheckedAt+3 {
+		return chain{}, "window"
+	}
+	if p.ClusterID != h.ClusterID || p.ClusterName != h.ClusterName || p.DeploymentUID != d.UID ||
+		p.UID == "" || p.Name == "" || p.ReplicaSetUID == "" || p.ReplicaSetName == "" {
+		return chain{}, "pod-identity"
+	}
+	if p.NodeName == "" {
+		return chain{}, "no-node"
+	}
+	if p.Deleting || !p.Ready {
+		return chain{}, "not-ready"
 	}
 	matches := 0
 	for _, r := range t.ReplicaSets {
-		if r.UID == p.ReplicaSetUID && r.Name == p.ReplicaSetName && r.DeploymentUID == d.UID && !r.Deleting {
+		if r.UID == p.ReplicaSetUID && r.Name == p.ReplicaSetName && r.DeploymentUID == d.UID &&
+			r.ClusterID == h.ClusterID && r.ClusterName == h.ClusterName && !r.Deleting {
 			matches++
 		}
 	}
 	if matches != 1 {
-		return chain{}, false
+		return chain{}, "owner"
 	}
 	return chain{Registration: h.ClusterID, Namespace: d.Namespace, RootUID: d.UID, ReplicaSetUID: p.ReplicaSetUID,
-		Pod: p.Name, PodUID: p.UID, Node: p.NodeName, SyncedAt: h.SyncedAt, ObservedAt: h.ObservedAt, CheckedAt: h.CheckedAt, Health: h.State, Reason: h.Reason}, true
+		Pod: p.Name, PodUID: p.UID, Node: p.NodeName, SyncedAt: h.SyncedAt, ObservedAt: h.ObservedAt, CheckedAt: h.CheckedAt, Health: h.State, Reason: h.Reason}, ""
 }
