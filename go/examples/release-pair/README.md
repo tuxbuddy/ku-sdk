@@ -1,8 +1,10 @@
 # 用正式版 Go SDK 验证读取和观察权限
 
-[验收范围](https://github.com/tuxbuddy/ku-sdk/issues/21) · [服务端空库演练](https://github.com/tuxbuddy/ku-service/issues/149) · [Go 接入说明](../../SERVICE_INTEGRATION.md)
+[验收范围](https://github.com/tuxbuddy/kubuddy-sdk/issues/21) · [服务端空库演练](https://github.com/tuxbuddy/kubuddy-service/issues/149) · [Go 接入说明](../../SERVICE_INTEGRATION.md)
 
-`current` 使用 `github.com/tuxbuddy/ku-sdk/go@v0.10.1`，配套 [ku-service v0.6.2](https://github.com/tuxbuddy/ku-service/releases/tag/v0.6.2)。构建脚本关闭工作区，校验模块和依赖，检查二进制实际链接的 SDK 版本。无需安装其他版本。
+`current` 使用 `github.com/tuxbuddy/ku-sdk/go@v0.10.1`，配套 [ku-service v0.6.2](https://github.com/tuxbuddy/kubuddy-service/releases/tag/v0.6.2)。构建脚本关闭工作区，校验模块和依赖，检查二进制实际链接的 SDK 版本。无需安装其他版本。
+
+此样例固定旧模块和校验值，作为兼容性回归。新项目使用 [完整仓名的 SDK](../../README.md)。
 
 ## 复跑
 
@@ -33,11 +35,11 @@ PAIR_OBSERVER_FILE="$LAB_OBSERVER_PATH" "$consumer" observer
 
 ## 历史验收记录
 
-[2026-12-27 的三代客户端配对和回切记录](https://github.com/tuxbuddy/ku-sdk/blob/38ea22c5a4da1368b339755ac513b533aa72c2f4/go/examples/release-pair/README.md)保留了当时的源码、依赖版本、观测结果与限制。历史版本已退出当前构建，记录中的旧版下载地址可能失效。
+[2026-12-27 的三代客户端配对和回切记录](https://github.com/tuxbuddy/kubuddy-sdk/blob/38ea22c5a4da1368b339755ac513b533aa72c2f4/go/examples/release-pair/README.md)保留了当时的源码、依赖版本、观测结果与限制。历史版本已退出当前构建，记录中的旧版下载地址可能失效。
 
 ## B08 · 同名对象的独立观察
 
-[SDK #21](https://github.com/tuxbuddy/ku-sdk/issues/21) · [双集群演练 #34](https://github.com/tuxbuddy/deploy/issues/34) · [受限观察边界](https://github.com/tuxbuddy/ku-service/blob/c07df6f7d99f0241bb6d41e3421ef0870e64c6a5/docs/observer-identity.md)
+[SDK #21](https://github.com/tuxbuddy/kubuddy-sdk/issues/21) · [双集群演练 #34](https://github.com/tuxbuddy/deploy/issues/34) · [受限观察边界](https://github.com/tuxbuddy/kubuddy-service/blob/c07df6f7d99f0241bb6d41e3421ef0870e64c6a5/docs/observer-identity.md)
 
 `snapshot` 模式只在回环端口读取 `phase-b/panel-api` 的 `app` 容器，所需资源为 deployments、replicasets、pods 和 services。每个集群各用独立观察文件。分别运行下列命令，文件和输出仅保存在隔离目录。此模式不读取预期 UID。比较前，另从集群直读根对象、控制者和 Pod，再到对应节点核对运行时容器。
 

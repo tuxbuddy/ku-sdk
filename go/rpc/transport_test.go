@@ -16,9 +16,9 @@ import (
 	ekitkitex "github.com/oekit/kitex"
 	kitexotel "github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel"
 
-	kubuddy "github.com/tuxbuddy/ku-sdk/go"
-	gen "github.com/tuxbuddy/ku-sdk/go/rpc/internal/kubuddyrpc"
-	"github.com/tuxbuddy/ku-sdk/go/rpc/internal/kubuddyrpc/kubuddyrpcservice"
+	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
+	gen "github.com/tuxbuddy/kubuddy-sdk/go/rpc/internal/kubuddyrpc"
+	"github.com/tuxbuddy/kubuddy-sdk/go/rpc/internal/kubuddyrpc/kubuddyrpcservice"
 )
 
 type wireService struct {

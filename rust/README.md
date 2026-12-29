@@ -6,7 +6,7 @@
 
 ```
 rust/
-├── Cargo.toml            # workspace 或单 crate: ku-sdk
+├── Cargo.toml            # workspace 或单 crate: kubuddy-sdk
 ├── src/
 │   ├── lib.rs            # Client / config / auth
 │   ├── error.rs          # Error category + ApiError / OperationError
@@ -21,7 +21,7 @@ rust/
 - `reqwest` + `tokio`（异步）+ `serde/serde_json`；SSE 手写解析或 `eventsource-stream`
   （注意不设 1 MiB 单行上限，或支持多行 `data:`）。
 - 类型区分 `Option<T>` 与字段缺席：`#[serde(default, skip_serializing_if = "Option::is_none")]`。
-- crate 名建议 `ku-sdk`；MSRV 与依赖对齐（go 侧 RPC 依赖需要对应 thrift/kitex 方案再评估）；
+- crate 名建议 `kubuddy-sdk`；MSRV 与依赖对齐（go 侧 RPC 依赖需要对应 thrift/kitex 方案再评估）；
   发版 tag `rust/vX.Y.Z`。
 
 ## 首版完成判据

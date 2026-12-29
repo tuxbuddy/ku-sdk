@@ -20,7 +20,7 @@ java/
 
 - Java 17+；HTTP 用 `java.net.http.HttpClient`（零额外依赖）或 `OkHttp`；JSON 用 `Jackson`。
 - 字段缺席 / null 区分需配 `JsonInclude.Include.NON_NULL` 与 `Optional` / `JsonNullable` 语义。
-- Maven 坐标建议 `cn.kubuddy:ku-sdk`（发布前确认 groupId）；发版 tag `java/vX.Y.Z`。
+- Maven 坐标建议 `cn.kubuddy:kubuddy-sdk`（发布前确认 groupId）；发版 tag `java/vX.Y.Z`。
 
 ## 首版完成判据
 

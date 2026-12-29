@@ -4,7 +4,7 @@ import (
 	"context"
 	"fmt"
 
-	"github.com/tuxbuddy/ku-sdk/go/rpc"
+	"github.com/tuxbuddy/kubuddy-sdk/go/rpc"
 )
 
 func ExampleNewClient() {

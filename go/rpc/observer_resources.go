@@ -6,7 +6,7 @@ import (
 	"math"
 	"time"
 
-	kubuddy "github.com/tuxbuddy/ku-sdk/go"
+	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
 )
 
 const (

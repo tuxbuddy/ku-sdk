@@ -1,4 +1,4 @@
-module github.com/tuxbuddy/ku-sdk/go
+module github.com/tuxbuddy/kubuddy-sdk/go
 
 go 1.26.0
 

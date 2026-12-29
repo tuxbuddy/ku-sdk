@@ -1,14 +1,14 @@
 # KuBuddy Go SDK
 
-模块路径：`github.com/tuxbuddy/ku-sdk/go`（tag 前缀 `go/vX.Y.Z`）。
-本包是 [ku-sdk](../README.md) 多语言仓的 Go 实现；共享契约在 [`../spec/`](../spec/README.md)。
+模块路径：`github.com/tuxbuddy/kubuddy-sdk/go`（tag 前缀 `go/vX.Y.Z`）。
+本包是 [kubuddy-sdk](../README.md) 多语言仓的 Go 实现；共享契约在 [`../spec/`](../spec/README.md)。
 
 **服务间接入**请先看 [Go 服务接入 KuBuddy](SERVICE_INTEGRATION.md)，包含按服务分配和轮换观察凭据、直接使用 NNS、类型化读取、状态判定和 [版本与迁移说明](CHANGELOG.md)。
 
 ## 安装
 
 ```bash
-go get github.com/tuxbuddy/ku-sdk/go@v0.10.1
+go get github.com/tuxbuddy/kubuddy-sdk/go@v0.10.2
 ```
 
 要求 Go ≥ `go.mod` 的 go 指令（当前 1.26.0）。根包 `kubuddy` 与 `mcp` 包只依赖标准库与
@@ -18,9 +18,9 @@ go get github.com/tuxbuddy/ku-sdk/go@v0.10.1
 
 | 包 | 导入路径 | 对接面 | 鉴权 |
 | --- | --- | --- | --- |
-| `kubuddy` | `github.com/tuxbuddy/ku-sdk/go` | REST 主端口（9090）`/api/**`、`/k8s-api/**` | `<AK>.<SK>` 只读（需服务端 `AUTH_ACCEPT_ACCESS_KEY=1`）或人类 JWT |
-| `mcp` | `github.com/tuxbuddy/ku-sdk/go/mcp` | MCP `POST /mcp`（同 9090） | 只认 `<AK>.<SK>`（JWT 一律 401） |
-| `rpc` | `github.com/tuxbuddy/ku-sdk/go/rpc` | Kitex 只读 RPC（9091，NNS 发现名 `kubuddy-rpc`） | metadata `x-kubuddy-access-key` = `<AK>.<SK>` |
+| `kubuddy` | `github.com/tuxbuddy/kubuddy-sdk/go` | REST 主端口（9090）`/api/**`、`/k8s-api/**` | `<AK>.<SK>` 只读（需服务端 `AUTH_ACCEPT_ACCESS_KEY=1`）或人类 JWT |
+| `mcp` | `github.com/tuxbuddy/kubuddy-sdk/go/mcp` | MCP `POST /mcp`（同 9090） | 只认 `<AK>.<SK>`（JWT 一律 401） |
+| `rpc` | `github.com/tuxbuddy/kubuddy-sdk/go/rpc` | Kitex 只读 RPC（9091，NNS 发现名 `kubuddy-rpc`） | metadata `x-kubuddy-access-key` = `<AK>.<SK>` |
 | `kubuddy`（Ops） | 同上（`WithOpsBaseURL`） | 19095 `/audit/events` `/healthz` `/readyz` `/metrics` | 审计同 Bearer；探针 / 指标匿名 |
 
 已封装的类型化能力：
@@ -39,7 +39,7 @@ go get github.com/tuxbuddy/ku-sdk/go@v0.10.1
 ## REST 快速开始
 
 ```go
-import "github.com/tuxbuddy/ku-sdk/go"
+import "github.com/tuxbuddy/kubuddy-sdk/go"
 
 cli, err := kubuddy.NewClient(
     kubuddy.WithBaseURL("http://kubuddy.kubuddy.svc:9090"),
@@ -66,7 +66,7 @@ objects, err := cli.ListCachedObjects(ctx, kubuddy.ClusterCacheQuery{
 | `WithAccessKey(ak, sk)` | 机器凭据 `<AK>.<SK>`；与 `WithToken` 互斥 |
 | `WithToken(jwt)` | 人类会话 JWT |
 | `WithHTTPClient` / `WithTimeout` | 自定义 `*http.Client` / 单请求超时（默认 30s） |
-| `WithUserAgent` | 可覆盖默认的 `ku-sdk-go/<版本>`。使用 `go version -m` 检查二进制中的模块版本 |
+| `WithUserAgent` | 可覆盖默认的 `kubuddy-sdk-go/<版本>`。使用 `go version -m` 检查二进制中的模块版本 |
 | `WithHeader(k, v)` / `WithHeaderInjector(fn)` | 静态附加头（同名按 Add 追加；`Content-Type` 例外，按覆盖语义最后设置生效）/ 每请求动态头（traceparent、动态凭据；本 SDK 不引入 OTel 依赖） |
 | `WithRetry(max, base)` / `WithRetryJitter(0~1)` | 只读请求重试次数与退避（默认 2 次 / 200ms / 20% 单边向上抖动 / 上限 5s） |
 | `WithMaxResponseBytes(n)` | 响应体上限（默认 64 MiB；超限返回 `ErrResponseTooLarge`） |
@@ -202,7 +202,7 @@ m, err := cli.Metrics(ctx)
 ## MCP 客户端（`mcp` 包）
 
 ```go
-import "github.com/tuxbuddy/ku-sdk/go/mcp"
+import "github.com/tuxbuddy/kubuddy-sdk/go/mcp"
 
 mcpCli, err := mcp.NewClient(
     mcp.WithBaseURL("http://kubuddy.kubuddy.svc:9090"),
@@ -237,7 +237,7 @@ err = mcpCli.CallToolJSON(ctx, "list_clusters", map[string]any{}, &out)
 
 ### 给可见工具显示风险和审批提示
 
-服务端 `v0.6.2` 的 `tools/list` 返回当前账号可见的名称、说明和参数结构。需要展示风险等级、审批和预演能力时，在服务启动时加载[部署版本对应的工具清单](https://github.com/tuxbuddy/ku-service/blob/v0.6.2/docs/mcp-tools.json)，并复用解析结果。以下方法从 `go/v0.10.1` 开始提供。
+服务端 `v0.6.6` 的 `tools/list` 返回当前账号可见的名称、说明和参数结构。需要展示风险等级、审批和预演能力时，在服务启动时加载[部署版本对应的工具清单](https://github.com/tuxbuddy/kubuddy-service/blob/v0.6.6/docs/mcp-tools.json)，并复用解析结果。以下方法从 `go/v0.10.2` 开始提供。
 
 ```go
 manifest, err := mcp.ParseToolManifest(manifestJSON)
@@ -344,4 +344,4 @@ view := views["api"]
 排序放在 `Missing`。缺失项必须标为未知。分页截断、目标越界、重复 UID、混合时刻或响应损坏
 都会拒绝整次采样。两种调用均只读一页，不传递自定义筛选条件。
 
-使用 `go list -m github.com/tuxbuddy/ku-sdk/go` 核对当前模块版本。
+使用 `go list -m github.com/tuxbuddy/kubuddy-sdk/go` 核对当前模块版本。

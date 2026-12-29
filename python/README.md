@@ -21,7 +21,7 @@ python/
 
 - 传输：`httpx`（同步 + 异步），超时 / 连接池 / 流式 SSE 一体；错误映射按 `../spec/conventions.md`。
 - 模型：`pydantic v2` 或标准库 `dataclass`（区分字段缺席与 null，对齐 Jackson NON_NULL）。
-- 包名 `ku-sdk`，import 名 `kubuddy_sdk`；Python ≥ 3.11。
+- 包名 `kubuddy-sdk`，import 名 `kubuddy_sdk`；Python ≥ 3.11。
 - 发版 tag：`python/vX.Y.Z`（包管理器发布前先在 README 标注状态）。
 
 ## 首版完成判据

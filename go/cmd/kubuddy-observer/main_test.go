@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	cfg "github.com/tuxbuddy/ku-sdk/go/internal/observerconfig"
+	cfg "github.com/tuxbuddy/kubuddy-sdk/go/internal/observerconfig"
 )
 
 const sampleScope = `{"clusterId":"cluster-1","clusterName":"example","apiServer":"https://example.org:6443","namespace":"web","targets":{"api":"app"},"resources":["deployments"]}`

@@ -1,5 +1,5 @@
 // Package rpc 是 kubuddy 对内 Kitex RPC 面的客户端入口（契约 idl/rpc/kubuddy.thrift，
-// 源自 ku-service 仓库；生成代码内嵌于 rpc/internal/kubuddyrpc）。
+// 源自 kubuddy-service 仓库；生成代码内嵌于 rpc/internal/kubuddyrpc）。
 //
 // 与根包 kubuddy（REST）/ mcp（MCP）同属一套 SDK，是平台服务间只读调用的标准路径：
 //   - 发现：经 oekit NNS 解析 DiscoveryName（"kubuddy-rpc"，端口随实例元数据下发）；
@@ -39,13 +39,13 @@ import (
 	kitexotel "github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel"
 	nnsclient "github.com/oekit/nns/client"
 
-	gen "github.com/tuxbuddy/ku-sdk/go/rpc/internal/kubuddyrpc"
-	kubuddyrpcservice "github.com/tuxbuddy/ku-sdk/go/rpc/internal/kubuddyrpc/kubuddyrpcservice"
+	gen "github.com/tuxbuddy/kubuddy-sdk/go/rpc/internal/kubuddyrpc"
+	kubuddyrpcservice "github.com/tuxbuddy/kubuddy-sdk/go/rpc/internal/kubuddyrpc/kubuddyrpcservice"
 )
 
 const (
 	// DiscoveryName 是 kubuddy RPC 端点在 NNS 的注册 / 发现名。
-	// 与 HTTP 短名 "ku-service" 分名注册（NNS Instance 是单端口模型）。
+	// 与 HTTP 短名 "kubuddy-service" 分名注册（NNS Instance 是单端口模型）。
 	DiscoveryName = "kubuddy-rpc"
 	// DefaultFallbackAddr 是直连兜底地址（仅本地 / port-forward / 联调冒烟）。
 	DefaultFallbackAddr = "127.0.0.1:9091"
