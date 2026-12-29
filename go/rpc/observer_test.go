@@ -15,8 +15,8 @@ import (
 	nnsclient "github.com/oekit/nns/client"
 	pkgerrors "github.com/oekit/pkg/errors"
 
-	kubuddy "github.com/tuxbuddy/ku-sdk/go"
-	"github.com/tuxbuddy/ku-sdk/go/internal/observerconfig"
+	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
+	"github.com/tuxbuddy/kubuddy-sdk/go/internal/observerconfig"
 )
 
 func testToken(c string) string { return "obs-" + strings.Repeat(c, 16) + "." + strings.Repeat(c, 64) }

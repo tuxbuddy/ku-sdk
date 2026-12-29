@@ -1,11 +1,13 @@
 # KuBuddy SDK
 
-[Go SDK v0.10.1](https://github.com/tuxbuddy/ku-sdk/releases/tag/go/v0.10.1) 配套 [KuBuddy v0.6.2](https://github.com/tuxbuddy/ku-service/releases/tag/v0.6.2)。Go 1.26 及以上可直接安装。
+[Go SDK v0.10.2](https://github.com/tuxbuddy/kubuddy-sdk/releases/tag/go/v0.10.2) 配套 [KuBuddy v0.6.6](https://github.com/tuxbuddy/kubuddy-service/releases/tag/v0.6.6)。Go 1.26 及以上可直接安装。
 
 ```sh
-go get github.com/tuxbuddy/ku-sdk/go@v0.10.1
-go install github.com/tuxbuddy/ku-sdk/go/cmd/kubuddy-observer@v0.10.1
+go get github.com/tuxbuddy/kubuddy-sdk/go@v0.10.2
+go install github.com/tuxbuddy/kubuddy-sdk/go/cmd/kubuddy-observer@v0.10.2
 ```
+
+旧项目可继续固定 `github.com/tuxbuddy/ku-sdk/go@v0.10.1`。升级时请统一替换导入，不要在旧路径使用 `@latest`。详见[迁移与回切](go/CHANGELOG.md)。
 
 ## 如何选择接口
 
@@ -16,14 +18,14 @@ go install github.com/tuxbuddy/ku-sdk/go/cmd/kubuddy-observer@v0.10.1
 | 管理会话和业务资源 | [HTTP 客户端](go/README.md) | 通过 KuBuddy 登录或授权的机器凭据 |
 | 创建并执行变更计划 | [MCP 客户端](go/mcp) | 独立审批，保存计划 ID 和执行结果 |
 
-[服务接入指南](go/SERVICE_INTEGRATION.md) · [可编译示例](go/examples/integration/) · [版本说明](go/CHANGELOG.md) · [接口规范](spec/README.md) · [部署文档](https://tuxbuddy.github.io/ku/guide/sdk.html)
+[服务接入指南](go/SERVICE_INTEGRATION.md) · [可编译示例](go/examples/integration/) · [版本说明](go/CHANGELOG.md) · [接口规范](spec/README.md) · [部署文档](https://tuxbuddy.github.io/kubuddy/guide/sdk.html)
 
 ## 开发与校验
 
 Go 模块放在 `go/`，对应的发布标签以 `go/v` 开头。变更接口时在同级检出服务端仓库并执行以下检查。
 
 ```sh
-python3 tools/sync-spec.py --service ../ku-service --check
+python3 tools/sync-spec.py --service ../kubuddy-service --check
 python3 tools/check-spec.py
 python3 -m unittest discover -s tools -p 'test_*.py'
 (cd go && go mod verify && go vet ./... && go test -race ./...)

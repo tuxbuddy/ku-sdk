@@ -3,7 +3,7 @@
   "plan": {
     "planId": "plan-fixture",
     "userId": "user-fixture",
-    "clientName": "ku-sdk-go",
+    "clientName": "kubuddy-sdk-go",
     "description": "scale deployment",
     "steps": [],
     "status": "PENDING",

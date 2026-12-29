@@ -127,7 +127,7 @@
 - `initialize` 响应为 `application/json` 且响应头带 `Mcp-Session-Id`；随后发送无 `id` 的
   `notifications/initialized`（202）。其余请求响应为单帧 SSE：`id:<session>\nevent:message\ndata:<json>\n\n`。
 - `tools/list` 是逐用户裁剪后的可见子集（白名单 → RBAC → capability → 审批门）；全量清单见 `mcp/tools.json`。
-- 服务端 `v0.6.2` 的 `tools/list` 不返回清单里的 `annotations` 和 `kubuddy` 扩展。按线上返回的名称和输入结构匹配对应版本的清单，仅给可见工具显示提示。未匹配到的工具保留未知状态，显示提示不参与授权。
+- 服务端 `v0.6.6` 的 `tools/list` 不返回清单里的 `annotations` 和 `kubuddy` 扩展。按线上返回的名称和输入结构匹配对应版本的清单，仅给可见工具显示提示。未匹配到的工具保留未知状态，显示提示不参与授权。
 - `tools/call` 结果：`{"content":[{"type":"text","text":"..."}],"isError":false}`。
   **工具级失败**有两种线上形态（都不是协议错误）：
   1. `isError=true`（如变更计划工具错误）；
@@ -142,7 +142,7 @@
 ## 9. RPC 面（Kitex，`rpc/kubuddy.thrift`）
 
 - 只读 5 方法：`ListClusters` / `GetCluster` / `ListK8sObjects` / `ListChangePlans` / `GetChangePlan`。
-- 发现名 `kubuddy-rpc`（与 HTTP 名 `ku-service` 分名注册）；直连兜底 `127.0.0.1:9091` 仅本地/联调。
+- 发现名 `kubuddy-rpc`（与 HTTP 名 `kubuddy-service` 分名注册）；直连兜底 `127.0.0.1:9091` 仅本地/联调。
 - 视图对象带 `payloadJson`（REST 原文），可按字段消费或解全量。
 - 类型化业务错误码：40101 未认证、40301 越权、40401 不存在、40001 参数非法、50001 内部错误。
 
@@ -151,7 +151,7 @@
 ### 9.1 限定范围的部署核对
 
 - 使用 `ListK8sObjects`、`apiGroup=apps`、`resource=workloadtrees`（树）或 `resource=workloadevents`（事件）、`name` 精确匹配、页码和页大小均为 1。授权策略是数组，每个 scope.resources 必须包含 `deployments`。
-- 观察身份使用独立的 `obs-` 令牌。服务端策略决定集群、命名空间和目标，客户端在请求和响应两端复核。文件格式和轮换顺序见[服务端说明](https://github.com/tuxbuddy/ku-service/blob/v0.6.2/docs/deployment-observer.md)。
+- 观察身份使用独立的 `obs-` 令牌。服务端策略决定集群、命名空间和目标，客户端在请求和响应两端复核。文件格式和轮换顺序见[服务端说明](https://github.com/tuxbuddy/kubuddy-service/blob/v0.6.6/docs/deployment-observer.md)。
 - `ListK8sObjects` 只传 `clusterId`、`apiGroup=apps`、`resource=deployments`、`pageNum=1`、`pageSize=32`。不得通过更宽泛的查询或其他凭据重试。响应形态见[测试向量](fixtures/deployment-observation.json)。
 - 验证页头、总数、身份、UID、对象唯一性、`rollout.schema=1` 及同批次时间。缺失目标记录为 `unknown`，非法页或越界数据导致整批失败。
 - 独立读取发生在采样之后。同步年龄默认最多 90 秒，采样年龄最多 15 秒，时钟偏差最多 3 秒。状态和原因见[对接指南](../go/SERVICE_INTEGRATION.md)。不得仅凭采样结果批准写操作。
@@ -167,7 +167,7 @@
 ## 11. 版本与发版
 
 - 各语言独立 semver，使用路径前缀 tag：`go/vX.Y.Z`、`python/vX.Y.Z`、`java/vX.Y.Z`、`rust/vX.Y.Z`；
-  包管理器发布名建议：Go 模块 `github.com/tuxbuddy/ku-sdk/go`、Python `ku-sdk`、Rust crate `ku-sdk`。
+  包管理器发布名建议：Go 模块 `github.com/tuxbuddy/kubuddy-sdk/go`、Python `kubuddy-sdk`、Rust crate `kubuddy-sdk`。
 - `spec/` 随仓库主干演进；破坏性契约变更需在各语言 CHANGELOG 标注并给出迁移说明。
 
 ## 用户会话

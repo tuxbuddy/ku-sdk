@@ -10,7 +10,7 @@ import (
 
 	nnsclient "github.com/oekit/nns/client"
 
-	kubuddy "github.com/tuxbuddy/ku-sdk/go"
+	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
 )
 
 // ErrInvalidResponse means a page, row or JSON payload did not match the

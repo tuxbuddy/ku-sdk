@@ -291,9 +291,12 @@ def parse_operations(lines: list[str]) -> dict[tuple[str, str], dict]:
 
 
 def check_openapi() -> None:
-    openapi = SPEC / "openapi" / "ku-sdk.openapi.yaml"
+    openapi = SPEC / "openapi" / "kubuddy-sdk.openapi.yaml"
     if not openapi.is_file():
-        fail("missing spec/openapi/ku-sdk.openapi.yaml")
+        fail("missing spec/openapi/kubuddy-sdk.openapi.yaml")
+    legacy = openapi.with_name("ku-sdk.openapi.yaml")
+    if not legacy.is_file() or legacy.read_bytes() != openapi.read_bytes():
+        fail("legacy OpenAPI download must match kubuddy-sdk.openapi.yaml")
     text = openapi.read_text(encoding="utf-8")
     if "openapi: 3.0" not in text or "/api/cluster.kubuddy.cn/v4/cluster" not in text:
         fail("openapi file looks incomplete")

@@ -1,6 +1,6 @@
 # OpenAPI（SDK 已类型化覆盖面）
 
-`ku-sdk.openapi.yaml` 描述 Go SDK 当前**已类型化**的 REST 与 19095 运维面端点，
+`kubuddy-sdk.openapi.yaml` 描述 Go SDK 当前**已类型化**的 REST 与 19095 运维面端点，
 供未来 Python / Java / Rust SDK 做模型生成或字段对账使用。
 
 - 完整 184 条 REST 路由目录（方法 / 路径 / 注册路径 / 参数位置与线名 / 返回类型）在 `../rest/routes.json`；
@@ -16,3 +16,5 @@
   - 路由未匹配（静态资源 404）为 RFC 7807 `ProblemDetail`，不属于已类型化端点。
 - 错误信封 / ProblemDetail 与 `../conventions.md` 第 4 节的错误分类对应。
 - `tools/check-spec.py` 解析本文件：校验全部 `$ref` 可解析，并断言各端点族声明的错误响应引用与上表一致。
+
+兼容旧下载地址的 `ku-sdk.openapi.yaml` 与主文件内容相同。更新后复制主文件到旧文件名，并运行 `python3 tools/check-spec.py` 校验一致性。

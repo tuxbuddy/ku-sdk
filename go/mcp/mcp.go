@@ -39,7 +39,7 @@ import (
 	"github.com/oekit/pkg/httpjson"
 	"github.com/oekit/pkg/stringx"
 
-	"github.com/tuxbuddy/ku-sdk/go/internal/sdkhttp"
+	"github.com/tuxbuddy/kubuddy-sdk/go/internal/sdkhttp"
 )
 
 const (
@@ -294,7 +294,7 @@ func NewClient(opts ...Option) (*Client, error) {
 		baseURL:          base,
 		timeout:          DefaultTimeout,
 		userAgent:        DefaultUserAgent,
-		clientInfo:       ClientInfo{Name: "ku-sdk", Version: sdkhttp.Version},
+		clientInfo:       ClientInfo{Name: "kubuddy-sdk", Version: sdkhttp.Version},
 		maxResponseBytes: DefaultMaxResponseBytes,
 	}
 	for _, opt := range opts {

@@ -3,7 +3,7 @@ package integration
 import (
 	"context"
 
-	"github.com/tuxbuddy/ku-sdk/go/mcp"
+	"github.com/tuxbuddy/kubuddy-sdk/go/mcp"
 )
 
 // SubmitPlan is the worker side of a human-reviewed change. The caller first

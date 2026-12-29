@@ -7,8 +7,8 @@ import (
 
 	"github.com/cloudwego/kitex/client/callopt"
 
-	kubuddy "github.com/tuxbuddy/ku-sdk/go"
-	"github.com/tuxbuddy/ku-sdk/go/rpc"
+	kubuddy "github.com/tuxbuddy/kubuddy-sdk/go"
+	"github.com/tuxbuddy/kubuddy-sdk/go/rpc"
 )
 
 type exampleClient struct{ rpc.Client }
