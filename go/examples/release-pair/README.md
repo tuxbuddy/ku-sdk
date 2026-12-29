@@ -2,9 +2,9 @@
 
 [验收范围](https://github.com/tuxbuddy/kubuddy-sdk/issues/21) · [服务端空库演练](https://github.com/tuxbuddy/kubuddy-service/issues/149) · [Go 接入说明](../../SERVICE_INTEGRATION.md)
 
-`current` 使用 `github.com/tuxbuddy/ku-sdk/go@v0.10.1`，配套 [ku-service v0.6.2](https://github.com/tuxbuddy/kubuddy-service/releases/tag/v0.6.2)。构建脚本关闭工作区，校验模块和依赖，检查二进制实际链接的 SDK 版本。无需安装其他版本。
+[`current`](current) 使用 `github.com/tuxbuddy/kubuddy-sdk/go@v0.10.2`，配套 [KuBuddy 服务端 v0.6.6](https://github.com/tuxbuddy/kubuddy-service/releases/tag/v0.6.6)。新项目可直接参考[接入说明](../../README.md)。
 
-此样例固定旧模块和校验值，作为兼容性回归。新项目使用 [完整仓名的 SDK](../../README.md)。
+`build.sh` 同时生成 `current` 和 `legacy` 两个客户端。兼容性测试在临时目录用同一份源码构建 `github.com/tuxbuddy/ku-sdk/go@v0.10.1`，旧版校验值保存在 [legacy.sum](legacy.sum)。脚本禁用工作区，分别检查依赖、运行测试并核对二进制实际链接的版本，遇到模块替换或混用两个模块时失败。
 
 ## 复跑
 
@@ -25,7 +25,7 @@ PAIR_READER_FILE="$LAB_READER_PATH" "$consumer" reader
 PAIR_OBSERVER_FILE="$LAB_OBSERVER_PATH" "$consumer" observer
 ```
 
-更换实例时同时更新地址、集群标识和两份凭据。摘要只验工作负载和容器清单，Pod UID 取自获准读取的明细。
+复测旧模块时，将上面的 `consumer` 设为 `./bin-pair/legacy`，重新运行两条读取命令。更换实例时同时更新地址、集群标识和两份凭据。摘要只验工作负载和容器清单，Pod UID 取自获准读取的明细。
 
 ## 切换和撤销
 

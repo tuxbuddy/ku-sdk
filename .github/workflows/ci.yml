@@ -58,7 +58,7 @@ jobs:
         run: go mod tidy -diff
 
       # This standalone consumer is a separate module, outside the main test suite.
-      - name: Build the pinned short-name SDK consumer
+      - name: Build the current and legacy SDK consumers
         run: bash examples/release-pair/build.sh "$RUNNER_TEMP/kubuddy-sdk-consumer"
 
       - name: Vet
@@ -84,7 +84,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: tuxbuddy/kubuddy-service
-          ref: 3802ad8ab7a6990f3a68845397542417b5ee7cd4 # v0.6.6
+          ref: 0fb1611bf0707b38cd11ab38dd2091eccc697856 # v0.6.6
           path: .upstream
           persist-credentials: false
           sparse-checkout: |

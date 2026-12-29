@@ -8,7 +8,7 @@ import (
 	"time"
 
 	nns "github.com/oekit/nns/client"
-	"github.com/tuxbuddy/ku-sdk/go/rpc"
+	"github.com/tuxbuddy/kubuddy-sdk/go/rpc"
 )
 
 // One observed chain for the isolated phase-B fixture. Deliberately exclude
