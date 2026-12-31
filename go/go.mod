@@ -6,10 +6,10 @@ require (
 	github.com/bytedance/gopkg v0.1.4
 	github.com/cloudwego/gopkg v0.2.1
 	github.com/cloudwego/kitex v0.16.4
-	github.com/oekit/kitex v0.14.1
+	github.com/oekit/kitex v0.15.3
 	github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel v0.7.20
-	github.com/oekit/nns v0.18.0
-	github.com/oekit/pkg v0.90.0
+	github.com/oekit/nns v0.19.2
+	github.com/oekit/pkg v0.94.4
 )
 
 require (
@@ -40,11 +40,11 @@ require (
 	github.com/klauspost/cpuid/v2 v2.4.2 // indirect
 	github.com/modern-go/concurrent v0.0.0-20180306012644-bacd9c7ef1dd // indirect
 	github.com/modern-go/reflect2 v1.0.2 // indirect
-	github.com/oekit/bootstrap v0.9.2 // indirect
-	github.com/oekit/concurrency v0.55.0 // indirect
-	github.com/oekit/core v0.25.0 // indirect
-	github.com/oekit/logx v0.19.0 // indirect
-	github.com/oekit/registry v0.12.1 // indirect
+	github.com/oekit/bootstrap v0.9.6 // indirect
+	github.com/oekit/concurrency v0.55.8 // indirect
+	github.com/oekit/core v0.25.6 // indirect
+	github.com/oekit/logx v0.20.2 // indirect
+	github.com/oekit/registry v0.12.4 // indirect
 	github.com/petermattis/goid v0.0.0-20261222111400-54e79c568818 // indirect
 	github.com/stretchr/testify v1.12.1 // indirect
 	github.com/tidwall/gjson v1.22.1 // indirect
@@ -52,6 +52,7 @@ require (
 	github.com/tidwall/pretty v1.3.2 // indirect
 	github.com/twitchyliquid64/golang-asm v0.15.1 // indirect
 	go.opentelemetry.io/auto/sdk v1.2.2 // indirect
+	go.opentelemetry.io/contrib/propagators/b3 v1.48.0 // indirect
 	go.opentelemetry.io/otel v1.48.0 // indirect
 	go.opentelemetry.io/otel/log v1.48.0 // indirect
 	go.opentelemetry.io/otel/metric v1.48.0 // indirect
@@ -64,6 +65,7 @@ require (
 	golang.org/x/sys v0.51.0 // indirect
 	golang.org/x/text v0.45.0 // indirect
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20261221170044-6871568f69e5 // indirect
+	google.golang.org/grpc v1.86.0 // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
 	gopkg.in/yaml.v3 v3.0.1 // indirect
 )
