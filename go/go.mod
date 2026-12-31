@@ -3,7 +3,7 @@ module github.com/tuxbuddy/kubuddy-sdk/go
 go 1.26.0
 
 require (
-	github.com/bytedance/gopkg v0.1.4
+	github.com/bytedance/gopkg v0.2.0
 	github.com/cloudwego/gopkg v0.2.1
 	github.com/cloudwego/kitex v0.16.4
 	github.com/oekit/kitex v0.15.3
