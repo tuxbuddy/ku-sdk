@@ -59,7 +59,7 @@ func TestGetLiveDeployment(t *testing.T) {
 		"wrong container": livePage("dep-live-1", strings.Replace(liveDeploymentJSON, `"name":"app"`, `"name":"sidecar"`, 1)),
 		"missing rv":      livePage("dep-live-1", strings.Replace(liveDeploymentJSON, `,"resourceVersion":"51"`, "", 1)),
 		"wrong schema":    livePage("dep-live-1", strings.Replace(liveDeploymentJSON, `"schema":1`, `"schema":2`, 1)),
-		"two pages":       &ListK8sObjectsResp{PageNum: 1, PageSize: 1, Total: 2, List: []*K8sCacheItem{observerItem("dep-live-1", liveDeploymentJSON)}},
+		"two pages":       {PageNum: 1, PageSize: 1, Total: 2, List: []*K8sCacheItem{observerItem("dep-live-1", liveDeploymentJSON)}},
 	} {
 		bad := newResourceObserver(t, func(context.Context, *ListK8sObjectsReq) (*ListK8sObjectsResp, error) { return page, nil })
 		if _, err = bad.GetLiveDeployment(t.Context(), "api"); !errors.Is(err, ErrInvalidResponse) {
