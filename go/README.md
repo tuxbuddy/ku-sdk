@@ -8,7 +8,7 @@
 ## 安装
 
 ```bash
-go get github.com/tuxbuddy/kubuddy-sdk/go@v0.10.2
+go get github.com/tuxbuddy/kubuddy-sdk/go@v0.11.0
 ```
 
 要求 Go ≥ `go.mod` 的 go 指令（当前 1.26.0）。根包 `kubuddy` 与 `mcp` 包只依赖标准库与
@@ -284,6 +284,8 @@ for _, item := range page.List {
 已有 Kitex 客户端可传给 `rpc.WrapReader`，或继续调用原始 Thrift 方法读取 `PayloadJson`。`NewServiceClient` 强制使用传入的 NNS 实例，`NewClient` 仍支持本地直连。处理原始错误时可使用 `rpc.Code`、`rpc.Classify` 和 `errors.As`。查询条件和所有方法见[接入指南](SERVICE_INTEGRATION.md)。
 
 使用受范围限制的观察凭据读取资源树时，使用 `rpc.DeploymentObserver` 的类型化方法：`ListReplicaSets`、`ListPods`、`ListEvents`、`ListServices`。它们按页返回脱敏视图并核对集群身份、UID、目标归属与分页，不经过 `Reader.ListK8sObjects` 的 `ClusterCacheItem` 校验。
+
+需要对 ConfigMap 或目标 Deployment 做非缓存的精确核对时，使用 `GetConfigMap` 与 `GetLiveDeployment`：它们直接读取 apiserver，核对命名空间、名称、UID 与 `resourceVersion` 后返回受控视图。ConfigMap 需在服务端策略的 `configMaps` 白名单与 `configmaps` 资源授权内。
 
 `Reader` 提供按集群 UID 查询的 `ListNamespaces`、`ListNodes`、`ListDeploymentSummaries` 与 `GetDeployment`。发布系统使用 `DeploymentObserver` 读取限定范围的工作负载树和事件。
 

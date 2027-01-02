@@ -1,10 +1,10 @@
 # KuBuddy SDK
 
-[Go SDK v0.10.2](https://github.com/tuxbuddy/kubuddy-sdk/releases/tag/go/v0.10.2) 配套 [KuBuddy v0.6.6](https://github.com/tuxbuddy/kubuddy-service/releases/tag/v0.6.6)。Go 1.26 及以上可直接安装。
+[Go SDK v0.11.0](https://github.com/tuxbuddy/kubuddy-sdk/releases/tag/go/v0.11.0) 配套 [KuBuddy v0.10.0](https://github.com/tuxbuddy/kubuddy-service/releases/tag/v0.10.0)。Go 1.26 及以上可直接安装。
 
 ```sh
-go get github.com/tuxbuddy/kubuddy-sdk/go@v0.10.2
-go install github.com/tuxbuddy/kubuddy-sdk/go/cmd/kubuddy-observer@v0.10.2
+go get github.com/tuxbuddy/kubuddy-sdk/go@v0.11.0
+go install github.com/tuxbuddy/kubuddy-sdk/go/cmd/kubuddy-observer@v0.11.0
 ```
 
 旧项目可继续固定 `github.com/tuxbuddy/ku-sdk/go@v0.10.1`。升级时请统一替换导入，不要在旧路径使用 `@latest`。详见[迁移与回切](go/CHANGELOG.md)。

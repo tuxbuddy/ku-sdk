@@ -3,6 +3,7 @@ package rpc
 import (
 	"context"
 	"maps"
+	"slices"
 	"sync"
 	"time"
 
@@ -60,7 +61,8 @@ func NewDeploymentObserver(svc *nnsclient.ServiceClient, cfg ObserverConfig) (*D
 	}
 	if !validTargets(cfg.Scope) || cfg.RPCTimeout < 0 || cfg.MaxInFlight < 0 ||
 		(cfg.Scope.ClusterID != "" && !observerconfig.ClusterID(cfg.Scope.ClusterID)) ||
-		(cfg.Scope.ClusterName != "" && !observerconfig.ClusterName(cfg.Scope.ClusterName)) {
+		(cfg.Scope.ClusterName != "" && !observerconfig.ClusterName(cfg.Scope.ClusterName)) ||
+		(len(cfg.Scope.ConfigMaps) > 0 && !observerconfig.ConfigMaps(cfg.Scope.ConfigMaps)) {
 		return nil, kubuddy.ErrBadRequest
 	}
 	if cfg.CredentialFile == "" {
@@ -77,6 +79,7 @@ func NewDeploymentObserver(svc *nnsclient.ServiceClient, cfg ObserverConfig) (*D
 		return nil, err
 	}
 	cfg.Scope.Targets = maps.Clone(cfg.Scope.Targets)
+	cfg.Scope.ConfigMaps = slices.Clone(cfg.Scope.ConfigMaps)
 	return &DeploymentObserver{
 		reader: cli, scope: cfg.Scope, file: cfg.CredentialFile,
 		timeout: cfg.RPCTimeout, onRead: cfg.OnRead, separate: cfg.DisableCoalescing,

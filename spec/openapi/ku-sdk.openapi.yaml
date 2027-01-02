@@ -2,7 +2,7 @@ openapi: 3.0.3
 
 info:
   title: KuBuddy SDK API (typed surface)
-  version: 0.10.2
+  version: 0.11.0
   description: |
     Typed REST + ops endpoints exposed by the KuBuddy SDKs.
     Full 184-route catalog lives in spec/rest/routes.json.

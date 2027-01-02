@@ -207,3 +207,41 @@ func TestPolicyRejectsAmbiguousInput(t *testing.T) {
 		}
 	}
 }
+
+func TestScopeConfigMapsRoundTrip(t *testing.T) {
+	root := t.TempDir()
+	path := func(parts ...string) string { return filepath.Join(root, filepath.Join(parts...)) }
+	withConfigMaps := `{"clusterId":"cluster-1","clusterName":"example","apiServer":"https://example.org:6443","namespace":"web","targets":{"api":"app"},"configMaps":["nexus-dev-preview"],"resources":["deployments","configmaps"]}`
+	scopePath := inputFile(t, path("scope.json"), withConfigMaps)
+	now := time.Unix(1800000000, 0)
+	var logs bytes.Buffer
+	if err := run([]string{"issue", "-init", "-scope", scopePath, "-ttl", "1h", "-out", path("out")}, &logs, now); err != nil {
+		t.Fatal(err)
+	}
+	grants, err := readPolicy(path("out", "policy.json"))
+	if err != nil || len(grants) != 1 || !slices.Equal(grants[0].Scope.ConfigMaps, []string{"nexus-dev-preview"}) ||
+		!slices.Equal(grants[0].Scope.Resources, []string{"deployments", "configmaps"}) {
+		t.Fatal("configMaps whitelist lost", err)
+	}
+	clientPath := path("out", "client.json")
+	if err = run([]string{"verify", "-client", clientPath, "-policy", path("out", "policy.json"), "-scope", scopePath}, &logs, now); err != nil {
+		t.Fatal(err)
+	}
+	deploymentOnly := inputFile(t, path("deploy.json"), sampleScope)
+	if err = run([]string{"verify", "-client", clientPath, "-policy", path("out", "policy.json"), "-scope", deploymentOnly}, &logs, now); err == nil {
+		t.Fatal("scope without configMaps verified against a configmaps grant")
+	}
+
+	for name, raw := range map[string]string{
+		"grant without names": strings.Replace(withConfigMaps, `,"configMaps":["nexus-dev-preview"]`, "", 1),
+		"names without grant": strings.Replace(withConfigMaps, `,"configmaps"`, "", 1),
+		"invalid name":        strings.Replace(withConfigMaps, `"nexus-dev-preview"`, `"Bad_Name"`, 1),
+		"duplicate name":      strings.Replace(withConfigMaps, `"nexus-dev-preview"`, `"nexus-dev-preview","nexus-dev-preview"`, 1),
+		"wrong key case":      strings.Replace(withConfigMaps, `"configMaps"`, `"configmaps"`, 1),
+	} {
+		bad := inputFile(t, path(name+".json"), raw)
+		if _, err = readRequest(bad); !errors.Is(err, errScope) {
+			t.Fatalf("%s scope accepted", name)
+		}
+	}
+}

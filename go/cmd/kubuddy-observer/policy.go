@@ -26,11 +26,12 @@ var (
 )
 
 type scope struct {
-	ClusterID string            `json:"clusterId"`
-	APIServer string            `json:"apiServer"`
-	Namespace string            `json:"namespace"`
-	Targets   map[string]string `json:"targets"`
-	Resources []string          `json:"resources"`
+	ClusterID  string            `json:"clusterId"`
+	APIServer  string            `json:"apiServer"`
+	Namespace  string            `json:"namespace"`
+	Targets    map[string]string `json:"targets"`
+	ConfigMaps []string          `json:"configMaps,omitempty"`
+	Resources  []string          `json:"resources"`
 }
 
 type grant struct {
@@ -47,7 +48,7 @@ type request struct {
 func (s scope) valid() bool {
 	u, err := url.Parse(s.APIServer)
 	return err == nil && u.Scheme == "https" && u.Hostname() != "" && u.User == nil && u.Path == "" && u.RawQuery == "" &&
-		u.Fragment == "" && !u.ForceQuery && cfg.ClusterID(s.ClusterID) && cfg.Targets(s.Namespace, s.Targets) && cfg.Resources(s.Resources)
+		u.Fragment == "" && !u.ForceQuery && cfg.ClusterID(s.ClusterID) && cfg.Targets(s.Namespace, s.Targets) && cfg.ScopeResources(s.Resources, s.ConfigMaps)
 }
 
 // allowedKeys 校验严格键集，同时允许可选字段缺席。
@@ -67,7 +68,7 @@ func readRequest(path string) (request, error) {
 	data, err := cfg.Read(path, maxPolicyBytes)
 	obj := cfg.Object(data)
 	var req request
-	if err != nil || !allowedKeys(obj, "clusterId", "clusterName", "apiServer", "namespace", "targets", "resources") ||
+	if err != nil || !allowedKeys(obj, "clusterId", "clusterName", "apiServer", "namespace", "targets", "resources", "configMaps") ||
 		cfg.Object(obj["targets"]) == nil || json.Unmarshal(data, &req) != nil ||
 		!req.valid() || !cfg.ClusterName(req.ClusterName) {
 		return request{}, errScope
@@ -96,7 +97,7 @@ func parsePolicy(raw []byte) ([]grant, error) {
 	for i, entry := range entries {
 		fields := cfg.Object(entry, "tokenSHA256", "expires", "scope")
 		target := cfg.Object(fields["scope"])
-		if fields == nil || !allowedKeys(target, "clusterId", "apiServer", "namespace", "targets", "resources") ||
+		if fields == nil || !allowedKeys(target, "clusterId", "apiServer", "namespace", "targets", "resources", "configMaps") ||
 			cfg.Object(target["targets"]) == nil || json.Unmarshal(entry, &grants[i]) != nil {
 			return nil, errPolicy
 		}
@@ -136,7 +137,8 @@ func find(grants []grant, client cfg.Credential) (int, error) {
 
 func verify(req request, g grant, client cfg.Credential, now int64) error {
 	if req.ClusterName != client.ClusterName || req.ClusterID != g.Scope.ClusterID || req.Namespace != g.Scope.Namespace ||
-		req.APIServer != g.Scope.APIServer || !maps.Equal(req.Targets, g.Scope.Targets) || !slices.Equal(req.Resources, g.Scope.Resources) {
+		req.APIServer != g.Scope.APIServer || !maps.Equal(req.Targets, g.Scope.Targets) || !slices.Equal(req.Resources, g.Scope.Resources) ||
+		!slices.Equal(req.ConfigMaps, g.Scope.ConfigMaps) {
 		return errMismatch
 	}
 	if g.Expires <= now {
