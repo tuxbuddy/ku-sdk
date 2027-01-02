@@ -1,5 +1,10 @@
 # KuBuddy Go SDK
 
+## 未发布
+
+- 观察凭据支持 `configmaps` 资源与 `configMaps` 名称白名单：`kubuddy-observer issue/verify` 按 `resources` 与 `configMaps` 同时出现或缺省校验，不写 `configmaps` 的旧 scope 行为不变。
+- `rpc.DeploymentObserver` 新增 `GetLiveDeployment(ctx, name)` 与 `GetConfigMap(ctx, name)`。两者直接向 apiserver 读取（不读同步缓存），校验 cluster/namespace/name/UID/resourceVersion 后返回受控视图；Deployment 只保留目标容器镜像与 imagePullSecrets 名称，ConfigMap 的 data 原样返回。`ObserverConfig.Scope.ConfigMaps` 可选在本地再固定可读取的 ConfigMap 名称。
+
 ## v0.10.2 · 2026-12-29
 
 - 恢复 `github.com/tuxbuddy/kubuddy-sdk/go` 模块路径。更新全部导入后执行 `go get github.com/tuxbuddy/kubuddy-sdk/go@v0.10.2`、`go mod tidy` 和 `go test ./...`。不要把两个路径下的 Go 类型混用。
