@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-const Version = "0.11.0"
+const Version = "0.11.1"
 const UserAgent = "kubuddy-sdk-go/" + Version
 
 // SameOrigin prevents replaying login bodies, session identifiers and

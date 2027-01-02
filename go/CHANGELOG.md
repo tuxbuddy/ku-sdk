@@ -1,5 +1,9 @@
 # KuBuddy Go SDK
 
+## v0.11.1 · 2027-01-02
+
+- 适配 OeKit Kitex v0.18 的 import 路径调整：`github.com/oekit/kitex/nns/kitex` → `github.com/oekit/kitex/nns`，并升级依赖到最新版本。API、协议与凭据结构不变；调用方执行 `go get github.com/tuxbuddy/kubuddy-sdk/go@v0.11.1`。
+
 ## v0.11.0 · 2027-01-02
 
 - 观察凭据支持 `configmaps` 资源与 `configMaps` 名称白名单：`kubuddy-observer issue/verify` 按 `resources` 与 `configMaps` 同时出现或缺省校验，不写 `configmaps` 的旧 scope 行为不变。

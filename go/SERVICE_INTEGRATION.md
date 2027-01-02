@@ -10,7 +10,7 @@
 | 使用原始 Thrift 或对接旧代码 | `rpc.NewServiceClient`、`rpc.WrapReader` | 按方法选用相应身份 |
 
 ```bash
-go get github.com/tuxbuddy/kubuddy-sdk/go@v0.11.0
+go get github.com/tuxbuddy/kubuddy-sdk/go@v0.11.1
 ```
 
 Go 1.26 起可用。下文省略标准库导入，SDK 的两个包为 `github.com/tuxbuddy/kubuddy-sdk/go` 和 `github.com/tuxbuddy/kubuddy-sdk/go/rpc`。完整适配代码见 [examples/integration/service.go](examples/integration/service.go)。

@@ -35,7 +35,7 @@ import (
 	"github.com/cloudwego/kitex/client"
 	"github.com/cloudwego/kitex/pkg/endpoint"
 	ekitkitex "github.com/oekit/kitex"
-	nnskitex "github.com/oekit/kitex/nns/kitex"
+	nnskitex "github.com/oekit/kitex/nns"
 	kitexotel "github.com/oekit/kitex/observability/tracing/instrumentation/kitexotel"
 	nnsclient "github.com/oekit/nns/client"
 
