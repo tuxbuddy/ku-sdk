@@ -91,6 +91,13 @@ go install github.com/tuxbuddy/kubuddy-sdk/go/cmd/kubuddy-observer@v0.10.2
 
 `resources` 必须包含 `deployments`。只核对部署时将数组设为 `["deployments"]`。读取资源树时再授予 `replicasets`、`pods`、`services`，按需授予 `events`。
 
+需要按名实时读取 ConfigMap 时，在 `resources` 加入 `configmaps` 并同时声明 `configMaps` 名称白名单（1 到 32 个合法 ConfigMap 名，不得重复）。两项必须同时出现；未写入白名单的名字不能读取，旧的 scope 保持不变。
+
+```json
+"configMaps": ["nexus-dev-preview"],
+"resources": ["deployments", "configmaps"]
+```
+
 ```bash
 # 仅在全新环境中初始化。已有单条策略也用下一条命令追加。
 kubuddy-observer issue -init -scope scope-a.json -ttl 720h -out first
@@ -172,6 +179,29 @@ services, err := observer.ListServices(ctx, rpc.ObserverResourceQuery{})
 ```
 
 `ObserverResourceQuery` 的 `Name` 是精确过滤，Event 按 `involvedObject.name` 匹配。`PageNum` 缺省为 1，`PageSize` 缺省为 100，上限 1000，返回的 `Total` 是过滤后的总数。`ListK8sObjects` 面向机器账号的缓存对象；观察凭据返回的是脱敏资源树载荷，请使用上述方法，避免把它当 `ClusterCacheItem` 解码。
+
+### 按名实时读取 ConfigMap 与 Deployment
+
+需要与刚写入的快照做 `resourceVersion` 严格相等核验时，请使用直接向 apiserver 读取的类型化方法。它们不读同步缓存，失败时也不回落到缓存。
+
+```go
+dep, err := observer.GetLiveDeployment(ctx, "nexus")
+if err != nil {
+    return err
+}
+// 与快照逐项比较：UID、resourceVersion、generation、replicas、
+// 目标容器镜像、imagePullSecrets 与 status.observedGeneration/readyReplicas。
+
+cm, err := observer.GetConfigMap(ctx, "nexus-dev-preview")
+if err != nil {
+    return err
+}
+// 仅读取并展示预期键，例如 cm.ConfigMap.Data["preview.json"]。
+```
+
+- `GetLiveDeployment` 需要策略 `resources` 含 `deployments`，`name` 必须是 `targets` 中登记的 Deployment。返回 `LiveDeploymentObservation`：`Deployment.Metadata` 含 `uid`/`resourceVersion`/`generation`，`Spec` 含 `replicas`、`paused`、目标容器镜像与 `imagePullSecrets` 名称，`Status` 含 `observedGeneration`、`replicas`、`readyReplicas`、`availableReplicas`、`updatedReplicas`、`unavailableReplicas`。
+- `GetConfigMap` 需要策略 `resources` 含 `configmaps` 且 `name` 在 `configMaps` 白名单内。返回 `ConfigMapObservation`：`metadata` 含 `name`/`namespace`/`uid`/`resourceVersion`，`Data` 原样返回，调用方只应展示自己预期且已授权的键。
+- `ObserverConfig.Scope.ConfigMaps` 可选择性固定本地允许的名称；未设置时由服务端策略决定。库会拒绝响应中 cluster/namespace/name/UID/resourceVersion 不一致、缺少 `resourceVersion`、重定向、非 200 或超出大小上限的结果。
 
 | `State` | 典型 `Reason` | 建议处理 |
 | --- | --- | --- |

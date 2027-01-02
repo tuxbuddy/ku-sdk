@@ -9,6 +9,7 @@ import (
 	"io"
 	"os"
 	"regexp"
+	"slices"
 	"strings"
 	"unicode"
 	"unicode/utf8"
@@ -16,7 +17,8 @@ import (
 
 const (
 	MaxTargets         = 32
-	MaxResources       = 4
+	MaxResources       = 5
+	MaxConfigMaps      = 32
 	MaxCredentialBytes = 1024
 )
 
@@ -66,12 +68,42 @@ func Resources(resources []string) bool {
 		}
 		seen[resource] = true
 		switch resource {
-		case "deployments", "replicasets", "pods", "events", "services":
+		case "deployments", "replicasets", "pods", "events", "services", "configmaps":
 		default:
 			return false
 		}
 	}
 	return seen["deployments"]
+}
+
+// ConfigMaps validates an optional ConfigMap name whitelist: 1 to
+// MaxConfigMaps valid names without duplicates.
+func ConfigMaps(names []string) bool {
+	if len(names) == 0 || len(names) > MaxConfigMaps {
+		return false
+	}
+	seen := make(map[string]bool, len(names))
+	for _, name := range names {
+		if !Name(name) || seen[name] {
+			return false
+		}
+		seen[name] = true
+	}
+	return true
+}
+
+// ScopeResources validates resource grants together with the optional
+// ConfigMap whitelist. The configmaps grant and the whitelist must appear
+// together, or both be absent for a legacy scope.
+func ScopeResources(resources, configMaps []string) bool {
+	if !Resources(resources) {
+		return false
+	}
+	hasGrant := slices.Contains(resources, "configmaps")
+	if hasGrant != (len(configMaps) > 0) {
+		return false
+	}
+	return len(configMaps) == 0 || ConfigMaps(configMaps)
 }
 
 // Read accepts symlinks to regular files (as used by projected Secrets).

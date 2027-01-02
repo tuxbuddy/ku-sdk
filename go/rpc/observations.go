@@ -19,6 +19,9 @@ type DeploymentScope struct {
 	ClusterName string
 	Namespace   string
 	Targets     map[string]string // Deployment name -> container name
+	// ConfigMaps optionally pins the ConfigMap names this caller reads. Empty
+	// means the server policy alone decides which whitelisted names are usable.
+	ConfigMaps []string
 }
 
 // ObservedPod reports the configured image and the runtime's imageID separately.
