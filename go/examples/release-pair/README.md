@@ -2,9 +2,9 @@
 
 [验收范围](https://github.com/tuxbuddy/kubuddy-sdk/issues/21) · [服务端空库演练](https://github.com/tuxbuddy/kubuddy-service/issues/149) · [Go 接入说明](../../SERVICE_INTEGRATION.md)
 
-[`current`](current) 使用 `github.com/tuxbuddy/kubuddy-sdk/go@v0.10.2`，配套 [KuBuddy 服务端 v0.6.6](https://github.com/tuxbuddy/kubuddy-service/releases/tag/v0.6.6)。新项目可直接参考[接入说明](../../README.md)。
+[`current`](current) 使用 `github.com/tuxbuddy/kubuddy-sdk/go@v0.11.0`，配套 [KuBuddy 服务端 v0.10.0](https://github.com/tuxbuddy/kubuddy-service/releases/tag/v0.10.0)。新项目可直接参考[接入说明](../../README.md)。
 
-`build.sh` 同时生成 `current` 和 `legacy` 两个客户端。兼容性测试在临时目录用同一份源码构建 `github.com/tuxbuddy/ku-sdk/go@v0.10.1`，旧版校验值保存在 [legacy.sum](legacy.sum)。脚本禁用工作区，分别检查依赖、运行测试并核对二进制实际链接的版本，遇到模块替换或混用两个模块时失败。
+`build.sh` 同时生成 `current` 和 `legacy` 两个客户端。兼容性测试在临时目录用同一份源码构建 `github.com/tuxbuddy/ku-sdk/go@v0.10.1`，旧版校验值保存在 [legacy.gosum](legacy.gosum)。脚本禁用工作区，分别检查依赖、运行测试并核对二进制实际链接的版本，遇到模块替换或混用两个模块时失败。
 
 ## 复跑
 

@@ -23,7 +23,7 @@ build() (
   '
 )
 
-build current current github.com/tuxbuddy/kubuddy-sdk/go v0.10.2
+build current current github.com/tuxbuddy/kubuddy-sdk/go v0.11.0
 
 # Keep a single source tree. Only the legacy module name, version and sums differ.
 legacy=$(mktemp -d)
@@ -31,11 +31,6 @@ trap 'rm -rf -- "$legacy"' EXIT
 for file in current/*.go; do
   sed 's|github.com/tuxbuddy/kubuddy-sdk/go/|github.com/tuxbuddy/ku-sdk/go/|g' "$file" > "$legacy/${file##*/}"
 done
-sed 's|github.com/tuxbuddy/kubuddy-sdk/go v0.10.2|github.com/tuxbuddy/ku-sdk/go v0.10.1|' current/go.mod > "$legacy/go.mod"
-awk '
-  NR == FNR { sums[++n] = $0; next }
-  $1 == "github.com/tuxbuddy/kubuddy-sdk/go" { print sums[++i]; next }
-  { print }
-  END { exit !(n == 2 && i == n) }
-' legacy.sum current/go.sum > "$legacy/go.sum"
+sed 's|github.com/tuxbuddy/kubuddy-sdk/go v0.11.0|github.com/tuxbuddy/ku-sdk/go v0.10.1|' current/go.mod > "$legacy/go.mod"
+cp legacy.gosum "$legacy/go.sum"
 build "$legacy" legacy github.com/tuxbuddy/ku-sdk/go v0.10.1
